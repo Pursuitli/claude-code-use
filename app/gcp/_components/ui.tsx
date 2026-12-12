@@ -13,7 +13,7 @@ export function cx(...a: (string | false | null | undefined)[]) { return a.filte
 
 const CONF: Record<Conf, { zh: string; en: string; cls: string; tip: { zh: string; en: string } }> = {
   fact:   { zh: '有文件', en: 'Documented', cls: 'bg-oksoft text-ok', tip: { zh: '來自官方文件或公開發佈，見來源連結。', en: 'From official documentation or a public release; see sources.' } },
-  illus:  { zh: '示意', en: 'Illustrative', cls: 'bg-brandsoft text-brand', tip: { zh: '為咗解釋機制而砌嘅例子或數字，唔係任何公司嘅真實數據。', en: 'An example or number built to explain a mechanism, not real company data.' } },
+  illus:  { zh: '示意', en: 'Illustrative', cls: 'bg-brandsoft text-brand', tip: { zh: '為咗解釋機制而砌嘅例子或數字，唔係任何公司嘅真實 data。', en: 'An example or number built to explain a mechanism, not real company data.' } },
   conv:   { zh: '行業慣例', en: 'Convention', cls: 'bg-well text-fg3', tip: { zh: '業界常見做法或經驗法則，各公司會唔同。', en: 'Common industry practice or rule of thumb; varies by company.' } },
   assume: { zh: '假設', en: 'Assumption', cls: 'bg-warnsoft text-warn', tip: { zh: '合理推斷，未有公開資料證實。唔好當係 Google 官方流程。', en: 'A reasoned inference with no public confirmation. Not an official Google process.' } },
 };

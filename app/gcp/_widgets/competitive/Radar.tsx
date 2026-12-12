@@ -105,7 +105,7 @@ export function Radar() {
         </div>
       </div>
       <p className="mt-2.5 text-[11.5px] leading-[1.6] text-fg3">
-        {zh ? '點樣讀：每條軸 1（弱）至 5（強），係作者根據研究資料作出嘅示意判斷，唔係任何分析機構嘅評分。重點係形狀：無一個廠商八條軸都贏，Google 嘅形狀係「自家模型同易用好強、分發同多雲中立弱」。' : 'How to read: each axis runs 1 (weak) to 5 (strong) and is the author’s illustrative judgement from the research, not an analyst rating. The shape is the point: no vendor wins all eight axes, and Google’s shape is strong on first-party models and ease, weak on distribution and multi-cloud neutrality.'}
+        {zh ? '點樣讀：每條軸 1（弱）至 5（強），係作者根據研究資料作出嘅示意判斷，唔係任何分析機構嘅評分。重點係形狀：無一個 vendor 八條軸都贏，Google 嘅形狀係「自家 model 同易用好強、分發同 multi-cloud 中立弱」。' : 'How to read: each axis runs 1 (weak) to 5 (strong) and is the author’s illustrative judgement from the research, not an analyst rating. The shape is the point: no vendor wins all eight axes, and Google’s shape is strong on first-party models and ease, weak on distribution and multi-cloud neutrality.'}
       </p>
     </Panel>
   );

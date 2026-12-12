@@ -148,7 +148,7 @@ export const SimDiagram = forwardRef<SVGSVGElement, Props>(function SimDiagram({
 
   return (
     <svg ref={ref} viewBox={`0 0 ${W} ${L.H}`} role="img"
-      aria-label={lang === 'zh' ? `${sc.name.zh}數據架構圖` : `${sc.name.en} data architecture`}
+      aria-label={lang === 'zh' ? `${sc.name.zh}data architecture 圖` : `${sc.name.en} data architecture`}
       style={{ minWidth: 1040, width: '100%', display: 'block' }}>
       <defs>
         <marker id="arch-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">

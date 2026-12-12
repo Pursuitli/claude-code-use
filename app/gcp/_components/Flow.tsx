@@ -145,9 +145,9 @@ export function FlowView({ d, compact }: { d: FlowDiagram; compact?: boolean }) 
 export function KindLegend({ kinds }: { kinds?: Kind[] }) {
   const lang = useLang();
   const NAMES: Record<Kind, { zh: string; en: string }> = {
-    source: { zh: '數據源', en: 'Sources' }, ingest: { zh: '攝取', en: 'Ingestion' }, store: { zh: '儲存', en: 'Storage' },
-    transform: { zh: '轉換', en: 'Transformation' }, analytics: { zh: '分析', en: 'Analytics' }, ai: { zh: 'AI', en: 'AI' },
-    app: { zh: '業務應用', en: 'Applications' }, gov: { zh: '管治', en: 'Governance' }, neutral: { zh: '其他', en: 'Other' },
+    source: { zh: 'Data source', en: 'Sources' }, ingest: { zh: 'Ingestion', en: 'Ingestion' }, store: { zh: 'Storage', en: 'Storage' },
+    transform: { zh: 'Transformation', en: 'Transformation' }, analytics: { zh: '分析', en: 'Analytics' }, ai: { zh: 'AI', en: 'AI' },
+    app: { zh: '業務應用', en: 'Applications' }, gov: { zh: 'Governance', en: 'Governance' }, neutral: { zh: '其他', en: 'Other' },
   };
   const list = kinds ?? (['source', 'ingest', 'store', 'transform', 'analytics', 'ai', 'app', 'gov'] as Kind[]);
   return (

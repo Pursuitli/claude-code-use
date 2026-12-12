@@ -80,9 +80,9 @@ function SearchDialog({ open, onClose }: { open: boolean; onClose: () => void })
           <button type="button" onClick={onClose} className="rounded border border-rule px-1.5 py-0.5 text-[11px] text-fg3">Esc</button>
         </div>
         <div className="max-h-[56vh] overflow-y-auto p-1.5">
-          {!index && <div className="px-3 py-6 text-center text-[13px] text-fg3">{lang === 'zh' ? '載入索引中…' : 'Loading index…'}</div>}
+          {!index && <div className="px-3 py-6 text-center text-[13px] text-fg3">{lang === 'zh' ? '載入 index 中…' : 'Loading index…'}</div>}
           {index && q.trim() && hits.length === 0 && <div className="px-3 py-6 text-center text-[13px] text-fg3">{lang === 'zh' ? '搵唔到。試下英文產品名或者短啲嘅關鍵字。' : 'Nothing found. Try the English product name or a shorter keyword.'}</div>}
-          {index && !q.trim() && <div className="px-3 py-6 text-center text-[13px] text-fg3">{lang === 'zh' ? `已索引 ${index.length} 個項目。試下：OLTP、Iceberg、slot、utilization、Snowflake` : `${index.length} items indexed. Try: OLTP, Iceberg, slot, utilization, Snowflake`}</div>}
+          {index && !q.trim() && <div className="px-3 py-6 text-center text-[13px] text-fg3">{lang === 'zh' ? `已 index ${index.length} 個項目。試下：OLTP、Iceberg、slot、utilization、Snowflake` : `${index.length} items indexed. Try: OLTP, Iceberg, slot, utilization, Snowflake`}</div>}
           {hits.map((h, i) => (
             <button key={h.h + i} type="button" onMouseEnter={() => setCur(i)} onClick={() => go(h)}
               className={cx('flex w-full items-start gap-3 rounded-lg px-3 py-2 text-left', i === cur ? 'bg-brandsoft' : '')}>
@@ -121,7 +121,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-onbrand"><Layers className="h-4 w-4" /></span>
         <span className="leading-tight">
           <span className="block text-[13.5px] font-semibold text-fg">Data &amp; AI Executive</span>
-          <span className="block text-[11.5px] text-fg3">{lang === 'zh' ? 'Google Cloud 學習平台' : 'Google Cloud learning portal'}</span>
+          <span className="block text-[11.5px] text-fg3">{lang === 'zh' ? 'Google Cloud 學習 platform' : 'Google Cloud learning portal'}</span>
         </span>
       </Link>
       <div className="px-4 pb-3">

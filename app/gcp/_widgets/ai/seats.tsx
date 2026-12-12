@@ -30,13 +30,13 @@ export function SeatVsTokens() {
   return (
     <Panel>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Eyebrow>{z('Seat 定係按用量？每個用戶每月嘅 token 成本', 'Seat or consumption? Token cost per user per month')}</Eyebrow>
-        <SimBadge>{z('用量係假設 · 單價係 list price', 'Usage is assumed · unit prices are list')}</SimBadge>
+        <Eyebrow>{z('Seat 定係按 usage？每個 user 每月嘅 token 成本', 'Seat or consumption? Token cost per user per month')}</Eyebrow>
+        <SimBadge>{z('Usage 係假設 · unit price 係 list price', 'Usage is assumed · unit prices are list')}</SimBadge>
       </div>
       <div className="mt-3 grid gap-5 lg:grid-cols-2">
         <div className="space-y-3.5">
           <div>
-            <div className="text-[12.5px] font-medium text-fg2">{z('模型', 'Model')}</div>
+            <div className="text-[12.5px] font-medium text-fg2">{z('Model', 'Model')}</div>
             <Segmented className="mt-1" size="sm" value={model} onChange={setModel} options={(Object.keys(MODELS) as M[]).map((k) => ({ value: k, label: MODELS[k].name.replace('Gemini 4 ', '') }))} />
           </div>
           <div>
@@ -56,10 +56,10 @@ export function SeatVsTokens() {
           </div>
           <Stat label={z('打和點：每人每日幾多個任務，token 成本先等於 seat 價', 'Break-even: tasks per user per day at which tokens equal the seat price')} value={fmt.num(breakeven, 1)}
             sub={perUser > seatPrice
-              ? z('呢個用量之下，按用量貴過 seat：重度用戶放 seat；但 seat 有配額上限（Google 冇公開確實數字）。', 'At this usage consumption costs more than the seat: put heavy users on seats. Seats do carry a quota (Google does not publish the exact figure).')
-              : z('呢個用量之下，按用量平過 seat：輕度或者偶爾用嘅員工行 Pay-as-you-go 較抵。', 'At this usage consumption is cheaper than the seat: light or occasional users are better on pay-as-you-go.')} />
+              ? z('呢個 usage 之下，按 usage 貴過 seat：重度 user 放 seat；但 seat 有配額上限（Google 冇公開確實數字）。', 'At this usage consumption costs more than the seat: put heavy users on seats. Seats do carry a quota (Google does not publish the exact figure).')
+              : z('呢個 usage 之下，按 usage 平過 seat：輕度或者偶爾用嘅員工行 Pay-as-you-go 較抵。', 'At this usage consumption is cheaper than the seat: light or occasional users are better on pay-as-you-go.')} />
           <p className="text-[12px] leading-snug text-fg3">
-            {z('公式：每任務成本 =（input token × input 單價 + output token × output 單價）÷ 1,000,000。每人每月 = 每任務成本 × 每日任務數 × 工作日。打和點 = seat 價 ÷（每任務成本 × 工作日）。冇計 caching 折扣、Batch／Flex 半價、grounding 收費同第三方模型。',
+            {z('公式：每任務成本 =（input token × input unit price + output token × output unit price）÷ 1,000,000。每人每月 = 每任務成本 × 每日任務數 × 工作日。打和點 = seat 價 ÷（每任務成本 × 工作日）。冇計 caching discount、Batch／Flex 半價、grounding 收費同第三方 model。',
               'Formula: cost per task = (input tokens × input price + output tokens × output price) ÷ 1,000,000. Per user-month = cost per task × tasks per day × working days. Break-even = seat price ÷ (cost per task × working days). Excludes caching discounts, half-price Batch/Flex, grounding fees and third-party models.')}
           </p>
         </div>

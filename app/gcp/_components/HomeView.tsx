@@ -8,12 +8,12 @@ import { actions, tx, useStore } from '@/lib/gcp/store';
 import { ConfChip, Eyebrow, cx } from './ui';
 
 const GOALS: { zh: string; en: string; href: string }[] = [
-  { zh: '睇得明一幅企業數據架構圖', en: 'Read an enterprise data architecture diagram', href: '/gcp/architecture/simulator/' },
+  { zh: '睇得明一幅企業 data architecture 圖', en: 'Read an enterprise data architecture diagram', href: '/gcp/architecture/simulator/' },
   { zh: '解釋到 BigQuery、Spanner、AlloyDB 點解各有用途', en: 'Explain why BigQuery, Spanner and AlloyDB serve different purposes', href: '/gcp/products/map/' },
   { zh: '寫得出同睇得明基本分析 SQL', en: 'Run and understand fundamental analytical SQL', href: '/gcp/bigquery/playground/' },
-  { zh: '明白數據基礎設施點樣成就 AI', en: 'Understand how data infrastructure enables AI', href: '/gcp/ai/governance/' },
+  { zh: '明白 data infrastructure 點樣成就 AI', en: 'Understand how data infrastructure enables AI', href: '/gcp/ai/governance/' },
   { zh: '講得出 Google Cloud 技術同商業上嘅差異化', en: 'Discuss Google Cloud’s technical and commercial differentiation', href: '/gcp/competitive/head-to-head/' },
-  { zh: '明白 SI 同 GSI 嘅 partner 經濟學', en: 'Understand SI and GSI partner economics', href: '/gcp/partners/economics/' },
+  { zh: '明白 SI 同 GSI 嘅 partner economics', en: 'Understand SI and GSI partner economics', href: '/gcp/partners/economics/' },
   { zh: '主導企業 Data & AI 合作討論', en: 'Lead enterprise Data & AI partnership discussions', href: '/gcp/deals/lifecycle/' },
   { zh: '同 Google 技術團隊同企業高層自信溝通', en: 'Communicate confidently with Google technical teams and executives', href: '/gcp/interview/reasoning/' },
 ];
@@ -69,13 +69,13 @@ export function HomeView({ stats }: { stats: { concepts: number; products: numbe
   return (
     <div>
       <header className="border-b border-rule pb-9">
-        <Eyebrow>{zh ? 'Google Cloud Data & AI · 高層學習平台' : 'Google Cloud Data & AI · executive learning portal'}</Eyebrow>
+        <Eyebrow>{zh ? 'Google Cloud Data & AI · 高層學習 platform' : 'Google Cloud Data & AI · executive learning portal'}</Eyebrow>
         <h1 className="mt-3 max-w-[22ch] text-[34px] leading-[1.1] font-semibold tracking-[-0.03em] text-fg sm:text-[46px]">
           {zh ? '由「聽過 BigQuery」到同 architect 同 CFO 都傾得落。' : 'From “I have heard of BigQuery” to holding the room with architects and CFOs.'}
         </h1>
         <p className="mt-5 max-w-[70ch] text-[15.5px] leading-[1.75] text-fg2">
           {zh
-            ? '為一位識商業、識寫 AI 應用、但未掂過企業數據基礎設施嘅人而寫。先由第一原理講數據，再講 Google Cloud 產品、企業 AI、競爭、partner 經濟學同交易執行，最後係面試。唔係產品文件嘅翻版：每個概念都有比喻、圖、業務例子、L100 至 L300 三層解釋，同埋測試。'
+            ? '為一位識商業、識寫 AI 應用、但未掂過企業 data infrastructure 嘅人而寫。先由第一原理講 data，再講 Google Cloud 產品、企業 AI、競爭、partner economics 同 deal execution，最後係面試。唔係產品文件嘅翻版：每個概念都有比喻、圖、業務例子、L100 至 L300 三層解釋，同埋測試。'
             : 'Written for someone fluent in business and AI applications who has never operated enterprise data infrastructure. Data from first principles, then Google Cloud products, enterprise AI, competition, partner economics and deal execution, then the interview. Not a copy of the docs: every concept comes with an analogy, a diagram, a business example, L100–L300 explanations and a test.'}
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -148,7 +148,7 @@ export function HomeView({ stats }: { stats: { concepts: number; products: numbe
       </section>
 
       <section className="pt-10">
-        <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-fg">{zh ? '成功標準：讀完你應該做到' : 'Success criteria: what you can do at the end'}</h2>
+        <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-fg">{zh ? 'Success criteria：讀完你應該做到' : 'Success criteria: what you can do at the end'}</h2>
         <div className="mt-4 grid gap-2 sm:grid-cols-2">
           {GOALS.map((g, i) => {
             const on = !!s.learned[`goal:${i}`];
@@ -166,10 +166,10 @@ export function HomeView({ stats }: { stats: { concepts: number; products: numbe
       <section className="pt-10">
         <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-fg">{zh ? '點樣睇呢個網站嘅資料可信度' : 'How to read the confidence labels'}</h2>
         <div className="mt-4 grid gap-3 text-[13.5px] leading-[1.7] sm:grid-cols-2">
-          <div className="rounded-lg border border-rule p-3.5"><ConfChip kind="fact" /> {zh ? `官方文件、定價頁或公開發佈，附來源連結。查閱日期 ${RESEARCH_DATE}。產品名同價錢變得好快，用之前請再核實。` : `Official docs, pricing pages or public releases, with source links. Checked ${RESEARCH_DATE}. Names and prices move fast; re-verify before quoting.`}</div>
-          <div className="rounded-lg border border-rule p-3.5"><ConfChip kind="illus" /> {zh ? '為解釋機制而設計嘅例子、虛構公司同數字。所有模擬器、計算機同儀表板都屬於呢類。' : 'Examples, fictional companies and numbers built to explain a mechanism. Every simulator, calculator and dashboard here is in this class.'}</div>
-          <div className="rounded-lg border border-rule p-3.5"><ConfChip kind="conv" /> {zh ? '業界常見做法同經驗法則（例如 utilization 目標、銷售階段命名）。每間公司都唔同。' : 'Common industry practice and rules of thumb (utilization targets, sales-stage names). Every company differs.'}</div>
-          <div className="rounded-lg border border-rule p-3.5"><ConfChip kind="assume" /> {zh ? '合理推斷。Google 內部銷售流程並唔公開，呢度嘅框架唔係 Google 官方方法論。' : 'Reasoned inference. Google’s internal sales processes are not public; frameworks here are not official Google methodology.'}</div>
+          <div className="rounded-lg border border-rule p-3.5"><ConfChip kind="fact" /> {zh ? `官方文件、pricing 頁或公開發佈，附來源連結。查閱日期 ${RESEARCH_DATE}。產品名同價錢變得好快，用之前請再核實。` : `Official docs, pricing pages or public releases, with source links. Checked ${RESEARCH_DATE}. Names and prices move fast; re-verify before quoting.`}</div>
+          <div className="rounded-lg border border-rule p-3.5"><ConfChip kind="illus" /> {zh ? '為解釋機制而設計嘅例子、虛構公司同數字。所有 simulator、計算機同 dashboard 都屬於呢類。' : 'Examples, fictional companies and numbers built to explain a mechanism. Every simulator, calculator and dashboard here is in this class.'}</div>
+          <div className="rounded-lg border border-rule p-3.5"><ConfChip kind="conv" /> {zh ? '業界常見做法同經驗法則（例如 utilization 目標、sales 階段命名）。每間公司都唔同。' : 'Common industry practice and rules of thumb (utilization targets, sales-stage names). Every company differs.'}</div>
+          <div className="rounded-lg border border-rule p-3.5"><ConfChip kind="assume" /> {zh ? '合理推斷。Google 內部 sales 流程並唔公開，呢度嘅框架唔係 Google 官方方法論。' : 'Reasoned inference. Google’s internal sales processes are not public; frameworks here are not official Google methodology.'}</div>
         </div>
         <button type="button" onClick={() => { if (window.confirm(zh ? '清除所有學習進度、書籤同字卡記錄？' : 'Clear all progress, bookmarks and flashcard history?')) actions.reset(); }} className="mt-8 text-[12.5px] text-fg4 underline hover:text-bad">{zh ? '重設我嘅學習進度' : 'Reset my progress'}</button>
       </section>

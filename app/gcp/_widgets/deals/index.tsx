@@ -25,7 +25,7 @@ const STAGES: Stage[] = [
     google: { zh: 'AE 揀 account 同排優先次序；partner manager 揀邊個 partner 帶入去；CE 提供 point of view。', en: 'AE picks and prioritises the account; partner manager chooses which partner to bring; CE supplies a point of view.' },
     partner: { zh: 'Partner sales 帶現有關係同行業洞察；通常係 partner 先知道客內部發生緊乜事。', en: 'Partner sales brings existing relationships and industry insight; the partner often knows first what is happening inside the customer.' },
     artefact: { zh: 'Account whitespace 分析、power map 初稿、一頁紙 point of view。', en: 'Account whitespace analysis, first power map, a one-page point of view.' },
-    move: { zh: '喺對手未知有機會之前，幫客定義問題。問題點定義，就決定咗邊個方案啱。', en: 'Define the problem with the customer before the competitor knows a deal exists. How the problem is framed decides which solution fits.' },
+    move: { zh: '喺 competitor 未知有機會之前，幫客定義問題。問題點定義，就決定咗邊個方案啱。', en: 'Define the problem with the customer before the competitor knows a deal exists. How the problem is framed decides which solution fits.' },
     death: { zh: '冇死，只係從來冇出現過：冇人去創造機會，等 RFP 嚟先反應。', en: 'It does not die; it never exists. Nobody creates the opportunity and the team waits for an RFP.' },
   },
   {
@@ -36,62 +36,62 @@ const STAGES: Stage[] = [
     google: { zh: 'AE 做 qualification 同見 economic buyer；partner manager 處理 deal registration 同避免 partner 撞車。', en: 'AE qualifies and reaches the economic buyer; partner manager handles deal registration and partner conflict.' },
     partner: { zh: 'Partner sales 登記機會、確認 MSA 狀態同 bench 人手；delivery lead 開始睇可行性。', en: 'Partner sales registers the opportunity, confirms MSA status and bench; delivery lead starts a feasibility view.' },
     artefact: { zh: 'Qualification 紀錄（MEDDICC）、deal registration、joint account plan 初稿。', en: 'Qualification record (MEDDICC), deal registration, first joint account plan.' },
-    move: { zh: '將評估標準同客嘅業務結果掛鈎（例如「理賠週期」），唔好畀人定成「邊個平台功能多」。', en: 'Tie the evaluation criteria to a business outcome (for example claims cycle time), not to a feature count.' },
+    move: { zh: '將評估標準同客嘅業務結果掛鈎（例如「claims 週期」），唔好畀人定成「邊個 platform 功能多」。', en: 'Tie the evaluation criteria to a business outcome (for example claims cycle time), not to a feature count.' },
     death: { zh: '「Happy ears」：得一個中層好鍾意，冇 economic buyer，冇日期。之後拖足一年。', en: 'Happy ears: one enthusiastic mid-level contact, no economic buyer, no date. It then drifts for a year.' },
   },
   {
     n: '2', shape: 50,
     name: { zh: '探索與方案成形', en: 'Discover / develop' },
     objective: { zh: '同業務同技術兩邊做 discovery，砌出方案形狀同量化嘅 business case。', en: 'Run discovery with business and technical sides; shape the solution and a quantified business case.' },
-    exit: { zh: '客認同嘅成功指標同基線、目標架構草圖、decision process 同 paper process 已寫低。', en: 'Customer-agreed success metrics and baseline, target architecture sketch, decision and paper process written down.' },
-    google: { zh: 'CE 帶 discovery workshop 同架構；AE 管 sponsor；partner manager 申請 workshop 資金（如適用）。', en: 'CE leads the discovery workshop and architecture; AE manages the sponsor; partner manager requests workshop funding where applicable.' },
+    exit: { zh: '客認同嘅成功 metric 同 baseline、目標 architecture 草圖、decision process 同 paper process 已寫低。', en: 'Customer-agreed success metrics and baseline, target architecture sketch, decision and paper process written down.' },
+    google: { zh: 'CE 帶 discovery workshop 同 architecture；AE 管 sponsor；partner manager 申請 workshop 資金（如適用）。', en: 'CE leads the discovery workshop and architecture; AE manages the sponsor; partner manager requests workshop funding where applicable.' },
     partner: { zh: 'Partner 帶行業 IP（data model、accelerator、預製 agent）同粗略 SOW 估算。', en: 'Partner brings industry IP (data models, accelerators, pre-built agents) and a rough SOW estimate.' },
-    artefact: { zh: 'Discovery 報告、business case、目標架構、粗略 SOW 同 consumption 估算。', en: 'Discovery read-out, business case, target architecture, rough SOW and consumption estimate.' },
-    move: { zh: '用 partner 嘅行業 IP 縮短 time to value，令對手嘅「通用平台」簡報顯得要由零開始。', en: 'Use the partner’s industry IP to shorten time to value so the competitor’s generic platform pitch looks like starting from zero.' },
-    death: { zh: '技術 discovery 做得好靚，但冇業務基線；business case 靠估，CFO 一問就散。', en: 'Beautiful technical discovery with no business baseline; the case is a guess and collapses at the CFO’s first question.' },
+    artefact: { zh: 'Discovery 報告、business case、目標 architecture、粗略 SOW 同 consumption 估算。', en: 'Discovery read-out, business case, target architecture, rough SOW and consumption estimate.' },
+    move: { zh: '用 partner 嘅行業 IP 縮短 time to value，令 competitor 嘅「通用 platform」簡報顯得要由零開始。', en: 'Use the partner’s industry IP to shorten time to value so the competitor’s generic platform pitch looks like starting from zero.' },
+    death: { zh: '技術 discovery 做得好靚，但冇業務 baseline；business case 靠估，CFO 一問就散。', en: 'Beautiful technical discovery with no business baseline; the case is a guess and collapses at the CFO’s first question.' },
   },
   {
     n: '3', shape: 25,
     name: { zh: '提案與 technical win', en: 'Propose / technical win' },
-    objective: { zh: '用 POC 或者 pilot 證明方案喺客自己嘅數據上面做到，攞到技術評審嘅明確支持。', en: 'Prove with a POC or pilot that the solution works on the customer’s own data; win the technical evaluator’s explicit preference.' },
-    exit: { zh: '預先同意嘅 POC 成功標準全部達到並有客簽名；安全同架構評審冇紅旗；有 production 路線圖。', en: 'Pre-agreed POC success criteria met and signed by the customer; no red flags from security and architecture review; a production path exists.' },
+    objective: { zh: '用 POC 或者 pilot 證明方案喺客自己嘅 data 上面做到，攞到技術評審嘅明確支持。', en: 'Prove with a POC or pilot that the solution works on the customer’s own data; win the technical evaluator’s explicit preference.' },
+    exit: { zh: '預先同意嘅 POC success criteria 全部達到並有客簽名；security 同 architecture 評審冇紅旗；有 production 路線圖。', en: 'Pre-agreed POC success criteria met and signed by the customer; no red flags from security and architecture review; a production path exists.' },
     google: { zh: 'CE 主持 POC 範圍同評審；partner manager 管 POC 資金同 stage-gate；AE 保持 economic buyer 參與。', en: 'CE owns POC scope and reviews; partner manager governs POC funding and stage-gates; AE keeps the economic buyer engaged.' },
-    partner: { zh: 'Partner delivery 落手做 POC；partner sales 準備 production SOW 同定價。', en: 'Partner delivery builds the POC; partner sales prepares the production SOW and price.' },
-    artefact: { zh: 'POC charter（成功標準、負責人、日期、退出條件）、提案、RFP 回覆。', en: 'POC charter (success criteria, owners, dates, exit criteria), proposal, RFP response.' },
-    move: { zh: 'POC 題目要揀喺你有結構性優勢嘅地方（例如跨雲原地讀數據），唔好同對手喺佢主場鬥。', en: 'Choose a POC topic where you have a structural advantage (for example reading data in place across clouds); do not fight on the competitor’s home ground.' },
-    death: { zh: 'POC 冇成功標準，做完大家都話「幾好」，然後冇下文：pilot purgatory。', en: 'A POC with no success criteria: everyone says it went well and nothing follows. Pilot purgatory.' },
+    partner: { zh: 'Partner delivery 落手做 POC；partner sales 準備 production SOW 同 pricing。', en: 'Partner delivery builds the POC; partner sales prepares the production SOW and price.' },
+    artefact: { zh: 'POC charter（success criteria、負責人、日期、退出條件）、提案、RFP 回覆。', en: 'POC charter (success criteria, owners, dates, exit criteria), proposal, RFP response.' },
+    move: { zh: 'POC 題目要揀喺你有結構性優勢嘅地方（例如 cross-cloud 原地讀 data），唔好同 competitor 喺佢主場鬥。', en: 'Choose a POC topic where you have a structural advantage (for example reading data in place across clouds); do not fight on the competitor’s home ground.' },
+    death: { zh: 'POC 冇 success criteria，做完大家都話「幾好」，然後冇下文：pilot purgatory。', en: 'A POC with no success criteria: everyone says it went well and nothing follows. Pilot purgatory.' },
   },
   {
     n: '4', shape: 10,
     name: { zh: '談判與承諾', en: 'Negotiate / commit' },
-    objective: { zh: '將 technical win 變成 business win：雲 commit、marketplace 採購同 services SOW 一齊簽。', en: 'Turn the technical win into a business win: cloud commit, marketplace purchases and services SOW signed together.' },
-    exit: { zh: '合約簽咗；SOW 有清楚範圍、假設、驗收；consumption 計劃同 milestone 寫入聯合計劃。', en: 'Contracts signed; SOW has clear scope, assumptions and acceptance; consumption plan and milestones are in the joint plan.' },
-    google: { zh: 'AE 帶商務談判（commit 同折扣係 Google 嘅決定）；partner manager 對齊 SOW 同資金。', en: 'AE leads the commercial negotiation (commit and discount are Google’s decisions); partner manager aligns SOW and funding.' },
-    partner: { zh: 'Partner 為自己嘅 services 定價同談 SOW；如果係 reseller，就處理 private offer 同賬單。', en: 'Partner prices and negotiates its own services SOW; if reselling, handles the private offer and billing.' },
-    artefact: { zh: 'Order form／commit 合約、SOW、marketplace private offer、聯合成功計劃。', en: 'Order form or commit contract, SOW, marketplace private offer, joint success plan.' },
-    move: { zh: '對手最後會用捆綁同折扣反擊。答案唔係鬥平，係將你嘅範圍收窄到對手捆綁唔到嘅 workload。', en: 'The competitor counters late with bundling and discount. The answer is not to match price; it is to narrow your scope to the workload their bundle does not cover.' },
-    death: { zh: '採購同法務拖死：新供應商冇 MSA，paper process 冇人一早問。', en: 'Procurement and legal stall it: a new vendor with no MSA, and nobody asked about the paper process early.' },
+    objective: { zh: '將 technical win 變成 business win：雲 commit、marketplace procurement 同 services SOW 一齊簽。', en: 'Turn the technical win into a business win: cloud commit, marketplace purchases and services SOW signed together.' },
+    exit: { zh: 'Contract 簽咗；SOW 有清楚範圍、假設、acceptance；consumption 計劃同 milestone 寫入聯合計劃。', en: 'Contracts signed; SOW has clear scope, assumptions and acceptance; consumption plan and milestones are in the joint plan.' },
+    google: { zh: 'AE 帶商務談判（commit 同 discount 係 Google 嘅決定）；partner manager 對齊 SOW 同資金。', en: 'AE leads the commercial negotiation (commit and discount are Google’s decisions); partner manager aligns SOW and funding.' },
+    partner: { zh: 'Partner 為自己嘅 services pricing 同談 SOW；如果係 reseller，就處理 private offer 同賬單。', en: 'Partner prices and negotiates its own services SOW; if reselling, handles the private offer and billing.' },
+    artefact: { zh: 'Order form／commit contract、SOW、marketplace private offer、聯合成功計劃。', en: 'Order form or commit contract, SOW, marketplace private offer, joint success plan.' },
+    move: { zh: 'Competitor 最後會用捆綁同 discount 反擊。答案唔係鬥平，係將你嘅範圍收窄到 competitor 捆綁唔到嘅 workload。', en: 'The competitor counters late with bundling and discount. The answer is not to match price; it is to narrow your scope to the workload their bundle does not cover.' },
+    death: { zh: 'Procurement 同法務拖死：新 vendor 冇 MSA，paper process 冇人一早問。', en: 'Procurement and legal stall it: a new vendor with no MSA, and nobody asked about the paper process early.' },
   },
   {
     n: '5', shape: 5,
-    name: { zh: '成交與上線', en: 'Closed-won / deploy' },
-    objective: { zh: '由簽約去到 production go-live。合約只係承諾，consumption 要上咗線先出現。', en: 'Get from signature to production go-live. A contract is a promise; consumption only appears once the workload is live.' },
-    exit: { zh: 'Production 驗收標準達到；有 run book 同支援安排；首個月有真實 consumption。', en: 'Production acceptance criteria met; run book and support in place; first month of real consumption.' },
+    name: { zh: '成交與 go-live', en: 'Closed-won / deploy' },
+    objective: { zh: '由簽約去到 production go-live。contract 只係承諾，consumption 要上咗線先出現。', en: 'Get from signature to production go-live. A contract is a promise; consumption only appears once the workload is live.' },
+    exit: { zh: 'Production acceptance 標準達到；有 run book 同支援安排；首個月有真實 consumption。', en: 'Production acceptance criteria met; run book and support in place; first month of real consumption.' },
     google: { zh: 'Customer success／CE 跟進採用；partner manager 追 consumption milestone 同資金 tranche。', en: 'Customer success and CE follow adoption; partner manager tracks consumption milestones and funding tranches.' },
-    partner: { zh: 'Partner delivery 負責交付、變更管理同用戶採用；有需要就開 change order。', en: 'Partner delivery owns delivery, change management and user adoption; raises change orders where needed.' },
-    artefact: { zh: 'Production 驗收簽署、go-live 報告、30/60/90 日 consumption 對比計劃。', en: 'Signed production acceptance, go-live report, 30/60/90-day consumption versus plan.' },
-    move: { zh: '舊供應商會趁交付延誤嚟反攻。準時上線本身就係最強嘅競爭動作。', en: 'The incumbent counter-attacks during any delivery slip. Going live on time is itself the strongest competitive move.' },
-    death: { zh: '簽咗但冇上線：數據權限、安全評審、人手被抽走。Commit 喺度，consumption 係零。', en: 'Signed but never live: data access, security review, staff pulled away. The commit exists; consumption is zero.' },
+    partner: { zh: 'Partner delivery 負責 delivery、變更管理同 user 採用；有需要就開 change order。', en: 'Partner delivery owns delivery, change management and user adoption; raises change orders where needed.' },
+    artefact: { zh: 'Production acceptance 簽署、go-live 報告、30/60/90 日 consumption 對比計劃。', en: 'Signed production acceptance, go-live report, 30/60/90-day consumption versus plan.' },
+    move: { zh: '舊 vendor 會趁 delivery 延誤嚟反攻。準時 go-live 本身就係最強嘅競爭動作。', en: 'The incumbent counter-attacks during any delivery slip. Going live on time is itself the strongest competitive move.' },
+    death: { zh: '簽咗但冇 go-live：data permission、security 評審、人手被抽走。Commit 喺度，consumption 係零。', en: 'Signed but never live: data access, security review, staff pulled away. The commit exists; consumption is zero.' },
   },
   {
     n: '+', shape: 60,
     name: { zh: '擴張', en: 'Expand' },
-    objective: { zh: 'Land 之後 expand：第二個 workload、更多用戶、更多數據。大部分終身價值喺呢度。', en: 'Land then expand: the second workload, more users, more data. Most lifetime value sits here.' },
+    objective: { zh: 'Land 之後 expand：第二個 workload、更多 user、更多 data。大部分終身價值喺呢度。', en: 'Land then expand: the second workload, more users, more data. Most lifetime value sits here.' },
     exit: { zh: '第二個 workload 已經入 Stage 1；客願意做 reference。', en: 'A second workload is qualified at Stage 1; the customer agrees to be a reference.' },
     google: { zh: 'AE 做 account planning；partner manager 檢討呢個 partner 值唔值得再投資。', en: 'AE runs account planning; partner manager reviews whether this partner merits further investment.' },
     partner: { zh: 'Partner 嘅駐場團隊最早見到下一個需求；managed services 令關係持續。', en: 'The partner’s on-site team sees the next need first; managed services keep the relationship continuous.' },
-    artefact: { zh: '價值實現報告（對照最初基線）、擴張 backlog、reference。', en: 'Value-realised report against the original baseline, expansion backlog, reference.' },
-    move: { zh: '第一個 workload 嘅數據同管治基礎，令第二個 workload 嘅邊際成本低過對手由零開始。', en: 'The data and governance foundation from workload one makes workload two cheaper for you than for a competitor starting cold.' },
+    artefact: { zh: '價值實現報告（對照最初 baseline）、擴張 backlog、reference。', en: 'Value-realised report against the original baseline, expansion backlog, reference.' },
+    move: { zh: '第一個 workload 嘅 data 同 governance 基礎，令第二個 workload 嘅邊際成本低過 competitor 由零開始。', en: 'The data and governance foundation from workload one makes workload two cheaper for you than for a competitor starting cold.' },
     death: { zh: '第一個 workload 冇量度過價值，講唔出數字，第二個就冇人批。', en: 'Nobody measured the value of workload one, so nobody approves workload two.' },
   },
 ];
@@ -104,7 +104,7 @@ function Lifecycle() {
   const rows: [string, string, B][] = [
     ['objective', lang === 'zh' ? '目標' : 'Objective', s.objective],
     ['exit', lang === 'zh' ? '退出條件（入下一階段）' : 'Exit criteria', s.exit],
-    ['google', lang === 'zh' ? '平台廠商角色（例：Google）' : 'Platform-vendor roles (e.g. Google)', s.google],
+    ['google', lang === 'zh' ? 'Platform vendor 角色（例：Google）' : 'Platform-vendor roles (e.g. Google)', s.google],
     ['partner', lang === 'zh' ? 'Partner 角色' : 'Partner roles', s.partner],
     ['artefact', lang === 'zh' ? '關鍵文件' : 'Key artefact', s.artefact],
     ['move', lang === 'zh' ? '競爭動作' : 'Competitive move', s.move],
@@ -113,7 +113,7 @@ function Lifecycle() {
   return (
     <Panel>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Eyebrow>{lang === 'zh' ? '銷售階段圖 · 行業慣例編號，各公司唔同' : 'Sales stage map · conventional numbering, varies by company'}</Eyebrow>
+        <Eyebrow>{lang === 'zh' ? 'Sales 階段圖 · 行業慣例編號，各公司唔同' : 'Sales stage map · conventional numbering, varies by company'}</Eyebrow>
         <Button size="sm" variant={hot ? 'primary' : 'soft'} onClick={() => setHot((v) => !v)}>
           {lang === 'zh' ? '結果其實喺邊度決定？' : 'Where is the outcome really decided?'}
         </Button>
@@ -164,11 +164,11 @@ function Lifecycle() {
 ===================================================================== */
 
 const AREAS: { id: string; label: B; partner: B }[] = [
-  { id: 'dw', label: { zh: 'Data warehouse', en: 'Data warehouse' }, partner: { zh: '有 warehouse 遷移工廠嘅 SI', en: 'SI with a warehouse-migration factory' } },
-  { id: 'lh', label: { zh: 'Lakehouse', en: 'Lakehouse' }, partner: { zh: '熟 Iceberg／Spark 嘅數據工程 boutique', en: 'Data-engineering boutique strong in Iceberg and Spark' } },
-  { id: 'db', label: { zh: 'Operational DB', en: 'Operational DB' }, partner: { zh: '做資料庫現代化（Oracle／SQL Server 遷出）嘅 SI', en: 'Database-modernisation SI (Oracle or SQL Server exits)' } },
-  { id: 'st', label: { zh: 'Streaming', en: 'Streaming' }, partner: { zh: '做實時數據管道嘅 cloud-native boutique', en: 'Cloud-native boutique building real-time pipelines' } },
-  { id: 'bi', label: { zh: 'BI', en: 'BI' }, partner: { zh: '有 semantic layer 經驗嘅 analytics 顧問', en: 'Analytics consultancy with semantic-layer experience' } },
+  { id: 'dw', label: { zh: 'Data warehouse', en: 'Data warehouse' }, partner: { zh: '有 warehouse migration 工廠嘅 SI', en: 'SI with a warehouse-migration factory' } },
+  { id: 'lh', label: { zh: 'Lakehouse', en: 'Lakehouse' }, partner: { zh: '熟 Iceberg／Spark 嘅 data engineering boutique', en: 'Data-engineering boutique strong in Iceberg and Spark' } },
+  { id: 'db', label: { zh: 'Operational DB', en: 'Operational DB' }, partner: { zh: '做 database 現代化（Oracle／SQL Server 遷出）嘅 SI', en: 'Database-modernisation SI (Oracle or SQL Server exits)' } },
+  { id: 'st', label: { zh: 'Streaming', en: 'Streaming' }, partner: { zh: '做 real-time data pipeline 嘅 cloud-native boutique', en: 'Cloud-native boutique building real-time pipelines' } },
+  { id: 'bi', label: { zh: 'BI', en: 'BI' }, partner: { zh: '有 semantic layer 經驗嘅 analytics consultant', en: 'Analytics consultancy with semantic-layer experience' } },
   { id: 'ai', label: { zh: 'AI platform', en: 'AI platform' }, partner: { zh: '有 FDE 團隊嘅 AI-native 公司', en: 'AI-native firm with a forward-deployed engineering team' } },
   { id: 'ag', label: { zh: 'Enterprise agents', en: 'Enterprise agents' }, partner: { zh: '有行業預製 agent 嘅 GSI 或 AI-native boutique', en: 'GSI or AI-native boutique with pre-built industry agents' } },
 ];
@@ -183,7 +183,7 @@ const ACCTS: Acct[] = [
   { name: 'Siam Agri Foods', sector: { zh: '製造', en: 'Manufacturing' }, mkt: 'TH', cells: ['-', '-', 'SQL Server:12', '-', 'Power BI:18', '-', '-'], headroom: 0, sponsor: 0, reg: 0, msa: null },
   { name: 'Mekong Digital Bank', sector: { zh: '銀行', en: 'Banking' }, mkt: 'VN', cells: ['G', '-', 'G', '-', 'G', '-', '-'], headroom: 0.6, sponsor: 1, reg: 1, msa: { zh: '有 MSA 嘅 Diamond MSP', en: 'Diamond MSP with an MSA' } },
   { name: 'Kinabalu Energy', sector: { zh: '能源', en: 'Energy' }, mkt: 'MY', cells: ['Fabric:26', 'Fabric:26', 'Azure SQL:26', 'Event Hubs:26', 'Power BI:26', 'Foundry:26', 'Copilot:26'], headroom: 0, sponsor: 0, reg: 0, msa: null },
-  { name: 'Formosa Chips', sector: { zh: '半導體', en: 'Semiconductor' }, mkt: 'TW', cells: ['G', 'Databricks:9', 'Oracle:20', 'G', 'G', '-', '-'], headroom: 0.4, sponsor: 0, reg: 0, msa: { zh: '有 MSA 嘅數據工程 boutique', en: 'Data-engineering boutique with an MSA' } },
+  { name: 'Formosa Chips', sector: { zh: '半導體', en: 'Semiconductor' }, mkt: 'TW', cells: ['G', 'Databricks:9', 'Oracle:20', 'G', 'G', '-', '-'], headroom: 0.4, sponsor: 0, reg: 0, msa: { zh: '有 MSA 嘅 data engineering boutique', en: 'Data-engineering boutique with an MSA' } },
   { name: 'Pearl Delta Logistics', sector: { zh: '物流', en: 'Logistics' }, mkt: 'HK', cells: ['Redshift:11', '-', 'Aurora:24', 'Kinesis:24', 'Quick:11', 'Bedrock:11', '-'], headroom: 0, sponsor: 1, reg: 0, msa: null },
   { name: 'Manila Pay', sector: { zh: '支付', en: 'Payments' }, mkt: 'PH', cells: ['G', '-', 'G', 'G', 'G', 'G', '-'], headroom: 0.8, sponsor: 1, reg: 0, msa: { zh: '有 MSA 嘅 AI-native boutique', en: 'AI-native boutique with an MSA' } },
   { name: 'Seoul Mobility', sector: { zh: '出行', en: 'Mobility' }, mkt: 'KR', cells: ['Snowflake:5', 'Databricks:17', 'Aurora:30', 'MSK:30', 'Tableau:12', 'Bedrock:17', '-'], headroom: 0, sponsor: 0, reg: 0, msa: null },
@@ -193,7 +193,7 @@ const ACCTS: Acct[] = [
 ];
 
 const SIGNALS: { id: 'timing' | 'headroom' | 'sponsor' | 'reg' | 'msa'; label: B; hint: B }[] = [
-  { id: 'timing', label: { zh: '合約時機', en: 'Contract timing' }, hint: { zh: '空白 = 1；有現任供應商 = max(0, 1 − 距離續約月數 ÷ 24)', en: 'Open = 1; incumbent = max(0, 1 − months to renewal ÷ 24)' } },
+  { id: 'timing', label: { zh: 'Contract 時機', en: 'Contract timing' }, hint: { zh: '空白 = 1；有現任 vendor = max(0, 1 − 距離 renewal 月數 ÷ 24)', en: 'Open = 1; incumbent = max(0, 1 − months to renewal ÷ 24)' } },
   { id: 'headroom', label: { zh: 'Cloud commit 餘額', en: 'Cloud commit headroom' }, hint: { zh: '未用嘅 Google commit 佔比（0–1）', en: 'Share of the Google commit still unused (0–1)' } },
   { id: 'sponsor', label: { zh: '高層 sponsor', en: 'Executive sponsor' }, hint: { zh: '有具名 sponsor = 1', en: 'A named sponsor exists = 1' } },
   { id: 'reg', label: { zh: '監管觸發', en: 'Regulatory trigger' }, hint: { zh: '有監管限期或新指引 = 1', en: 'A regulatory deadline or new guideline applies = 1' } },
@@ -279,7 +279,7 @@ function Whitespace() {
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11.5px] text-fg3">
         <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-sm border border-ok/30 bg-oksoft align-[-1px]" />{lang === 'zh' ? 'Google 已有 footprint' : 'Google footprint'}</span>
         <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-sm border border-dashed border-fg4 align-[-1px]" />{lang === 'zh' ? '空白（冇現任）' : 'Open (no incumbent)'}</span>
-        <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-sm bg-well align-[-1px]" />{lang === 'zh' ? '現任供應商 · 距離續約月數' : 'Incumbent · months to renewal'}</span>
+        <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-sm bg-well align-[-1px]" />{lang === 'zh' ? '現任 vendor · 距離 renewal 月數' : 'Incumbent · months to renewal'}</span>
         <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-full bg-brand align-[-1px]" />{lang === 'zh' ? '頭 8 個 play 嘅排名' : 'Rank among the top 8 plays'}</span>
       </div>
 
@@ -298,7 +298,7 @@ function Whitespace() {
                     <span className="gc-num font-semibold text-fg">{t.score.toFixed(0)}</span>
                   </div>
                   <div className="text-fg3">
-                    {t.cell.kind === 'open' ? (lang === 'zh' ? '空白，冇人要趕走' : 'Open: nobody to displace') : (lang === 'zh' ? `要取代 ${t.cell.vendor}，${t.cell.months} 個月後續約` : `Displace ${t.cell.vendor}; renewal in ${t.cell.months} months`)}
+                    {t.cell.kind === 'open' ? (lang === 'zh' ? '空白，冇人要趕走' : 'Open: nobody to displace') : (lang === 'zh' ? `要取代 ${t.cell.vendor}，${t.cell.months} 個月後 renewal` : `Displace ${t.cell.vendor}; renewal in ${t.cell.months} months`)}
                   </div>
                   <div className="mt-0.5 text-fg2">{lang === 'zh' ? '建議 partner：' : 'Partner: '}{(ac.msa ?? ar.partner)[lang]}{ac.msa ? (lang === 'zh' ? '（先用現成 MSA；能力唔夠先加專科 partner）' : ' (use the MSA first; add a specialist if capability is missing)') : ''}</div>
                 </li>
@@ -333,14 +333,14 @@ const KEY_ROLES: Role[] = ['eb', 'champ', 'block', 'tech'];
 /** g / p = relationship strength of the platform vendor / the partner: 0 none, 1 met, 2 trusted. */
 const PEOPLE: { id: string; title: B; clue: B; role: Role; g: 0 | 1 | 2; p: 0 | 1 | 2; why: B }[] = [
   { id: 'coo', title: { zh: 'Chief Operating Officer', en: 'Chief Operating Officer' }, role: 'eb', g: 0, p: 2,
-    clue: { zh: '理賠營運向佢匯報；今年目標係將理賠週期減三成。有自己嘅轉型預算。', en: 'Claims operations report to her; this year’s target is a 30% cut in claims cycle time. Holds her own transformation budget.' },
+    clue: { zh: 'Claims 營運向佢匯報；今年目標係將 claims 週期減三成。有自己嘅轉型預算。', en: 'Claims operations report to her; this year’s target is a 30% cut in claims cycle time. Holds her own transformation budget.' },
     why: { zh: '佢擁有個業務結果同預算，可以唔經 IT 都批到錢：呢個就係 economic buyer。CIO 有否決權，但錢唔係佢嘅。', en: 'She owns the outcome and the budget and can release money without IT: that is the economic buyer. The CIO has a veto, but it is not his money.' } },
   { id: 'cio', title: { zh: 'Chief Information Officer', en: 'Chief Information Officer' }, role: 'block', g: 1, p: 1,
-    clue: { zh: '啱啱續咗 Microsoft EA；公開講過「我哋係 Microsoft shop」。架構委員會主席。', en: 'Has just renewed the Microsoft EA; says publicly that the company is a Microsoft shop. Chairs the architecture board.' },
-    why: { zh: '佢個人聲譽押咗喺 EA 上面，新平台對佢係風險唔係功勞。唔處理佢，technical win 之後都會喺架構委員會死。', en: 'His reputation is tied to the EA; a new platform is risk to him, not credit. Left unaddressed, the deal dies at the architecture board after the technical win.' } },
+    clue: { zh: '啱啱續咗 Microsoft EA；公開講過「我哋係 Microsoft shop」。architecture 委員會主席。', en: 'Has just renewed the Microsoft EA; says publicly that the company is a Microsoft shop. Chairs the architecture board.' },
+    why: { zh: '佢個人聲譽押咗喺 EA 上面，新 platform 對佢係風險唔係功勞。唔處理佢，technical win 之後都會喺 architecture 委員會死。', en: 'His reputation is tied to the EA; a new platform is risk to him, not credit. Left unaddressed, the deal dies at the architecture board after the technical win.' } },
   { id: 'cdo', title: { zh: 'Chief Data Officer', en: 'Chief Data Officer' }, role: 'tech', g: 2, p: 0,
-    clue: { zh: '管 Snowflake 同數據管治；會親自睇架構圖同問數據喺邊度處理。', en: 'Runs Snowflake and data governance; reads architecture diagrams herself and asks where data is processed.' },
-    why: { zh: '佢評方案啱唔啱、安唔安全，但佢批唔到營運預算：係 technical evaluator，唔係 economic buyer。', en: 'She judges whether the design is sound and safe but cannot release the operations budget: technical evaluator, not economic buyer.' } },
+    clue: { zh: '管 Snowflake 同 data governance；會親自睇 architecture 圖同問 data 喺邊度處理。', en: 'Runs Snowflake and data governance; reads architecture diagrams herself and asks where data is processed.' },
+    why: { zh: '佢評方案啱唔啱、安唔 security，但佢批唔到營運預算：係 technical evaluator，唔係 economic buyer。', en: 'She judges whether the design is sound and safe but cannot release the operations budget: technical evaluator, not economic buyer.' } },
   { id: 'claims', title: { zh: 'Head of Claims Transformation', en: 'Head of Claims Transformation' }, role: 'champ', g: 1, p: 2,
     clue: { zh: '主動約你開會、畀內部數字你、話你知邊個反對。佢升職就睇呢個項目。', en: 'Sets up meetings for you, shares internal numbers and tells you who objects. His promotion depends on this programme.' },
     why: { zh: 'Champion 嘅三個測試：有影響力、有個人得益、肯喺你唔喺度嗰陣幫你講說話。佢三樣都有。', en: 'The three champion tests: influence, personal win, and sells for you when you are not in the room. He passes all three.' } },
@@ -351,11 +351,11 @@ const PEOPLE: { id: string; title: B; clue: B; role: Role; g: 0 | 1 | 2; p: 0 | 
     clue: { zh: '負責寫評估標準同 POC 測試項目，向 CIO 匯報。', en: 'Writes the evaluation criteria and the POC test items; reports to the CIO.' },
     why: { zh: '寫評估標準嗰個人就係 technical evaluator。Stage 0–1 要影響嘅就係佢枝筆。', en: 'Whoever writes the evaluation criteria is a technical evaluator. In Stage 0–1 this is the pen you want to influence.' } },
   { id: 'proc', title: { zh: 'Head of Procurement', en: 'Head of Procurement' }, role: 'infl', g: 0, p: 2,
-    clue: { zh: '管供應商引入同 MSA。Partner 已經喺佢嘅 approved vendor list。', en: 'Runs vendor onboarding and MSAs. The partner is already on her approved vendor list.' },
+    clue: { zh: '管 vendor 引入同 MSA。Partner 已經喺佢嘅 approved vendor list。', en: 'Runs vendor onboarding and MSAs. The partner is already on her approved vendor list.' },
     why: { zh: '佢唔決定買唔買，但決定幾快買到：paper process。Partner 嘅現成 MSA 喺呢度值幾個月。', en: 'She does not decide whether to buy, only how fast: the paper process. The partner’s MSA is worth months here.' } },
   { id: 'cfo', title: { zh: 'Chief Financial Officer', en: 'Chief Financial Officer' }, role: 'infl', g: 0, p: 1,
     clue: { zh: '超過某個金額先要佢批；關心 Azure commit 用唔用得晒。', en: 'Approves only above a threshold; worried about whether the Azure commit will be consumed.' },
-    why: { zh: '今次金額喺 COO 權限之內，所以 CFO 係 influencer。金額一過線，economic buyer 就會變成佢：power map 要跟住 deal 大細更新。', en: 'This deal sits inside the COO’s authority, so the CFO is an influencer. Above the threshold the economic buyer becomes him: the power map must be updated as the deal size changes.' } },
+    why: { zh: '今次金額喺 COO permission 之內，所以 CFO 係 influencer。金額一過線，economic buyer 就會變成佢：power map 要跟住 deal 大細更新。', en: 'This deal sits inside the COO’s authority, so the CFO is an influencer. Above the threshold the economic buyer becomes him: the power map must be updated as the deal size changes.' } },
 ];
 
 function Dots({ n }: { n: number }) {
@@ -381,7 +381,7 @@ function PowerMap() {
       </div>
       <p className="mt-2 text-[13px] leading-[1.65] text-fg2">
         {lang === 'zh'
-          ? 'Deal：用 AI agent 處理理賠文件，金額喺 COO 權限之內。睇每個人嘅線索，幫佢揀角色，然後撳「對答案」。圓點係關係強度：○○ 未見過，●○ 見過，●● 有信任。'
+          ? 'Deal：用 AI agent 處理 claims 文件，金額喺 COO permission 之內。睇每個人嘅線索，幫佢揀角色，然後撳「對答案」。圓點係關係強度：○○ 未見過，●○ 見過，●● 有信任。'
           : 'The deal: AI agents on claims documents, sized inside the COO’s authority. Read each clue, assign a role, then check. Dots show relationship strength: ○○ never met, ●○ met, ●● trusted.'}
       </p>
       <div className="mt-3 grid gap-2 lg:grid-cols-2">
@@ -428,7 +428,7 @@ function PowerMap() {
             </ul>
             <p className="mt-2">
               {lang === 'zh'
-                ? '睇法：關鍵角色 = economic buyer、champion、blocker、technical evaluator 共 6 人。Google 自己只得 1/6 有信任關係（CDO）；partner 有 2/6（COO、理賠轉型主管）。合埋 3/6：economic buyer 係靠 partner 先入到去。剩低嘅缺口全部同 CIO 條線同風險簽核有關，呢個就係下一步要補嘅地方：一個未見過嘅 CRO 可以令成個 production 上唔到線。'
+                ? '睇法：關鍵角色 = economic buyer、champion、blocker、technical evaluator 共 6 人。Google 自己只得 1/6 有信任關係（CDO）；partner 有 2/6（COO、claims 轉型主管）。合埋 3/6：economic buyer 係靠 partner 先入到去。剩低嘅缺口全部同 CIO 條線同風險簽核有關，呢個就係下一步要補嘅地方：一個未見過嘅 CRO 可以令成個 production 上唔到線。'
                 : 'How to read it: key roles are the economic buyer, champion, blockers and technical evaluators, six people. Google alone has a trusted relationship with 1 of 6 (the CDO); the partner has 2 of 6 (the COO and the Head of Claims Transformation). Together 3 of 6: the economic buyer is reachable only through the partner. Every remaining gap sits on the CIO’s line or in risk sign-off, which is the next thing to fix: a CRO nobody has met can keep the whole thing out of production.'}
             </p>
           </div>

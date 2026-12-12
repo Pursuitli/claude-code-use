@@ -30,7 +30,7 @@ export function GlossaryView() {
       <div className="sticky top-[52px] z-10 -mx-1 mt-5 flex flex-wrap items-center gap-2 bg-canvas/90 px-1 py-2.5 backdrop-blur">
         <label className="flex h-9 min-w-[220px] flex-1 items-center gap-2 rounded-lg border border-rule bg-panel px-3 sm:max-w-[340px]">
           <Search className="h-3.5 w-3.5 text-fg3" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={zh ? '篩選詞彙…' : 'Filter terms…'} className="w-full bg-transparent text-[13.5px] text-fg outline-none placeholder:text-fg4" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={zh ? 'Filter 詞彙…' : 'Filter terms…'} className="w-full bg-transparent text-[13.5px] text-fg outline-none placeholder:text-fg4" />
         </label>
         <select value={mod} onChange={(e) => setMod(e.target.value)} className="h-9 rounded-lg border border-rule bg-panel px-2.5 text-[13px] text-fg">
           <option value="all">{zh ? '全部單元' : 'All modules'}</option>

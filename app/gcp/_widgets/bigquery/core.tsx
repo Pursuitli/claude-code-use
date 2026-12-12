@@ -42,7 +42,7 @@ function ResultTable({ r }: { r: SqlResult }) {
             ))}
           </tbody>
         </table>
-        {r.rows.length === 0 && <div className="px-3 py-6 text-center text-[13px] text-fg3">{lang === 'zh' ? '查詢成功，但冇任何行符合。' : 'Query succeeded with zero rows.'}</div>}
+        {r.rows.length === 0 && <div className="px-3 py-6 text-center text-[13px] text-fg3">{lang === 'zh' ? 'Query 成功，但冇任何行符合。' : 'Query succeeded with zero rows.'}</div>}
       </div>
       <div className="mt-1.5 flex flex-wrap gap-x-4 text-[11.5px] text-fg3">
         <span className="gc-num">{r.rowCount.toLocaleString()} {lang === 'zh' ? '行' : 'rows'}{r.truncated ? (lang === 'zh' ? `（只顯示頭 ${r.rows.length} 行）` : ` (first ${r.rows.length} shown)`) : ''}</span>
@@ -73,7 +73,7 @@ function SchemaBrowser({ onInsert }: { onInsert: (s: string) => void }) {
                 </div>
                 {isOpen && (
                   <div className="mb-1.5 ml-4 border-l border-rule pl-2">
-                    <div className="py-0.5 text-[11.5px] leading-snug text-fg3">{t.desc[lang]}{t.sim.partitionBy && <> · <span className="text-fg2">{lang === 'zh' ? '分區' : 'partition'}: <span className="gc-mono">{t.sim.partitionBy}</span></span></>}{t.sim.clusterBy && <> · <span className="text-fg2">{lang === 'zh' ? '分群' : 'cluster'}: <span className="gc-mono">{t.sim.clusterBy.join(', ')}</span></span></>}</div>
+                    <div className="py-0.5 text-[11.5px] leading-snug text-fg3">{t.desc[lang]}{t.sim.partitionBy && <> · <span className="text-fg2">{lang === 'zh' ? 'Partition' : 'partition'}: <span className="gc-mono">{t.sim.partitionBy}</span></span></>}{t.sim.clusterBy && <> · <span className="text-fg2">{lang === 'zh' ? 'Clustering' : 'cluster'}: <span className="gc-mono">{t.sim.clusterBy.join(', ')}</span></span></>}</div>
                     {t.columns.map((c) => (
                       <button key={c.name} type="button" onClick={() => onInsert(c.name)} title={c.desc[lang]} className="flex w-full items-baseline gap-2 rounded px-1 py-[3px] text-left hover:bg-well">
                         <span className="gc-mono text-fg">{c.name}</span><span className="gc-mono text-[10.5px] text-fg4">{c.type}</span>
@@ -99,10 +99,10 @@ function CostPanel({ sql }: { sql: string }) {
   const worst = useMemo(() => estimateCost(sql, { partitioned: false, clustered: false }), [sql]);
   const NOTE: Record<string, { zh: string; en: string; tone: 'ok' | 'warn' | 'mute' }> = {
     pruned: { zh: '已裁剪', en: 'pruned', tone: 'ok' },
-    'no-filter': { zh: '冇用到篩選', en: 'no filter on it', tone: 'warn' },
-    'function-on-column': { zh: '分區欄被函數包住：裁剪失效', en: 'column wrapped in a function: no pruning', tone: 'warn' },
-    'not-partitioned': { zh: '呢張表冇分區', en: 'table not partitioned', tone: 'mute' },
-    'not-clustered': { zh: '呢張表冇分群', en: 'table not clustered', tone: 'mute' },
+    'no-filter': { zh: '冇用到 filter', en: 'no filter on it', tone: 'warn' },
+    'function-on-column': { zh: 'Partition 欄被 function 包住：裁剪失效', en: 'column wrapped in a function: no pruning', tone: 'warn' },
+    'not-partitioned': { zh: '呢 張 table 冇 partition', en: 'table not partitioned', tone: 'mute' },
+    'not-clustered': { zh: '呢 張 table 冇 clustering', en: 'table not clustered', tone: 'mute' },
     off: { zh: '已熄', en: 'switched off', tone: 'mute' },
   };
   const Toggle = ({ on, set, label }: { on: boolean; set: (v: boolean) => void; label: string }) => (
@@ -117,28 +117,28 @@ function CostPanel({ sql }: { sql: string }) {
         <SimBadge>{zh ? '成本模擬 · 示意' : 'Cost simulation · illustrative'}</SimBadge>
       </div>
       <p className="mt-1 text-[12px] leading-[1.6] text-fg3">
-        {zh ? `本機表得幾千行；呢度假設同一張表喺生產有幾十億行，再用 on-demand 牌價（US$${ON_DEMAND_USD_PER_TIB}/TiB，2026-12-12 查閱）估算。真實 BigQuery 用 dry run 會話你知確實數字。`
+        {zh ? `本機表得幾千行；呢度假設同一 張 table 喺生產有幾十億行，再用 on-demand 牌價（US$${ON_DEMAND_USD_PER_TIB}/TiB，2026-12-12 查閱）估算。真實 BigQuery 用 dry run 會話你知確實數字。`
           : `The local tables hold a few thousand rows; this pretends the same tables hold billions in production and applies the on-demand list price (US$${ON_DEMAND_USD_PER_TIB}/TiB, checked 2026-12-12). Real BigQuery gives the exact figure with a dry run.`}
       </p>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-        <Toggle on={partitioned} set={setPartitioned} label={zh ? '表有分區（partitioned）' : 'Tables are partitioned'} />
-        <Toggle on={clustered} set={setClustered} label={zh ? '表有分群（clustered）' : 'Tables are clustered'} />
+        <Toggle on={partitioned} set={setPartitioned} label={zh ? '表有 partition （partitioned）' : 'Tables are partitioned'} />
+        <Toggle on={clustered} set={setClustered} label={zh ? '表有 clustering （clustered）' : 'Tables are clustered'} />
       </div>
       {est.tables.length === 0 ? (
         <div className="mt-3 text-[12.5px] text-fg3">{zh ? '未偵測到示範表。' : 'No sample table detected in the query.'}</div>
       ) : (
         <>
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            <div className="rounded-lg border border-rule2 bg-canvas px-3 py-2"><div className="text-[11px] text-fg3">{zh ? '掃描量' : 'Bytes scanned'}</div><div className="gc-num text-[17px] font-semibold text-fg">{fmt.bytes(est.bytes)}</div></div>
+            <div className="rounded-lg border border-rule2 bg-canvas px-3 py-2"><div className="text-[11px] text-fg3">{zh ? 'Bytes scanned' : 'Bytes scanned'}</div><div className="gc-num text-[17px] font-semibold text-fg">{fmt.bytes(est.bytes)}</div></div>
             <div className="rounded-lg border border-rule2 bg-canvas px-3 py-2"><div className="text-[11px] text-fg3">{zh ? '每次執行成本' : 'Cost per run'}</div><div className="gc-num text-[17px] font-semibold text-fg">{est.usd < 0.01 ? '<$0.01' : fmt.usd(est.usd, 2)}</div></div>
             <div className="rounded-lg border border-rule2 bg-canvas px-3 py-2"><div className="text-[11px] text-fg3">{zh ? '每日跑 200 次／月' : '200 runs a day, monthly'}</div><div className="gc-num text-[17px] font-semibold text-fg">{fmt.usdK(est.usd * 200 * 30)}</div></div>
-            <div className="rounded-lg border border-rule2 bg-canvas px-3 py-2"><div className="text-[11px] text-fg3">{zh ? '對比最差寫法（SELECT *、冇分區分群）' : 'vs worst case (SELECT *, no partition/cluster)'}</div><div className="gc-num text-[17px] font-semibold text-ok">{est.fullScanBytes > 0 ? `−${(100 * (1 - est.bytes / est.fullScanBytes)).toFixed(est.bytes / est.fullScanBytes < 0.01 ? 2 : 0)}%` : '–'}</div></div>
+            <div className="rounded-lg border border-rule2 bg-canvas px-3 py-2"><div className="text-[11px] text-fg3">{zh ? '對比最差寫法（SELECT *、冇 partition clustering）' : 'vs worst case (SELECT *, no partition/cluster)'}</div><div className="gc-num text-[17px] font-semibold text-ok">{est.fullScanBytes > 0 ? `−${(100 * (1 - est.bytes / est.fullScanBytes)).toFixed(est.bytes / est.fullScanBytes < 0.01 ? 2 : 0)}%` : '–'}</div></div>
           </div>
           <div className="mt-3 overflow-x-auto">
             <table className="w-full min-w-[560px] border-collapse text-[12px]">
               <thead><tr className="text-left text-[11px] text-fg3">
                 <th className="py-1 pr-3 font-medium">{zh ? '表（模擬行數）' : 'Table (simulated rows)'}</th><th className="py-1 pr-3 font-medium">{zh ? '讀取欄' : 'Columns read'}</th>
-                <th className="py-1 pr-3 font-medium">{zh ? '分區' : 'Partitions'}</th><th className="py-1 pr-3 font-medium">{zh ? '分群' : 'Clustering'}</th><th className="py-1 text-right font-medium">{zh ? '掃描' : 'Scanned'}</th>
+                <th className="py-1 pr-3 font-medium">{zh ? 'Partition' : 'Partitions'}</th><th className="py-1 pr-3 font-medium">{zh ? 'Clustering' : 'Clustering'}</th><th className="py-1 text-right font-medium">{zh ? 'Scan' : 'Scanned'}</th>
               </tr></thead>
               <tbody>
                 {est.tables.map((t) => {
@@ -159,9 +159,9 @@ function CostPanel({ sql }: { sql: string }) {
             </table>
           </div>
           <p className="mt-2 text-[11.5px] leading-[1.6] text-fg3">
-            {zh ? '算式：模擬行數 × 被讀取欄嘅每行 bytes × 留低嘅分區比例 × 留低嘅 block 比例。' : 'Formula: simulated rows × bytes per row of the columns read × fraction of partitions kept × fraction of blocks kept.'}
-            {worst.bytes > est.bytes && <> {zh ? `同一句查詢喺冇分區冇分群嘅表：${fmt.bytes(worst.bytes)}（${fmt.usd(worst.usd, 2)}）。` : `Same query on an unpartitioned, unclustered table: ${fmt.bytes(worst.bytes)} (${fmt.usd(worst.usd, 2)}).`}</>}
-            {' '}{zh ? '呢個係睇 SQL 文字嘅教學估算，唔係查詢規劃器。' : 'This is a teaching heuristic that reads the SQL text, not a query planner.'}
+            {zh ? '算式：模擬行數 × 被讀取欄嘅每行 bytes × 留低嘅 partition 比例 × 留低嘅 block 比例。' : 'Formula: simulated rows × bytes per row of the columns read × fraction of partitions kept × fraction of blocks kept.'}
+            {worst.bytes > est.bytes && <> {zh ? `同一句 query 喺冇 partition 冇 clustering 嘅表：${fmt.bytes(worst.bytes)}（${fmt.usd(worst.usd, 2)}）。` : `Same query on an unpartitioned, unclustered table: ${fmt.bytes(worst.bytes)} (${fmt.usd(worst.usd, 2)}).`}</>}
+            {' '}{zh ? '呢個係睇 SQL 文字嘅教學估算，唔係 query 規劃器。' : 'This is a teaching heuristic that reads the SQL text, not a query planner.'}
           </p>
         </>
       )}
@@ -207,7 +207,7 @@ function Playground() {
     <div>
       <div className="mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-brand/30 bg-brandsoft/60 px-3.5 py-2.5 text-[12.5px] leading-[1.6] text-fg2">
         <SimBadge>{zh ? '本地模擬 · 唔係真 BigQuery' : 'Local simulation · not real BigQuery'}</SimBadge>
-        <span>{zh ? '查詢喺你部機嘅瀏覽器入面用 DuckDB-WASM 執行，數據係虛構、得幾千行。SQL 語法用 BigQuery 都接受嘅寫法；成本面板係另一個獨立嘅示意模型。' : 'Queries run in your browser on DuckDB-WASM over a few thousand fictional rows. The SQL is written in a form BigQuery also accepts; the cost panel is a separate illustrative model.'}</span>
+        <span>{zh ? 'Query 喺你部機嘅瀏覽器入面用 DuckDB-WASM 執行，data 係虛構、得幾千行。SQL 語法用 BigQuery 都接受嘅寫法；成本面板係另一個獨立嘅示意 model。' : 'Queries run in your browser on DuckDB-WASM over a few thousand fictional rows. The SQL is written in a form BigQuery also accepts; the cost panel is a separate illustrative model.'}</span>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[290px_minmax(0,1fr)]">
@@ -252,11 +252,11 @@ function Playground() {
               className="gc-mono block w-full resize-y bg-well/50 px-3.5 py-3 text-[13px] leading-[1.6] text-fg outline-none" />
           </div>
 
-          {engine.state === 'loading' && <div className="flex items-center gap-2 rounded-lg border border-rule bg-panel px-3.5 py-3 text-[13px] text-fg3"><Loader2 className="h-4 w-4 animate-spin" />{zh ? '載入瀏覽器內嘅 SQL 引擎同示範數據（首次約幾秒）…' : 'Loading the in-browser SQL engine and sample data (a few seconds the first time)…'}</div>}
-          {engine.state === 'error' && <div className="rounded-lg border border-bad/30 bg-badsoft px-3.5 py-3 text-[13px] text-bad">{zh ? 'SQL 引擎載入失敗：' : 'The SQL engine failed to load: '}{engine.error}<Button size="sm" className="ml-3" onClick={engine.start}>{zh ? '再試' : 'Retry'}</Button></div>}
+          {engine.state === 'loading' && <div className="flex items-center gap-2 rounded-lg border border-rule bg-panel px-3.5 py-3 text-[13px] text-fg3"><Loader2 className="h-4 w-4 animate-spin" />{zh ? '載入瀏覽器內嘅 SQL engine 同示範 data （首次約幾秒）…' : 'Loading the in-browser SQL engine and sample data (a few seconds the first time)…'}</div>}
+          {engine.state === 'error' && <div className="rounded-lg border border-bad/30 bg-badsoft px-3.5 py-3 text-[13px] text-bad">{zh ? 'SQL engine 載入失敗：' : 'The SQL engine failed to load: '}{engine.error}<Button size="sm" className="ml-3" onClick={engine.start}>{zh ? '再試' : 'Retry'}</Button></div>}
           {error && (
             <div className="rounded-lg border border-bad/30 bg-badsoft px-3.5 py-3">
-              <div className="text-[12.5px] font-semibold text-bad">{zh ? '查詢出錯' : 'Query error'}</div>
+              <div className="text-[12.5px] font-semibold text-bad">{zh ? 'Query 出錯' : 'Query error'}</div>
               <pre className="gc-mono mt-1 text-[12px] leading-[1.55] whitespace-pre-wrap text-fg2">{error}</pre>
               <div className="mt-1.5 text-[12px] text-fg3">{zh ? '常見原因：欄名打錯、SELECT 入面有欄冇放入 GROUP BY、字串用咗雙引號。' : 'Usual causes: a misspelt column, a selected column missing from GROUP BY, double quotes around a string.'}</div>
             </div>
@@ -332,7 +332,7 @@ function SqlVisual() {
   return (
     <div className="rounded-xl border border-rule p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Segmented size="sm" value={tab} onChange={setTab} options={[{ value: 'join', label: 'JOIN' }, { value: 'group', label: 'GROUP BY' }, { value: 'window', label: zh ? '窗口函數' : 'Window function' }]} />
+        <Segmented size="sm" value={tab} onChange={setTab} options={[{ value: 'join', label: 'JOIN' }, { value: 'group', label: 'GROUP BY' }, { value: 'window', label: zh ? 'Window function' : 'Window function' }]} />
         <span className="text-[11.5px] text-fg3">{zh ? '同一個顏色＝同一個 key' : 'Same colour = same key'}</span>
       </div>
 
@@ -343,10 +343,10 @@ function SqlVisual() {
             <code className="gc-mono rounded bg-well px-2 py-1 text-[11.5px] text-fg">FROM txns t {jt === 'left' ? 'LEFT ' : ''}JOIN accounts a ON t.acct = a.acct</code>
           </div>
           <div className="grid gap-3 md:grid-cols-[1fr_1fr_1.4fr]">
-            <Mini title="txns" cols={['id', 'acct', 'amt']} rows={TX.map((t) => [t.id, t.acct, t.amt])} rowStyle={(i) => ({ background: tint(TX[i].acct, accts) })} note={zh ? '事實表：六筆交易' : 'Fact table: six transactions'} />
-            <Mini title="accounts" cols={['acct', 'owner', 'seg']} rows={AC.map((a) => [a.acct, a.owner, a.seg])} rowStyle={(i) => ({ background: tint(AC[i].acct, accts) })} note={zh ? '維度表：四個戶口' : 'Dimension table: four accounts'} />
+            <Mini title="txns" cols={['id', 'acct', 'amt']} rows={TX.map((t) => [t.id, t.acct, t.amt])} rowStyle={(i) => ({ background: tint(TX[i].acct, accts) })} note={zh ? 'Fact table：六筆 transaction' : 'Fact table: six transactions'} />
+            <Mini title="accounts" cols={['acct', 'owner', 'seg']} rows={AC.map((a) => [a.acct, a.owner, a.seg])} rowStyle={(i) => ({ background: tint(AC[i].acct, accts) })} note={zh ? 'Dimension table：四個戶口' : 'Dimension table: four accounts'} />
             <Mini title={zh ? '結果' : 'result'} cols={['id', 'acct', 'amt', 'owner', 'seg']} rows={joined.map((r) => [r.id, r.acct, r.amt, r.owner, r.seg])} rowStyle={(i) => ({ background: tint(joined[i].acct, accts) })}
-              note={jt === 'inner' ? (zh ? '交易 6（A9）喺 accounts 搵唔到配對，所以消失咗。A4 冇交易，都唔會出現。' : 'Transaction 6 (A9) has no match in accounts, so it disappears. A4 has no transactions, so it never appears.') : (zh ? '交易 6 留低，右邊欄填 NULL。LEFT JOIN 保留左表全部行。' : 'Transaction 6 is kept with NULLs on the right. LEFT JOIN keeps every row of the left table.')} />
+              note={jt === 'inner' ? (zh ? 'Transaction 6（A9）喺 accounts 搵唔到配對，所以消失咗。A4 冇 transaction，都唔會出現。' : 'Transaction 6 (A9) has no match in accounts, so it disappears. A4 has no transactions, so it never appears.') : (zh ? 'Transaction 6 留低，右邊欄填 NULL。LEFT JOIN 保留左表全部行。' : 'Transaction 6 is kept with NULLs on the right. LEFT JOIN keeps every row of the left table.')} />
           </div>
         </div>
       )}
@@ -368,7 +368,7 @@ function SqlVisual() {
         <div className="gc-fade mt-3">
           <code className="gc-mono mb-3 inline-block rounded bg-well px-2 py-1 text-[11.5px] leading-[1.6] text-fg">SUM(amt) OVER (PARTITION BY acct ORDER BY id) AS running, SUM(amt) OVER (PARTITION BY acct) AS acct_total</code>
           <Mini title={zh ? '結果' : 'result'} cols={['id', 'acct', 'amt', 'running', 'acct_total']} rows={windowed.map((r) => [r.id, r.acct, r.amt, r.run, r.tot])} rowStyle={(i) => ({ background: tint(windowed[i].acct, accts) })}
-            note={zh ? '仍然係六行：窗口函數唔會壓行。每行多咗兩欄，係喺「同一個顏色」嘅窗口入面計出嚟。有 ORDER BY 就逐行累計，冇就成個窗口一齊計。' : 'Still six rows: a window function never collapses rows. Each row gains two columns computed over its own colour. With ORDER BY it accumulates row by row; without, it covers the whole window.'} />
+            note={zh ? '仍然係六行：window function 唔會壓行。每行多咗兩欄，係喺「同一個顏色」嘅窗口入面計出嚟。有 ORDER BY 就逐行累計，冇就成個窗口一齊計。' : 'Still six rows: a window function never collapses rows. Each row gains two columns computed over its own colour. With ORDER BY it accumulates row by row; without, it covers the whole window.'} />
         </div>
       )}
     </div>

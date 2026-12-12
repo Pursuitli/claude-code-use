@@ -37,7 +37,7 @@ function Bank() {
       </div>
       <div className="mt-2 space-y-3">
         {list.map((q) => <InterviewCard key={q.id} q={q} n={ALL.indexOf(q) + 1} />)}
-        {list.length === 0 && <div className="rounded-xl border border-dashed border-rule p-8 text-center text-[14px] text-fg3">{zh ? '呢個篩選冇題目。' : 'No questions match this filter.'}</div>}
+        {list.length === 0 && <div className="rounded-xl border border-dashed border-rule p-8 text-center text-[14px] text-fg3">{zh ? '呢個 filter 冇題目。' : 'No questions match this filter.'}</div>}
       </div>
     </div>
   );

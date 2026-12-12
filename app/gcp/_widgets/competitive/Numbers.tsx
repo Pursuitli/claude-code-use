@@ -30,10 +30,10 @@ export function Numbers() {
       </div>
       <div className="mt-2 text-[12px] leading-[1.6] text-fg3">
         {view === 'run' && (zh
-          ? '年化 = 最新一季收入 × 4（AWS、Azure、Google Cloud、Snowflake，係我哋嘅算術）；Databricks、OpenAI、Anthropic 用自行公佈嘅 run-rate。時期唔同，唔可以當同一日嘅快照。'
+          ? '年化 = 最新一季收入 × 4（AWS、Azure、Google Cloud、Snowflake，係我哋嘅算術）；Databricks、OpenAI、Anthropic 用自行公佈嘅 run-rate。時期唔同，唔可以當同一日嘅 snapshot。'
           : 'Annualised = latest quarter × 4 for AWS, Azure, Google Cloud and Snowflake (our arithmetic); Databricks, OpenAI and Anthropic are self-reported run-rates. Periods differ, so this is not a same-day snapshot.')}
         {view === 'growth' && (zh
-          ? 'Google Cloud 嘅 103% 包括 TPU 硬件銷售；Databricks 係「超過 80%」（2026 Q2，自行公佈）；Snowflake 係產品收入增長。OpenAI 同 Anthropic 無可靠嘅同口徑增長率，所以唔畫。'
+          ? 'Google Cloud 嘅 103% 包括 TPU 硬件 sales；Databricks 係「超過 80%」（2026 Q2，自行公佈）；Snowflake 係產品收入增長。OpenAI 同 Anthropic 無可靠嘅同口徑增長率，所以唔畫。'
           : 'Google Cloud’s 103% includes TPU hardware sales; Databricks is “more than 80%” (Q2 2026, self-reported); Snowflake is product-revenue growth. OpenAI and Anthropic have no reliable like-for-like growth rate, so they are not plotted.')}
         {view === 'share' && (zh
           ? 'Synergy Research，全球 cloud infrastructure 服務份額。市場 Q3 2026 約 $168B，+55%。Google 一年升 3 個百分點，但仍然排第三。未搵到 2026 年 Canalys/Omdia 數字做對照。'

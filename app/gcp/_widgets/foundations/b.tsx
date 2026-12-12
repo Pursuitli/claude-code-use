@@ -62,7 +62,7 @@ function iceAppend(t: ITable): ITable {
     ...t, files: [...t.files, f], mans: [...t.mans, man], snaps: [...t.snaps, s], nf: t.nf + 1, nm: t.nm + 1, ns: t.ns + 1,
     metas: [...t.metas, { v: m.v + 1, schema: m.schema, snaps: [...m.snaps, s.id], cur: s.id }],
     log: [
-      `APPEND：寫咗 1 個新 Parquet（${f.id}）、1 個 manifest、1 個 manifest list、1 個新 metadata.json，然後 catalog 指針由 v${m.v} 原子切換去 v${m.v + 1}。舊檔案改咗 0 個。`,
+      `APPEND：寫咗 1 個新 Parquet（${f.id}）、1 個 manifest、1 個 manifest list、1 個新 metadata.json，然後 catalog 指針由 v${m.v} 原子切換去 v${m.v + 1}。舊 file 改咗 0 個。`,
       `APPEND: wrote 1 new Parquet file (${f.id}), 1 manifest, 1 manifest list and 1 new metadata.json, then atomically swapped the catalog pointer v${m.v} → v${m.v + 1}. Existing files rewritten: 0.`,
     ],
   };
@@ -101,7 +101,7 @@ function iceDelete(t: ITable, mode: 'mor' | 'cow'): ITable {
     ...t, files: [...t.files, f], mans: [...t.mans, man], snaps: [...t.snaps, s], nf: t.nf + 1, nm: t.nm + 1, ns: t.ns + 1,
     metas: [...t.metas, { v: m.v + 1, schema: m.schema, snaps: [...m.snaps, s.id], cur: s.id }],
     log: [
-      `DELETE（copy-on-write）：將 ${target.id} 剩低嘅 ${fmt.num(f.rows)} 行重寫成新檔案 ${f.id}；新 snapshot 唔再指向 ${target.id}。但 ${target.id} 仲喺 bucket 入面，因為舊 snapshot 仲用緊佢。`,
+      `DELETE（copy-on-write）：將 ${target.id} 剩低嘅 ${fmt.num(f.rows)} 行重寫成新 file ${f.id}；新 snapshot 唔再指向 ${target.id}。但 ${target.id} 仲喺 bucket 入面，因為舊 snapshot 仲用緊佢。`,
       `DELETE (copy-on-write): the ${fmt.num(f.rows)} surviving rows of ${target.id} were rewritten into a new file ${f.id}; the new snapshot no longer points at ${target.id}. But ${target.id} is still in the bucket, because older snapshots still use it.`,
     ],
   };
@@ -113,7 +113,7 @@ function iceEvolve(t: ITable): ITable {
   return {
     ...t, metas: [...t.metas, { v: m.v + 1, schema: m.schema + 1, snaps: m.snaps, cur: m.cur }],
     log: [
-      `ALTER TABLE ADD COLUMN ${col}：只係寫咗一個新 metadata.json（schema #${m.schema + 1}）。冇新 snapshot，重寫咗 0 個數據檔案；舊檔案讀出嚟 ${col} 係 NULL。`,
+      `ALTER TABLE ADD COLUMN ${col}：只係寫咗一個新 metadata.json（schema #${m.schema + 1}）。冇新 snapshot，重寫咗 0 個 data file；舊 file 讀出嚟 ${col} 係 NULL。`,
       `ALTER TABLE ADD COLUMN ${col}: only a new metadata.json was written (schema #${m.schema + 1}). No new snapshot, 0 data files rewritten; old files read ${col} as NULL.`,
     ],
   };
@@ -128,7 +128,7 @@ function iceExpire(t: ITable): ITable {
     ...t, files: t.files.filter((f) => keep.has(f.id)), mans: t.mans.filter((x) => cur.mans.includes(x.id)), snaps: [cur],
     metas: [{ v: m.v + 1, schema: m.schema, snaps: [cur.id], cur: cur.id }],
     log: [
-      `EXPIRE SNAPSHOTS：舊 snapshot 冇晒，${gone} 個再冇人指住嘅檔案先至真正由 bucket 刪走。慳返儲存費，但亦都返唔到去嗰啲時間點。`,
+      `EXPIRE SNAPSHOTS：舊 snapshot 冇晒，${gone} 個再冇人指住嘅 file 先至真正由 bucket 刪走。慳返 storage 費，但亦都返唔到去嗰啲時間點。`,
       `EXPIRE SNAPSHOTS: older snapshots are gone and the ${gone} file(s) nothing points at were physically deleted from the bucket. Storage is reclaimed, and those points in time are no longer reachable.`,
     ],
   };
@@ -181,7 +181,7 @@ function Iceberg() {
 
   return (
     <Panel>
-      <Head title={z('Iceberg 表嘅內部：metadata 樹 + 唔會改嘅檔案', 'Inside an Iceberg table: a metadata tree over immutable files')} />
+      <Head title={z('Iceberg 表嘅內部：metadata 樹 + 唔會改嘅 file', 'Inside an Iceberg table: a metadata tree over immutable files')} />
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" variant="primary" onClick={() => apply(iceAppend)}>{z('＋ Append 1,000 行', '+ Append 1,000 rows')}</Button>
         <Button size="sm" disabled={!canDelete} onClick={() => apply((x) => iceDelete(x, mode))}>{z('刪除 100 行', 'Delete 100 rows')}</Button>
@@ -194,7 +194,7 @@ function Iceberg() {
       <div className="mt-3 rounded-lg bg-well px-3 py-2 text-[12.5px] leading-[1.6] text-fg2">{t.log[lang === 'zh' ? 0 : 1]}</div>
 
       <div className="mt-3 rounded-lg border border-rule2 px-3">
-        <Layer label="Catalog" hint={z('每張表一個指針；commit = 原子切換呢個指針', 'One pointer per table; a commit is an atomic swap of it')}>
+        <Layer label="Catalog" hint={z('每 張 table 一個指針；commit = 原子切換呢個指針', 'One pointer per table; a commit is an atomic swap of it')}>
           <Chip on>db.payments → v{m.v}.metadata.json</Chip>
         </Layer>
         <Layer label="metadata.json" hint={z('schema、partition spec、snapshot 清單', 'Schemas, partition spec, the list of snapshots')}>
@@ -209,10 +209,10 @@ function Iceberg() {
             </Chip>
           ))}
         </Layer>
-        <Layer label="Manifests" hint={z('每個列出一批檔案同佢哋每欄嘅 min/max', 'Each lists data files with per-column min/max stats')}>
+        <Layer label="Manifests" hint={z('每個列出一批 file 同佢哋每欄嘅 min/max', 'Each lists data files with per-column min/max stats')}>
           {t.mans.map((x) => <Chip key={x.id} on={delMansInView.has(x.id)} tone={x.kind === 'del' ? 'del' : undefined}>{x.id}.avro → {x.files.join(', ')}</Chip>)}
         </Layer>
-        <Layer label={z('數據檔案（Parquet）', 'Data files (Parquet)')} hint={z('喺 object storage；寫咗就唔會改', 'In object storage; never modified once written')}>
+        <Layer label={z('Data file （Parquet）', 'Data files (Parquet)')} hint={z('喺 object storage；寫咗就唔會改', 'In object storage; never modified once written')}>
           {t.files.map((f) => (
             <Chip key={f.id} on={usedFiles.has(f.id)} tone={f.kind === 'del' ? 'del' : undefined}>
               {f.id}.parquet<br />
@@ -226,14 +226,14 @@ function Iceberg() {
         <Stat label={view != null ? z(`Reader 喺 S${view}（time travel）睇到`, `A reader at S${view} (time travel) sees`) : z('Reader 喺現行 snapshot 睇到', 'A reader at the current snapshot sees')}
           value={`${fmt.num(r.rows)} ${z('行', 'rows')}`}
           sub={`= Σ data (${r.data.map((f) => fmt.num(f.rows)).join(' + ') || 0}) − Σ deletes (${r.dels.reduce((a, f) => a + f.rows, 0)})`} />
-        <Stat label={z('Bucket 入面實際儲存', 'Physically stored in the bucket')} value={`${fmt.num(stored)} ${z('行', 'rows')}`}
-          sub={z(`${t.files.length} 個檔案；多出嚟嗰啲係舊版本，expire 先會消失`, `${t.files.length} files; the surplus is old versions, gone only after expiry`)}
+        <Stat label={z('Bucket 入面實際 storage', 'Physically stored in the bucket')} value={`${fmt.num(stored)} ${z('行', 'rows')}`}
+          sub={z(`${t.files.length} 個 file；多出嚟嗰啲係舊版本，expire 先會消失`, `${t.files.length} files; the surplus is old versions, gone only after expiry`)}
           tone={stored > r.rows * 1.5 ? 'warn' : undefined} />
         <Stat label={z('呢個 snapshot 用嘅 schema', 'Schema used at this snapshot')} value={`#${schemaId}`} sub={cols.join(', ')} />
       </div>
       {view != null && <div className="mt-2"><Button size="sm" onClick={() => setView(null)}>{z('返去現行 snapshot', 'Back to the current snapshot')}</Button></div>}
       <p className="mt-3 text-[12px] leading-[1.6] text-fg3">
-        {z('有顏色 = 呢個 reader 行到嘅路徑；灰色 = 仲喺 bucket 但呢個版本唔用。簡化咗：每個 manifest 只列一個檔案（真實會列幾百至幾千個），每次固定加 1,000 行、刪 100 行；time travel 經現行 metadata.json 嘅 snapshot 清單搵返舊 snapshot。',
+        {z('有顏色 = 呢個 reader 行到嘅路徑；灰色 = 仲喺 bucket 但呢個版本唔用。簡化咗：每個 manifest 只列一個 file （真實會列幾百至幾千個），每次固定加 1,000 行、刪 100 行；time travel 經現行 metadata.json 嘅 snapshot 清單搵返舊 snapshot。',
           'Coloured = the path this reader walks; grey = still in the bucket but unused by this version. Simplified: one file per manifest (real manifests list hundreds to thousands), fixed 1,000-row appends and 100-row deletes; time travel finds the old snapshot through the snapshot list in the current metadata.json.')}
       </p>
     </Panel>
@@ -274,11 +274,11 @@ function StorageCompute() {
 
   return (
     <Panel>
-      <Head title={z('儲存同運算：綁埋一齊 vs 分開', 'Storage and compute: coupled vs separated')} />
+      <Head title={z('Storage 同 compute：綁埋一齊 vs 分開', 'Storage and compute: coupled vs separated')} />
       <div className="grid gap-4 sm:grid-cols-3">
-        <Slider label={z('數據量', 'Data volume')} value={tb} onChange={setTb} min={10} max={1000} step={10} format={(v) => `${fmt.num(v)} TB`} />
-        <Slider label={z('高峰時需要嘅運算單位', 'Compute units needed at peak')} value={peak} onChange={setPeak} min={1} max={64} format={(v) => `${v}`} hint={z('1 單位 ≈ 一部 node 嘅 CPU', '1 unit ≈ the CPU of one node')} />
-        <Slider label={z('每日有查詢嘅鐘數', 'Hours per day with queries running')} value={busy} onChange={setBusy} min={1} max={24} format={(v) => `${v} h`} />
+        <Slider label={z('Data 量', 'Data volume')} value={tb} onChange={setTb} min={10} max={1000} step={10} format={(v) => `${fmt.num(v)} TB`} />
+        <Slider label={z('高峰時需要嘅 compute 單位', 'Compute units needed at peak')} value={peak} onChange={setPeak} min={1} max={64} format={(v) => `${v}`} hint={z('1 單位 ≈ 一部 node 嘅 CPU', '1 unit ≈ the CPU of one node')} />
+        <Slider label={z('每日有 query 嘅鐘數', 'Hours per day with queries running')} value={busy} onChange={setBusy} min={1} max={24} format={(v) => `${v} h`} />
       </div>
 
       <div className="mt-4 grid gap-3 md:grid-cols-2">
@@ -286,9 +286,9 @@ function StorageCompute() {
           <div className="text-[13px] font-semibold text-fg">{z('A · 綁埋（shared-nothing MPP node）', 'A · Coupled (shared-nothing MPP nodes)')}</div>
           <div className="mt-1 text-[12.5px] leading-[1.6] text-fg2">
             {z(`要 ${nodes} 部 node，全部 24×7 開住。`, `${nodes} nodes, all running 24×7. `)}
-            {driver === 'data' && z(`大細由數據量決定：為咗放得落 ${fmt.num(tb)} TB，你被迫買多 ${nodes - peak} 部 node 嘅 CPU。`, `Sized by data: to hold ${fmt.num(tb)} TB you are forced to buy the CPU of ${nodes - peak} extra nodes.`)}
-            {driver === 'load' && z(`大細由查詢高峰決定：為咗 ${peak} 單位運算，你買多咗 ${fmt.num(nodes * NODE_TB - tb)} TB 空置硬碟。`, `Sized by peak load: to get ${peak} compute units you bought ${fmt.num(nodes * NODE_TB - tb)} TB of empty disk.`)}
-            {driver === 'both' && z('數據量同高峰啱啱好一樣大，呢個係少見嘅巧合。', 'Data and peak load happen to need the same node count, a rare coincidence.')}
+            {driver === 'data' && z(`大細由 data 量決定：為咗放得落 ${fmt.num(tb)} TB，你被迫買多 ${nodes - peak} 部 node 嘅 CPU。`, `Sized by data: to hold ${fmt.num(tb)} TB you are forced to buy the CPU of ${nodes - peak} extra nodes.`)}
+            {driver === 'load' && z(`大細由 query 高峰決定：為咗 ${peak} 單位 compute，你買多咗 ${fmt.num(nodes * NODE_TB - tb)} TB 空置硬碟。`, `Sized by peak load: to get ${peak} compute units you bought ${fmt.num(nodes * NODE_TB - tb)} TB of empty disk.`)}
+            {driver === 'both' && z('Data 量同高峰啱啱好一樣大，呢個係少見嘅巧合。', 'Data and peak load happen to need the same node count, a rare coincidence.')}
           </div>
           <div className="mt-3 space-y-2.5">
             <Meter label={z('硬碟用咗', 'Disk in use')} frac={storageUse} text={fmt.pct(storageUse)} />
@@ -298,12 +298,12 @@ function StorageCompute() {
         </div>
 
         <div className="rounded-lg border border-rule2 p-3.5">
-          <div className="text-[13px] font-semibold text-fg">{z('B · 分開（object storage + 彈性運算）', 'B · Separated (object storage + elastic compute)')}</div>
+          <div className="text-[13px] font-semibold text-fg">{z('B · 分開（object storage + 彈性 compute）', 'B · Separated (object storage + elastic compute)')}</div>
           <div className="mt-1 text-[12.5px] leading-[1.6] text-fg2">
-            {z(`數據放喺 object storage 按 TB 計；運算 ${peak} 單位只喺有查詢嗰 ${busy} 個鐘開，其餘時間縮到零。`, `Data sits in object storage billed per TB; ${peak} compute units run only for the ${busy} busy hours and scale to zero otherwise.`)}
+            {z(`Data 放喺 object storage 按 TB 計；compute ${peak} 單位只喺有 query 嗰 ${busy} 個鐘開，其餘時間縮到零。`, `Data sits in object storage billed per TB; ${peak} compute units run only for the ${busy} busy hours and scale to zero otherwise.`)}
           </div>
           <div className="mt-3">
-            <div className="text-[12px] text-fg2">{z('一日 24 個鐘：運算開（深色）／熄（淺色）', '24 hours: compute on (solid) / off (pale)')}</div>
+            <div className="text-[12px] text-fg2">{z('一日 24 個鐘：compute 開（深色）／熄（淺色）', '24 hours: compute on (solid) / off (pale)')}</div>
             <div className="mt-1 flex gap-px">
               {Array.from({ length: 24 }, (_, h) => {
                 const on = busy === 24 || ((h - start + 24) % 24) < busy;
@@ -312,21 +312,21 @@ function StorageCompute() {
             </div>
             <div className="gc-num mt-0.5 flex justify-between text-[10.5px] text-fg4"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
           </div>
-          <div className="mt-3"><Stat label={z('每月成本', 'Monthly cost')} value={fmt.usd(sep)} sub={`${z('儲存', 'storage')} ${fmt.usd(sepStorage)} + ${z('運算', 'compute')} ${fmt.usd(sepCompute)}`} tone={sep < coupled ? 'ok' : 'warn'} /></div>
+          <div className="mt-3"><Stat label={z('每月成本', 'Monthly cost')} value={fmt.usd(sep)} sub={`${z('Storage', 'storage')} ${fmt.usd(sepStorage)} + ${z('Compute', 'compute')} ${fmt.usd(sepCompute)}`} tone={sep < coupled ? 'ok' : 'warn'} /></div>
         </div>
       </div>
 
       <div className="mt-4">
         <Bars data={[{ name: z('A 綁埋', 'A coupled'), nodes: coupled }, { name: z('B 分開', 'B separated'), storage: sepStorage, compute: sepCompute }]} x="name" stacked height={200} fmt={fmt.usdK}
-          series={[{ key: 'nodes', label: z('Node（儲存＋運算一齊買）', 'Nodes (storage + compute bundled)') }, { key: 'storage', label: z('Object storage', 'Object storage') }, { key: 'compute', label: z('彈性運算', 'Elastic compute') }]} />
+          series={[{ key: 'nodes', label: z('Node（storage＋compute 一齊買）', 'Nodes (storage + compute bundled)') }, { key: 'storage', label: z('Object storage', 'Object storage') }, { key: 'compute', label: z('彈性 compute', 'Elastic compute') }]} />
       </div>
       <div className="mt-2 rounded-lg bg-well px-3 py-2 text-[12.5px] leading-[1.6] text-fg2">
         {sep < coupled
           ? z(`分開平 ${fmt.pct(1 - sep / coupled)}。差距主要嚟自閒置：綁埋嘅 CPU 有 ${fmt.pct(1 - computeUse)} 時間冇嘢做。`, `Separated is ${fmt.pct(1 - sep / coupled)} cheaper. The gap is mostly idle time: the coupled CPUs do nothing ${fmt.pct(1 - computeUse)} of the month.`)
-          : z(`今次綁埋反而平 ${fmt.pct(1 - coupled / sep)}：負載差唔多 24×7 兼且數據唔多，彈性運算每個鐘貴 25% 就唔抵。呢個就係點解穩定負載會買 commitment／預留容量。`, `Here coupled is ${fmt.pct(1 - coupled / sep)} cheaper: the load is near 24×7 and data is small, so paying 25% more per elastic hour does not pay off. This is why steady workloads buy commitments or reserved capacity.`)}
+          : z(`今次綁埋反而平 ${fmt.pct(1 - coupled / sep)}：負載差唔多 24×7 兼且 data 唔多，彈性 compute 每個鐘貴 25% 就唔抵。呢個就係點解穩定負載會買 commitment／reservation capacity。`, `Here coupled is ${fmt.pct(1 - coupled / sep)} cheaper: the load is near 24×7 and data is small, so paying 25% more per elastic hour does not pay off. This is why steady workloads buy commitments or reserved capacity.`)}
       </div>
       <p className="mt-2 text-[12px] leading-[1.6] text-fg3">
-        {z(`示意公式：A = max(⌈TB ÷ ${NODE_TB}⌉, 高峰單位) × $${NODE_HR.toFixed(2)}/h × ${MONTH_H} h。B = TB × $${ST_TB_MONTH}/月 + 高峰單位 × $${CU_HR.toFixed(2)}/h × ${MONTH_H} h × (鐘數 ÷ 24)。價錢係為咗講機制而設，唔係任何產品嘅報價；B 嘅運算故意每個鐘貴 25%。`,
+        {z(`示意公式：A = max(⌈TB ÷ ${NODE_TB}⌉, 高峰單位) × $${NODE_HR.toFixed(2)}/h × ${MONTH_H} h。B = TB × $${ST_TB_MONTH}/月 + 高峰單位 × $${CU_HR.toFixed(2)}/h × ${MONTH_H} h × (鐘數 ÷ 24)。價錢係為咗講機制而設，唔係任何產品嘅報價；B 嘅 compute 故意每個鐘貴 25%。`,
           `Illustrative formulas: A = max(⌈TB ÷ ${NODE_TB}⌉, peak units) × $${NODE_HR.toFixed(2)}/h × ${MONTH_H} h. B = TB × $${ST_TB_MONTH}/month + peak units × $${CU_HR.toFixed(2)}/h × ${MONTH_H} h × (hours ÷ 24). Prices are chosen to show the mechanism, not quotes for any product; B's compute is deliberately 25% dearer per hour.`)}
       </p>
     </Panel>
@@ -372,28 +372,28 @@ function EtlElt() {
   const LAST = 4;
 
   const steps = etl ? [
-    z('起點：訂單喺 app 嘅數據庫（只保留 90 日）。', 'Start: orders live in the app database (which keeps only 90 days).'),
-    z('Extract：ETL server 由數據庫抽出原始行，暫時放喺自己嘅記憶體／暫存區。', 'Extract: the ETL server pulls raw rows out of the database into its own memory / staging area.'),
-    z('Transform（喺倉外面）：ETL server 清洗、聚合成每日總額。device 同 card 當時冇人要，喺呢步被丟棄；原始行用完即棄。', 'Transform (outside the warehouse): the ETL server cleans and aggregates to daily totals. Nobody asked for device or card, so they are dropped here; the raw rows are discarded after the job.'),
+    z('起點：訂單喺 app 嘅 database （只保留 90 日）。', 'Start: orders live in the app database (which keeps only 90 days).'),
+    z('Extract：ETL server 由 database 抽出原始行，暫時放喺自己嘅 memory／暫存區。', 'Extract: the ETL server pulls raw rows out of the database into its own memory / staging area.'),
+    z('Transform（喺倉外面）：ETL server 清洗、aggregation 成每日總額。device 同 card 當時冇人要，喺呢步被丟棄；原始行用完即棄。', 'Transform (outside the warehouse): the ETL server cleans and aggregates to daily totals. Nobody asked for device or card, so they are dropped here; the raw rows are discarded after the job.'),
     z('Load：只有整理好嘅 daily_sales 入倉。倉細、乾淨、冇敏感資料。', 'Load: only the finished daily_sales table enters the warehouse. Small, clean, no sensitive data.'),
     z('新問題：「過去一年每種 device 嘅退款率？」倉入面冇 device 呢欄。要改 ETL job、重新抽數，而源頭只剩 90 日。結果：幾個星期工程，兼且得返 90 日歷史。', 'New question: "refund rate by device for the past year?" The warehouse never received device. The ETL job must be changed and data re-extracted, and the source only has 90 days left. Result: weeks of engineering and only 90 days of history.'),
   ] : [
-    z('起點：訂單喺 app 嘅數據庫（只保留 90 日）。', 'Start: orders live in the app database (which keeps only 90 days).'),
+    z('起點：訂單喺 app 嘅 database （只保留 90 日）。', 'Start: orders live in the app database (which keeps only 90 days).'),
     z('Extract：抽出原始行，唔做任何加工。', 'Extract: pull the raw rows, with no processing.'),
-    z('Load：原封不動入倉嘅 raw 區，所有欄位都留低，包括當時冇人要嘅 device 同敏感嘅 card。', 'Load: land them untouched in the warehouse raw zone, every column kept, including device (which nobody asked for) and the sensitive card.'),
-    z('Transform（喺倉入面）：用 SQL 喺倉嘅運算引擎由 raw 砌出 daily_sales。raw 繼續留低。', 'Transform (inside the warehouse): SQL on the warehouse engine builds daily_sales from raw. Raw stays.'),
+    z('Load：原封不動入倉嘅 raw 區，所有 column 都留低，包括當時冇人要嘅 device 同敏感嘅 card。', 'Load: land them untouched in the warehouse raw zone, every column kept, including device (which nobody asked for) and the sensitive card.'),
+    z('Transform（喺倉入面）：用 SQL 喺倉嘅 compute engine 由 raw 砌出 daily_sales。raw 繼續留低。', 'Transform (inside the warehouse): SQL on the warehouse engine builds daily_sales from raw. Raw stays.'),
     z('新問題：「過去一年每種 device 嘅退款率？」raw 一直都有 device，全部歷史都喺度。寫多一條 SQL 就得，以鐘計。', 'New question: "refund rate by device for the past year?" Raw has had device all along, for all history. One more SQL model, done in hours.'),
   ];
 
   const active = etl ? [0, 1, 1, 2, 0][step] : [0, 0, 1, 2, 2][step];
   const lanes = etl
-    ? [z('源頭數據庫', 'Source database'), z('ETL server（獨立機器）', 'ETL server (separate machines)'), z('數據倉', 'Warehouse')]
-    : [z('源頭數據庫', 'Source database'), z('數據倉 · raw 區', 'Warehouse · raw zone'), z('數據倉 · mart 區', 'Warehouse · marts')];
+    ? [z('源頭 database', 'Source database'), z('ETL server（獨立機器）', 'ETL server (separate machines)'), z('Data warehouse', 'Warehouse')]
+    : [z('源頭 database', 'Source database'), z('Data warehouse · raw 區', 'Warehouse · raw zone'), z('Data warehouse · mart 區', 'Warehouse · marts')];
   const raw = ORDERS.map((o) => ({ ...o }));
 
   return (
     <Panel>
-      <Head title={z('ETL 對 ELT：原始數據落喺邊？轉換喺邊度行？', 'ETL vs ELT: where does raw data land, and where does the transform run?')} badge={z('示意數據', 'Illustrative data')} />
+      <Head title={z('ETL 對 ELT：原始 data 落喺邊？transformation 喺邊度行？', 'ETL vs ELT: where does raw data land, and where does the transform run?')} badge={z('示意 data', 'Illustrative data')} />
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Segmented value={mode} onChange={setMode} options={[{ value: 'etl', label: 'ETL' }, { value: 'elt', label: 'ELT' }]} />
         <div className="flex items-center gap-1.5">
@@ -414,22 +414,22 @@ function EtlElt() {
             {etl && i === 1 && step === 1 && <Mini name={z('暫存：原始行', 'staging: raw rows')} rows={raw} />}
             {etl && i === 1 && step >= 2 && <Mini name="daily_sales" rows={DAILY} note={z('device、card 已丟棄；原始行已刪', 'device and card dropped; raw rows deleted')} />}
             {etl && i === 2 && step >= 3 && <Mini name="dw.daily_sales" rows={DAILY} note={step === LAST ? z('冇 device 欄：答唔到', 'No device column: cannot answer') : undefined} />}
-            {!etl && i === 1 && step >= 2 && <Mini name="raw.orders" rows={raw} note={z('全部欄位、全部歷史；card 係敏感資料，要遮罩同權限', 'Every column, all history; card is sensitive and needs masking and access policy')} />}
+            {!etl && i === 1 && step >= 2 && <Mini name="raw.orders" rows={raw} note={z('全部 column、全部歷史；card 係敏感資料，要 masking 同 permission', 'Every column, all history; card is sensitive and needs masking and access policy')} />}
             {!etl && i === 2 && step >= 3 && <Mini name="mart.daily_sales" rows={DAILY} />}
             {!etl && i === 2 && step === LAST && <Mini name="mart.refund_by_device" rows={BY_DEVICE} note={z('由 raw.orders 用 SQL 即刻砌出嚟', 'Built on the spot from raw.orders with SQL')} />}
-            {((i === 1 && step < (etl ? 1 : 2)) || (i === 2 && step < 3)) && <div className="mt-2 rounded-md border border-dashed border-rule px-2 py-3 text-center text-[11.5px] text-fg4">{z('未有數據', 'Nothing here yet')}</div>}
+            {((i === 1 && step < (etl ? 1 : 2)) || (i === 2 && step < 3)) && <div className="mt-2 rounded-md border border-dashed border-rule px-2 py-3 text-center text-[11.5px] text-fg4">{z('未有 data', 'Nothing here yet')}</div>}
           </div>
         ))}
       </div>
 
       <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
-        <Stat label={z('原始數據落喺', 'Raw data lands in')} value={etl ? z('ETL server（用完即棄）', 'ETL server (then discarded)') : z('數據倉 raw 區（長期保留）', 'Warehouse raw zone (kept)')} />
-        <Stat label={z('轉換喺邊度行', 'Transform runs on')} value={etl ? z('獨立 ETL 機器', 'Separate ETL machines') : z('數據倉嘅引擎（SQL）', 'The warehouse engine (SQL)')} />
-        <Stat label={z('代價', 'The price')} value={etl ? z('新問題要重做管道', 'New questions need pipeline rework') : z('敏感原始數據入咗倉', 'Sensitive raw data is in the warehouse')}
-          sub={etl ? z('好處：敏感欄位從來冇入倉', 'Upside: sensitive columns never landed') : z('另加 raw 儲存費同管治工作', 'Plus raw storage cost and governance work')} tone="warn" />
+        <Stat label={z('原始 data 落喺', 'Raw data lands in')} value={etl ? z('ETL server（用完即棄）', 'ETL server (then discarded)') : z('Data warehouse raw 區（長期保留）', 'Warehouse raw zone (kept)')} />
+        <Stat label={z('Transformation 喺邊度行', 'Transform runs on')} value={etl ? z('獨立 ETL 機器', 'Separate ETL machines') : z('Data warehouse 嘅 engine （SQL）', 'The warehouse engine (SQL)')} />
+        <Stat label={z('代價', 'The price')} value={etl ? z('新問題要重做 pipeline', 'New questions need pipeline rework') : z('敏感原始 data 入咗倉', 'Sensitive raw data is in the warehouse')}
+          sub={etl ? z('好處：敏感 column 從來冇入倉', 'Upside: sensitive columns never landed') : z('另加 raw storage 費同 governance 工作', 'Plus raw storage cost and governance work')} tone="warn" />
       </div>
       <p className="mt-2 text-[12px] leading-[1.6] text-fg3">
-        {z('daily_sales 同 refund_by_device 係由上面五行訂單即時計出嚟：paid_total = Σ amount（status = paid）；refund_rate = 退款單數 ÷ 總單數。',
+        {z('daily_sales 同 refund_by_device 係由上面五行訂單 real-time 計出嚟：paid_total = Σ amount（status = paid）；refund_rate = 退款單數 ÷ 總單數。',
           'daily_sales and refund_by_device are computed live from the five orders shown: paid_total = Σ amount where status = paid; refund_rate = refunded orders ÷ all orders.')}
       </p>
     </Panel>
@@ -495,7 +495,7 @@ function BatchStream() {
 
   return (
     <Panel>
-      <Head title={z('Batch、micro-batch、streaming：同一批事件，三種處理方法', 'Batch, micro-batch, streaming: the same events, three ways to process them')} />
+      <Head title={z('Batch、micro-batch、streaming：同一批 event，三種處理方法', 'Batch, micro-batch, streaming: the same events, three ways to process them')} />
       <div className="flex flex-wrap items-center gap-2">
         <Segmented value={mode} onChange={setMode} options={[{ value: 'batch', label: z('Batch（每晚）', 'Batch (nightly)') }, { value: 'micro', label: 'Micro-batch' }, { value: 'stream', label: 'Streaming' }]} />
         <Button size="sm" variant="primary" onClick={() => { if (t >= T1) setT(T0); setPlaying((p) => !p); }}>{playing ? z('暫停', 'Pause') : z('▶ 播放', '▶ Play')}</Button>
@@ -503,7 +503,7 @@ function BatchStream() {
       <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Slider label={z('而家嘅時間（拖動）', 'Current time (drag)')} value={t} onChange={(v) => { setPlaying(false); setT(v); }} min={T0} max={T1} step={0.1} format={hh} />
         <div>
-          <div className="text-[12.5px] font-medium text-fg2">{z('Window 大細（按事件時間）', 'Window size (by event time)')}</div>
+          <div className="text-[12.5px] font-medium text-fg2">{z('Window 大細（按 event 時間）', 'Window size (by event time)')}</div>
           <Segmented className="mt-1.5" size="sm" value={win} onChange={setWin} options={[{ value: '1', label: '1 h' }, { value: '2', label: '2 h' }, { value: '4', label: '4 h' }]} />
         </div>
         {mode === 'micro' && (
@@ -548,7 +548,7 @@ function BatchStream() {
           {([['counted', z('已計入結果', 'in the result')], ['waiting', z('已到達，等緊下一次 run／仲喺路上', 'arrived, waiting for a run / still in transit')], ['dropped', z('太遲：被丟棄或者錯過今晚', 'too late: dropped or missed tonight')]] as const).map(([k, l]) => (
             <span key={k} className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full" style={{ background: col(k) }} />{l}</span>
           ))}
-          <span>{z('虛線 = 遲到嘅事件；頂部數字 = 每個 window 已計入／真實數目，✓ = 已定案', 'dashed = a late event; top numbers = counted / true per window, ✓ = final')}</span>
+          <span>{z('虛線 = 遲到嘅 event；頂部數字 = 每個 window 已計入／真實數目，✓ = 已定案', 'dashed = a late event; top numbers = counted / true per window, ✓ = final')}</span>
         </div>
       </div>
 
@@ -557,17 +557,17 @@ function BatchStream() {
         <Stat label={z('已發生 → 已計入', 'Happened → counted')} value={`${happened} → ${counted}`} sub={z(`而家 dashboard 少咗 ${happened - counted} 單`, `the dashboard is ${happened - counted} event(s) behind`)} tone={happened - counted > 3 ? 'warn' : undefined} />
         <Stat label={z('遲到而冇計入', 'Late and not counted')} value={dropped} tone={dropped ? 'bad' : 'ok'}
           sub={mode === 'stream' ? z('遲過 window 結束 + 容許遲到', 'later than window end + allowed lateness') : mode === 'batch' ? z('要等聽晚再行或者 backfill', 'needs tomorrow\'s run or a backfill') : z('下一次 run 會重算返', 'the next run recomputes it')} />
-        <Stat label={z('運算時數／日（示意）', 'Compute-hours / day (illus.)')} value={`${costH.toFixed(1)} h`}
+        <Stat label={z('Compute 時數／日（示意）', 'Compute-hours / day (illus.)')} value={`${costH.toFixed(1)} h`}
           sub={mode === 'batch' ? '1 run × 0.5 h' : mode === 'micro' ? `${Math.round(24 / I)} runs × 0.1 h` : z('長開：24 h', 'always on: 24 h')} />
       </div>
       <p className="mt-2 text-[12px] leading-[1.6] text-fg3">
-        {mode === 'batch' && z('Batch：全日冇結果，24:00 一次過計。當日遲到嘅事件（09:30 嗰單 11:12 先到）自然計埋；但 19:24 嗰單要到第二日 01:00 先到，今晚嘅數就係錯，要靠重跑／backfill 修正。',
+        {mode === 'batch' && z('Batch：全日冇結果，24:00 一次過計。當日遲到嘅 event （09:30 嗰單 11:12 先到）自然計埋；但 19:24 嗰單要到第二日 01:00 先到，今晚嘅數就係錯，要靠重跑／backfill 修正。',
           'Batch: no result all day, one computation at 24:00. Events that were late within the day (the 09:30 one arriving 11:12) are simply included; but the 19:24 event arrives at 01:00 next day, so tonight\'s number is wrong until a re-run or backfill.')}
-        {mode === 'micro' && z('Micro-batch：每隔一段時間行一次細 batch；每次 run 重算有新數據嘅 window（idempotent 覆寫），所以遲到嘅事件喺下一次 run 會補返。行得越密越新鮮，但每次 run 都有啟動成本。',
+        {mode === 'micro' && z('Micro-batch：每隔一段時間行一次細 batch；每次 run 重算有新 data 嘅 window（idempotent 覆寫），所以遲到嘅 event 喺下一次 run 會補返。行得越密越新鮮，但每次 run 都有啟動成本。',
           'Micro-batch: a small batch at a fixed interval; each run recomputes the windows that received new data (an idempotent overwrite), so late events are picked up on the next run. Shorter intervals are fresher, but every run pays start-up overhead.')}
-        {mode === 'stream' && z('Streaming：每件事件一到就更新所屬 window（按事件時間，唔係到達時間）。Window 喺「結束 + 容許遲到」先定案；之後先到嘅事件會被丟棄（或者送去 dead-letter 另外處理）。容許遲到越長越準，但要保留更耐嘅 state，亦都更遲先有定案數字。',
+        {mode === 'stream' && z('Streaming：每件 event 一到就更新所屬 window（按 event 時間，唔係到達時間）。Window 喺「結束 + 容許遲到」先定案；之後先到嘅 event 會被丟棄（或者送去 dead-letter 另外處理）。容許遲到越長越準，但要保留更耐嘅 state，亦都更遲先有定案數字。',
           'Streaming: each event updates its window on arrival (by event time, not arrival time). A window becomes final at "end + allowed lateness"; events arriving after that are dropped (or sent to a dead-letter path). Longer allowed lateness is more accurate, but holds state longer and delays the final number.')}
-        {' '}{z('成本公式係示意：運算時數 = run 次數 × 每次時長；streaming 當一部 worker 長開。', 'The cost formula is illustrative: compute-hours = runs × duration per run; streaming is modelled as one worker always on.')}
+        {' '}{z('成本公式係示意：compute 時數 = run 次數 × 每次時長；streaming 當一部 worker 長開。', 'The cost formula is illustrative: compute-hours = runs × duration per run; streaming is modelled as one worker always on.')}
       </p>
     </Panel>
   );
@@ -579,13 +579,13 @@ function BatchStream() {
 
 type TStatus = 'none' | 'success' | 'retry' | 'failed' | 'upstream_failed';
 const TASKS: { id: string; col: number; row: number; up: string[]; where: [string, string] }[] = [
-  { id: 'extract_orders', col: 0, row: 0, up: [], where: ['攝取工具', 'ingestion tool'] },
+  { id: 'extract_orders', col: 0, row: 0, up: [], where: ['Ingestion 工具', 'ingestion tool'] },
   { id: 'extract_payments', col: 0, row: 1, up: [], where: ['支付商 API', 'payment API'] },
   { id: 'build_staging', col: 1, row: 0.5, up: ['extract_orders', 'extract_payments'], where: ['倉內 SQL', 'SQL in warehouse'] },
   { id: 'quality_check', col: 2, row: 0.5, up: ['build_staging'], where: ['倉內 SQL', 'SQL in warehouse'] },
   { id: 'build_marts', col: 3, row: 0.5, up: ['quality_check'], where: ['倉內 SQL', 'SQL in warehouse'] },
   { id: 'refresh_dashboard', col: 4, row: 0, up: ['build_marts'], where: ['BI 工具', 'BI tool'] },
-  { id: 'export_finance', col: 4, row: 1, up: ['build_marts'], where: ['檔案匯出', 'file export'] },
+  { id: 'export_finance', col: 4, row: 1, up: ['build_marts'], where: ['File 匯出', 'file export'] },
 ];
 type Fail = 'none' | 'transient' | 'persistent';
 
@@ -609,8 +609,8 @@ function DagRun() {
       if (st[x.id] !== 'none') continue;
       if (!x.up.every((u) => st[u] === 'success')) continue;
       n++;
-      if (fail === 'transient' && x.id === 'extract_payments') { next[x.id] = 'retry'; m = ['extract_payments 失敗（API 超時）→ 自動排隊重試。build_staging 要等，因為佢依賴兩個 extract。', 'extract_payments failed (API timeout) → queued for automatic retry. build_staging waits, because it depends on both extracts.']; }
-      else if (fail === 'persistent' && x.id === 'quality_check') { next[x.id] = 'failed'; m = ['quality_check 失敗：今日嘅支付金額有 NULL。重試幾多次都一樣，所以標記 failed 並發警報。下游三個 task 標記為 upstream_failed：冇行過，所以壞數據去唔到 dashboard 同財務匯出。', 'quality_check failed: today\'s payment amounts contain NULLs. Retrying cannot help, so it is marked failed and an alert fires. The three downstream tasks are marked upstream_failed: they never ran, so bad data did not reach the dashboard or the finance export.']; }
+      if (fail === 'transient' && x.id === 'extract_payments') { next[x.id] = 'retry'; m = ['extract_payments 失敗（API 超時）→ 自動排隊 retry。build_staging 要等，因為佢依賴兩個 extract。', 'extract_payments failed (API timeout) → queued for automatic retry. build_staging waits, because it depends on both extracts.']; }
+      else if (fail === 'persistent' && x.id === 'quality_check') { next[x.id] = 'failed'; m = ['quality_check 失敗：今日嘅支付金額有 NULL。retry 幾多次都一樣，所以標記 failed 並發警報。downstream 三個 task 標記為 upstream_failed：冇行過，所以壞 data 去唔到 dashboard 同財務匯出。', 'quality_check failed: today\'s payment amounts contain NULLs. Retrying cannot help, so it is marked failed and an alert fires. The three downstream tasks are marked upstream_failed: they never ran, so bad data did not reach the dashboard or the finance export.']; }
       else next[x.id] = 'success';
     }
     for (const x of TASKS) {
@@ -619,30 +619,30 @@ function DagRun() {
     setSt(next); setRuns((r) => r + n);
     if (m) setMsg(m);
     else if (TASKS.every((x) => next[x.id] === 'success')) setMsg([`全部完成。總共執行咗 ${runs + n} 次 task。`, `All done. ${runs + n} task executions in total.`]);
-    else setMsg(['上游成功，下一批 task 被觸發。', 'Upstream succeeded; the next tasks were triggered.']);
+    else setMsg(['Upstream 成功，下一批 task 被觸發。', 'Upstream succeeded; the next tasks were triggered.']);
   };
   const fix = () => {
     setSt((s) => Object.fromEntries(TASKS.map((x) => [x.id, s[x.id] === 'failed' || s[x.id] === 'upstream_failed' ? 'none' : s[x.id]])) as Record<string, TStatus>);
     setFail('none');
-    setMsg(['源頭數據修正咗；只清除失敗嘅 task 同佢嘅下游。已成功嘅 extract 同 staging 唔使重跑。', 'The source data was fixed; only the failed task and its downstream were cleared. The extracts and staging that already succeeded do not re-run.']);
+    setMsg(['源頭 data 修正咗；只清除失敗嘅 task 同佢嘅 downstream。已成功嘅 extract 同 staging 唔使重跑。', 'The source data was fixed; only the failed task and its downstream were cleared. The extracts and staging that already succeeded do not re-run.']);
   };
 
   const NW = 124; const NH = 40; const X = (c: number) => 8 + c * (NW + 22); const Y = (r: number) => 10 + r * 58;
   const tone: Record<TStatus, { stroke: string; label: [string, string] }> = {
     none: { stroke: 'var(--color-rule)', label: ['等候', 'waiting'] },
     success: { stroke: 'var(--color-ok)', label: ['成功', 'success'] },
-    retry: { stroke: 'var(--color-warn)', label: ['重試中', 'up for retry'] },
+    retry: { stroke: 'var(--color-warn)', label: ['Retry 中', 'up for retry'] },
     failed: { stroke: 'var(--color-bad)', label: ['失敗', 'failed'] },
-    upstream_failed: { stroke: 'var(--color-fg4)', label: ['上游失敗·冇行', 'upstream failed'] },
+    upstream_failed: { stroke: 'var(--color-fg4)', label: ['Upstream 失敗·冇行', 'upstream failed'] },
   };
 
   return (
     <Panel>
-      <Head title={z('Orchestrator 行一晚：依賴、重試、由失敗位繼續', 'One night with an orchestrator: dependencies, retries, resuming from the failure')} />
+      <Head title={z('Orchestrator 行一晚：依賴、retry、由失敗位繼續', 'One night with an orchestrator: dependencies, retries, resuming from the failure')} />
       <div className="flex flex-wrap items-center gap-2">
-        <Segmented size="sm" value={fail} onChange={(f) => reset(f)} options={[{ value: 'none', label: z('一切順利', 'Nothing fails') }, { value: 'transient', label: z('API 超時（暫時性）', 'API timeout (transient)') }, { value: 'persistent', label: z('壞數據（持續性）', 'Bad data (persistent)') }]} />
+        <Segmented size="sm" value={fail} onChange={(f) => reset(f)} options={[{ value: 'none', label: z('一切順利', 'Nothing fails') }, { value: 'transient', label: z('API 超時（暫時性）', 'API timeout (transient)') }, { value: 'persistent', label: z('壞 data （持續性）', 'Bad data (persistent)') }]} />
         <Button size="sm" variant="primary" disabled={done || stuck} onClick={step}>{z('行下一步', 'Run next step')}</Button>
-        {stuck && <Button size="sm" onClick={fix}>{z('修正數據，清除失敗 task', 'Fix data, clear failed tasks')}</Button>}
+        {stuck && <Button size="sm" onClick={fix}>{z('修正 data，清除失敗 task', 'Fix data, clear failed tasks')}</Button>}
         <Button size="sm" variant="ghost" onClick={() => reset()}>{z('重設', 'Reset')}</Button>
       </div>
       <div className="mt-3 overflow-x-auto rounded-lg border border-rule2 bg-panel p-1">
@@ -663,7 +663,7 @@ function DagRun() {
       </div>
       <div className="mt-3 rounded-lg bg-well px-3 py-2 text-[12.5px] leading-[1.6] text-fg2">{msg[lang === 'zh' ? 0 : 1]}</div>
       <p className="mt-2 text-[12px] leading-[1.6] text-fg3">
-        {z(`已執行 task 次數：${runs}（成功一次過係 7）。每格第二行寫住真正做嘢嘅系統：orchestrator 自己唔處理數據，只係決定「邊個、幾時、之後點」。`,
+        {z(`已執行 task 次數：${runs}（成功一次過係 7）。每格第二行寫住真正做嘢嘅系統：orchestrator 自己唔處理 data，只係決定「邊個、幾時、之後點」。`,
           `Task executions so far: ${runs} (a clean run is 7). The second line of each box names the system that does the work: the orchestrator processes no data itself, it only decides who runs, when, and what happens next.`)}
       </p>
     </Panel>
