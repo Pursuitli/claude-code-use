@@ -440,7 +440,7 @@ export const chapter: Chapter = {
       },
       example: {
         zh: '下一章模擬建議嘅第 3 個：agent 話越南 workshop → pilot 得 34%，新加坡 57%，建議搬預算。拆開睇：越南有 69% 嘅 workshop 係兩間 26Q1 先加入嘅新 partner 做；越南嘅資深 partner 係 55%，同新加坡差唔多。差距屬於「新舊」唔屬於「市場」。[!illus]',
-        en: 'Recommendation 3 in the next chapter's simulation: the agent says Vietnam converts 34% of workshops into pilots against Singapore\'s 57% and proposes moving budget. Split it: 69% of Vietnam\'s workshops were run by two partners onboarded in 26Q1; Vietnam\'s tenured partners convert 55%, about the same as Singapore. The gap belongs to tenure, not to the market. [!illus]' },
+        en: 'Recommendation 3 in the next chapter\'s simulation: the agent says Vietnam converts 34% of workshops into pilots against Singapore\'s 57% and proposes moving budget. Split it: 69% of Vietnam\'s workshops were run by two partners onboarded in 26Q1; Vietnam\'s tenured partners convert 55%, about the same as Singapore. The gap belongs to tenure, not to the market. [!illus]' },
       why: {
         zh: '因為錯嘅歸因會令你做錯嘅事：抽走一個增長緊嘅市場嘅預算，而真正要改嘅係新 partner 嘅 workshop 質素。',
         en: 'Because a wrong attribution leads to the wrong action: pulling budget from a growing market when what needed fixing was the quality of new partners\' workshops.' },

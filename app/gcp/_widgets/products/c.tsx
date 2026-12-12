@@ -66,7 +66,7 @@ function buildPipeline(src: Src, fresh: Fresh, team: Team): { stages: Stage[]; w
     if (fresh === 'daily') {
       stages.push({
         id: 'ingest', role: { zh: '攝取', en: 'Ingest' }, product: 'Batch load job', sub: { zh: '匯出 → Cloud Storage → load', en: 'export → Cloud Storage → load' }, kind: 'ingest', code: 'sql',
-        why: { zh: '每日一次已經夠，排程匯出再用 BigQuery load job 載入；load job 用共享 slot 池係免費。', en: 'Once a day is enough: a scheduled export loaded with a BigQuery load job, which is free on the shared slot pool.' },
+        why: { zh: '每日一次已經夠：源頭排程匯出（Cloud Scheduler 已經夠用），再用 BigQuery load job 載入；load job 用共享 slot 池係免費。', en: 'Once a day is enough: the source exports on a schedule (Cloud Scheduler is plenty) and a BigQuery load job loads it, free on the shared slot pool.' },
         rejected: { name: 'Datastream', why: { zh: 'CDC 由 $2.00/GiB 起，係為冇人要求嘅新鮮度俾錢。但如果要捕捉 delete，或者源頭頂唔順每晚大查詢，就應該改用佢。', en: 'CDC starts at $2.00 per GiB, paying for freshness nobody asked for. Switch to it if deletes must be captured or the source cannot take a heavy nightly query.' } },
         unit: { zh: '免費（共享池）+ Cloud Storage', en: 'Free (shared pool) + Cloud Storage' },
       });

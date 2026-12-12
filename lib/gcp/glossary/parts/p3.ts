@@ -33,7 +33,7 @@ export const terms: GlossaryTerm[] = [
   { id: 'dag', en: 'DAG (directed acyclic graph)', zh: 'DAG（有向無環圖）', mod: 'products', see: 'products/pipelines',
     def: { zh: '一組 task 同佢哋之間嘅先後依賴，冇循環。Airflow 用 Python 定義 DAG；Dataform 由 `ref()` 自動推導出嚟。', en: 'A set of tasks and the dependencies between them, with no cycles. Airflow defines DAGs in Python; Dataform derives one automatically from `ref()` calls.' } },
   { id: 'storage-write-api', en: 'Storage Write API', zh: 'Storage Write API', mod: 'products', see: 'products/pipelines',
-    def: { zh: 'BigQuery 嘅高吞吐量串流寫入介面（gRPC）；$0.025/GiB，每月頭 2 TiB 免費。Dataflow 同 Pub/Sub BigQuery subscription 底層都係寫入 BigQuery 嘅途徑之一。', en: 'BigQuery’s high-throughput streaming ingest interface (gRPC), at $0.025 per GiB with the first 2 TiB a month free. It is the direct path for an application to stream rows into BigQuery without a message bus.' } },
+    def: { zh: 'BigQuery 嘅高吞吐量串流寫入介面（gRPC）；$0.025/GiB，每月頭 2 TiB 免費。應用想唔經訊息匯流排、直接將行串流入 BigQuery，就用佢。', en: 'BigQuery’s high-throughput streaming ingest interface (gRPC), at $0.025 per GiB with the first 2 TiB a month free. It is the direct path for an application to stream rows into BigQuery without a message bus.' } },
   { id: 'continuous-query', en: 'Continuous query', zh: 'Continuous query（持續查詢）', mod: 'products', see: 'products/pipelines',
     def: { zh: 'BigQuery 入面永遠運行嘅 SQL：新數據一到就處理，輸出去表、Pub/Sub、Bigtable 或 Spanner。要 Enterprise 或 Enterprise Plus reservation。', en: 'Always-on SQL in BigQuery that processes rows as they arrive and writes to tables, Pub/Sub, Bigtable or Spanner. Requires an Enterprise or Enterprise Plus reservation.' } },
   { id: 'policy-tag', en: 'Policy tag', zh: 'Policy tag（政策標籤）', mod: 'products', see: 'products/security',
