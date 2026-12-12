@@ -18,7 +18,7 @@ export const JNODES: JNode[] = [
   { id: 'db', label: 'Spanner', sub: z('ACID 提交', 'ACID commit'), kind: 'source', col: 1, row: 0 },
   { id: 'cdc', label: 'Change stream', sub: z('CDC：事件送出', 'CDC: event out'), kind: 'ingest', col: 2, row: 0 },
   { id: 'enrich', label: 'Pub/Sub + Dataflow', sub: z('串流增強', 'Stream enrichment'), kind: 'ingest', col: 3, row: 0 },
-  { id: 'raw', label: 'BigQuery raw', sub: z('原始落地（只加不改）', 'Raw landing (append-only)'), kind: 'store', col: 4, row: 0 },
+  { id: 'raw', label: 'BigQuery raw', sub: z('原始落地（只加不改）', 'Append-only landing'), kind: 'store', col: 4, row: 0 },
   { id: 'fact', label: 'Dataform', sub: z('→ mart.fct_payments', '→ mart.fct_payments'), kind: 'transform', col: 5, row: 0 },
   { id: 'human', label: 'Risk officer', sub: z('批准或者否決', 'Approves or rejects'), kind: 'app', col: 0, row: 1 },
   { id: 'agent', label: 'Investigation agent', sub: z('ADK + Agent Runtime', 'ADK + Agent Runtime'), kind: 'ai', col: 1, row: 1 },

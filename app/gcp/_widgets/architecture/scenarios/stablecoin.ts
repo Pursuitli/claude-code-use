@@ -55,7 +55,7 @@ export const stablecoin: SimScenario = {
       why: z('儲備報告係要畀監管機構同審計師睇嘅；邏輯要有版本、有測試。', 'Reserve reports go to regulators and auditors; the logic must be versioned and tested.'),
       si: { role: 'model', note: z('鏈上、帳本、儲備三方對帳嘅數據模型，係呢個行業最有價值嘅建模工作。', 'The three-way reconciliation model across chain, ledger and reserves is the most valuable modelling work in this industry.') } },
 
-    { ...use('bq'), id: 'marts', stage: 'analytics', label: 'BigQuery marts', sub: z('對帳 · 儲備 · 商戶', 'Reconciliation · reserves · merchants'), share: 14,
+    { ...use('bq'), id: 'marts', stage: 'analytics', label: 'BigQuery marts', sub: z('對帳 · 儲備 · 商戶', 'Recon · reserves · merchants'), share: 14,
       holds: z('對帳事實表、儲備覆蓋率、每個商戶嘅交易量同風險指標。', 'Reconciliation facts, reserve coverage ratio, and volume and risk metrics per merchant.'),
       why: z('財資、合規同商戶分析都讀同一層。', 'Treasury, compliance and merchant analytics all read the same layer.'),
       gov: z('商戶 portal 嘅嵌入式分析靠 row access policy：一個商戶永遠只睇到自己嘅行。', 'Embedded analytics in the merchant portal rely on row access policies: a merchant only ever sees its own rows.') },

@@ -269,11 +269,11 @@ When the JD says “billable vs. fixed-price outcome margins”, this is the axi
             { label: { zh: '邊個揹風險', en: 'Risk sits with' }, nodes: [
               { id: 'r1', label: { zh: '客戶：工時', en: 'Client: effort' }, kind: 'neutral', note: { zh: '客戶要自己管 scope；partner 冇誘因做快啲。', en: 'The client must manage scope; the partner has no incentive to go faster.' } },
               { id: 'r2', label: { zh: 'Partner：工時', en: 'Partner: effort' }, kind: 'neutral', note: { zh: 'Partner 用 change order 同 acceptance criteria 保護自己。', en: 'The partner defends itself with change orders and acceptance criteria.' } },
-              { id: 'r3', label: { zh: 'Partner：工時＋成果', en: 'Partner: effort + result' }, kind: 'neutral', note: { zh: '最難係定義成果同 baseline，同客戶數據或採用率唔到位嗰陣邊個負責。[!conv]', en: 'The hard part is defining the outcome and its baseline, and who pays when the client’s data or adoption falls short. [!conv]' } },
+              { id: 'r3', label: { zh: 'Partner：工時＋成果', en: 'Partner: both risks' }, kind: 'neutral', note: { zh: '最難係定義成果同 baseline，同客戶數據或採用率唔到位嗰陣邊個負責。[!conv]', en: 'The hard part is defining the outcome and its baseline, and who pays when the client’s data or adoption falls short. [!conv]' } },
             ] },
             { label: { zh: 'Margin 形狀', en: 'Margin shape' }, nodes: [
               { id: 'm1', label: { zh: '平、有上限', en: 'Flat, capped' }, kind: 'analytics' },
-              { id: 'm2', label: { zh: '分佈，有長尾', en: 'A distribution with a tail' }, kind: 'analytics', note: { zh: '平均可能高過 T&M，但睇平均唔夠：要睇蝕本嗰條尾有幾長。', en: 'The mean may beat T&M, but the mean is not enough: look at how long the loss tail is.' } },
+              { id: 'm2', label: { zh: '分佈，有長尾', en: 'Spread with a tail' }, kind: 'analytics', note: { zh: '平均可能高過 T&M，但睇平均唔夠：要睇蝕本嗰條尾有幾長。', en: 'The mean may beat T&M, but the mean is not enough: look at how long the loss tail is.' } },
               { id: 'm3', label: { zh: '分佈最闊', en: 'The widest spread' }, kind: 'analytics' },
             ] },
             { label: { zh: 'AI 慳工時歸邊個', en: 'AI saving goes to' }, nodes: [
@@ -446,9 +446,9 @@ The role spread quickly in 2025–2026 [!fact]: OpenAI’s FDE team started with
             { label: { zh: '起點', en: 'Start' }, nodes: [{ id: 'pilot', label: { zh: 'Pilot 做完', en: 'Pilot done' }, sub: { zh: '未上線', en: 'not live' }, kind: 'source', note: { zh: '[!fact] 66degrees CEO：「So many customers get stuck in a POC trap.」', en: '[!fact] 66degrees’ CEO: “So many customers get stuck in a POC trap.”' } }] },
             { label: { zh: '入駐', en: 'Embed' }, nodes: [
               { id: 'pod', label: { zh: 'Partner FDE pod', en: 'Partner FDE pod' }, sub: { zh: '2–6 名資深工程師', en: '2–6 senior engineers' }, kind: 'transform', note: { zh: '[!conv] 常見組合：2–6 名資深工程師加一個 domain lead，8–16 星期做到第一個 production use case。', en: '[!conv] A typical pod: 2–6 senior engineers plus a domain lead, 8–16 weeks to a first production use case.' } },
-              { id: 'gfde', label: 'Google FDE', sub: { zh: '同 partner 配對', en: 'paired with the partner' }, kind: 'ai', note: { zh: '[!fact] Google 公開講：自己嘅 FDE 同大型 SI 合作，工程師團隊入駐 Accenture、Capgemini、Cognizant、Deloitte、HCLTech、PwC、TCS；另外有專屬嘅 Google FDE 跟住 partner 嘅項目，亦為一定數量嘅 partner 員工免費提供 FDE 培訓。', en: '[!fact] Google’s public statements: its FDEs work with major SIs, with engineer teams embedded at Accenture, Capgemini, Cognizant, Deloitte, HCLTech, PwC and TCS; dedicated Google FDEs shadow partner projects, and a set number of partner staff get free FDE training.' } },
+              { id: 'gfde', label: 'Google FDE', sub: { zh: '同 partner 配對', en: 'with the partner' }, kind: 'ai', note: { zh: '[!fact] Google 公開講：自己嘅 FDE 同大型 SI 合作，工程師團隊入駐 Accenture、Capgemini、Cognizant、Deloitte、HCLTech、PwC、TCS；另外有專屬嘅 Google FDE 跟住 partner 嘅項目，亦為一定數量嘅 partner 員工免費提供 FDE 培訓。', en: '[!fact] Google’s public statements: its FDEs work with major SIs, with engineer teams embedded at Accenture, Capgemini, Cognizant, Deloitte, HCLTech, PwC and TCS; dedicated Google FDEs shadow partner projects, and a set number of partner staff get free FDE training.' } },
             ] },
-            { label: { zh: '限時衝刺', en: 'Time-boxed push' }, nodes: [{ id: 'sprint', label: 'Production sprint', sub: { zh: '喺客戶環境', en: 'in the customer’s environment' }, kind: 'gov', note: { zh: '[!assume] 呢個詞嘅 Google 內部定義冇公開。合理解讀見下面。', en: '[!assume] Google’s internal definition of this term is not public. See the reading below.' } }] },
+            { label: { zh: '限時衝刺', en: 'Time-boxed push' }, nodes: [{ id: 'sprint', label: 'Production sprint', sub: { zh: '喺客戶環境', en: 'customer environment' }, kind: 'gov', note: { zh: '[!assume] 呢個詞嘅 Google 內部定義冇公開。合理解讀見下面。', en: '[!assume] Google’s internal definition of this term is not public. See the reading below.' } }] },
             { label: { zh: '上線', en: 'Live' }, nodes: [{ id: 'prod', label: 'Production', kind: 'app' }] },
             { label: { zh: '回報', en: 'Returns' }, nodes: [
               { id: 'cons', label: 'Consumption', sub: 'Google', kind: 'store' },
@@ -555,7 +555,7 @@ Note there is a separate set of paper: the customer’s commit contract with Goo
           title: { zh: '由揀 partner 到出單：有冇 MSA 嘅分別', en: 'From partner choice to invoice: with and without an MSA' },
           cols: [
             { label: { zh: '新供應商要行', en: 'New vendor only' }, nodes: [
-              { id: 'onb', label: { zh: '供應商准入', en: 'Vendor onboarding' }, sub: { zh: '安全、第三方風險', en: 'security, third-party risk' }, kind: 'gov', note: { zh: '受監管行業通常最慢嘅一步。[!conv]', en: 'Usually the slowest step in a regulated industry. [!conv]' } },
+              { id: 'onb', label: { zh: '供應商准入', en: 'Vendor onboarding' }, sub: { zh: '安全、第三方風險', en: 'security, vendor risk' }, kind: 'gov', note: { zh: '受監管行業通常最慢嘅一步。[!conv]', en: 'Usually the slowest step in a regulated industry. [!conv]' } },
               { id: 'msa', label: { zh: 'MSA 談判', en: 'MSA negotiation' }, sub: { zh: '法務：幾星期至幾個月', en: 'legal: weeks to months' }, kind: 'gov' },
             ] },
             { label: { zh: '每個項目', en: 'Every engagement' }, nodes: [{ id: 'sow', label: 'SOW', sub: { zh: '幾日至幾星期', en: 'days to weeks' }, kind: 'transform', note: { zh: '已經有 MSA 嘅 partner 由呢度開始。', en: 'A partner with an MSA in place starts here.' } }] },

@@ -16,7 +16,7 @@ export const insurer: SimScenario = {
       alt: z('底層 Oracle 可以用 Database Migration Service 搬去 AlloyDB，但前提係軟件廠商支援。', 'The underlying Oracle can move to AlloyDB with Database Migration Service, provided the software vendor supports it.'),
       gov: z('廠商升級會改 schema；CDC 下游要有 schema 變更警報。', 'Vendor upgrades change the schema; CDC consumers need schema-change alerts.'), tags: ['audit'],
       si: { role: 'assess', note: z('評估保單系統有幾多張表真係有用、數據質量點、邊啲欄位係健康資料。', 'Assess which policy tables actually matter, their data quality, and which fields are health data.') } },
-    { ...use('alloydb'), id: 'claims', stage: 'source', sub: z('索償系統（由 Oracle 遷入）', 'Claims system (migrated from Oracle)'), share: 12,
+    { ...use('alloydb'), id: 'claims', stage: 'source', sub: z('索償系統（由 Oracle 遷入）', 'Claims system (ex-Oracle)'), share: 12,
       holds: z('索償個案、準備金、付款、理賠員指派、個案狀態。', 'Claim cases, reserves, payments, adjuster assignment, case status.'),
       why: z('自建嘅索償系統由 Oracle 搬去 AlloyDB：慳授權費，而且 columnar engine 令理賠主管可以直接喺營運庫睇即日統計。', 'The in-house claims system moved from Oracle to AlloyDB: licence savings, and the columnar engine lets claims managers run same-day statistics on the operational database.'),
       si: { role: 'migrate', note: z('Oracle → AlloyDB：PL/SQL 轉換、測試同切換。用 Database Migration Service 加 Gemini 輔助轉換，但邊界情況仍然要人手。', 'Oracle to AlloyDB: PL/SQL conversion, testing and cutover. Database Migration Service with Gemini-assisted conversion helps, but edge cases still need people.') } },

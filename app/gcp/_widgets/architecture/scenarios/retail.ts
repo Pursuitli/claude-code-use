@@ -28,7 +28,7 @@ export const retail: SimScenario = {
     { ...use('pubsub'), id: 'ps', stage: 'ingest', sub: z('門市交易事件', 'Store transaction events'), share: 3,
       holds: z('每間舖嘅 gateway 每幾分鐘推一批交易行。', 'Each store gateway pushes a batch of transaction lines every few minutes.'),
       why: z('3,800 個來源各自有斷線同重發；訊息隊列將呢啲混亂同下游隔開。', '3,800 sources each disconnect and resend; a message queue isolates that mess from everything downstream.') },
-    { ...use('dataflow'), id: 'df', stage: 'ingest', sub: z('去重 · 統一貨幣同時區', 'Dedupe · normalise currency and time zone'), share: 8,
+    { ...use('dataflow'), id: 'df', stage: 'ingest', sub: z('去重 · 統一貨幣同時區', 'Dedupe · unify currency, time zone'), share: 8,
       holds: z('標準化交易行：統一 SKU 編碼、貨幣、時區，去咗重複。', 'Normalised transaction lines: unified SKU codes, currency and time zone, duplicates removed.'),
       why: z('門市重發會產生重複；14 個國家有 14 種本地編碼。落倉之前統一，下游先唔使逐個處理。', 'Store resends create duplicates; 14 countries have 14 local coding schemes. Normalising before landing spares every downstream user.'),
       si: { role: 'pipeline', note: z('門市接入係逐國推出嘅工程：每個國家嘅 POS 版本同網絡條件都唔同。', 'Store onboarding is a country-by-country rollout: POS versions and network conditions differ in each.') } },

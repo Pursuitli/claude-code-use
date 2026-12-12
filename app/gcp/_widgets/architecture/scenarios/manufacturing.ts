@@ -15,7 +15,7 @@ export const manufacturing: SimScenario = {
       why: z('時間序列數據（time series）：只會新增、唔會修改，量極大，查詢幾乎都係「某部機某段時間」。', 'Time-series data: append-only, never updated, enormous in volume, and almost always queried as "this machine over this period".'),
       gov: z('OT 網絡同互聯網隔離；數據只可以經廠內 gateway 單向送出，雲端唔可以反向控制設備。', 'The OT network is isolated from the internet; data leaves one way through a plant gateway, and the cloud must not control equipment in reverse.'), tags: ['perimeter'],
       si: { role: 'assess', note: z('OT 連接評估：幾多種設備協定、邊啲舊機要加裝感應器、廠房網絡點樣安全咁開一條出口。', 'OT connectivity assessment: how many equipment protocols, which old machines need retrofitted sensors, how to open a safe egress path from the plant network.') } },
-    { id: 'mes', stage: 'source', label: 'MES', sub: z('製造執行系統 · SQL Server', 'Manufacturing execution · SQL Server'),
+    { id: 'mes', stage: 'source', label: 'MES', sub: z('製造執行系統 · SQL Server', 'Execution system · SQL Server'),
       holds: z('工單、每個工序嘅開始同結束時間、物料批次、品質檢驗結果、停機原因。', 'Work orders, start and end time of each operation, material batches, quality inspection results, downtime reasons.'),
       why: z('MES 係「邊部機幾時做緊乜」嘅 system of record，係連接感應器數據同 SAP 嘅鎖匙。', 'MES is the system of record for which machine was doing what and when: the key that joins sensor data to SAP.'),
       tags: ['audit'] },

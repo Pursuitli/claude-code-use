@@ -163,8 +163,8 @@ export const chapter: Chapter = {
     {
       t: 'details', summary: { zh: '練習 6A：將上線機會由 40% 拉到 20%，再拉到 10%', en: 'Exercise 6A: take the production probability from 40% to 20%, then 10%' },
       blocks: [{ t: 'p', body: {
-        zh: `20%：Google 計埋風險嘅回本期由 4 個月變 8 個月，每個 win 嘅資金由 $100K 變 $200K；partner 嘅預期淨值由 $22,000 跌到 $1,000。10%：Google 仲係 16 個月內回本，但 partner 變咗負 $9,500，喺呢個模型入面唔回本。**Partner 會早過 Google 退出**：Google 嘅年金收入頂得住低轉化率，partner 一次過嘅 SOW 頂唔住。所以 partner 對 POC 嘅 qualify 會嚴過 Google 嘅 seller，呢個係合理嘅，唔係唔合作。`,
-        en: `At 20%: Google’s risk-adjusted payback goes from 4 months to 8 and funding per win from $100K to $200K; the partner’s expected net falls from $22,000 to $1,000. At 10%: Google still pays back within 16 months, but the partner is at minus $9,500 and never pays back in this model. **The partner drops out before Google does**: Google’s annuity can tolerate a low conversion rate; the partner’s one-off SOW cannot. So a partner qualifies a POC harder than Google’s seller does, which is rational, not uncooperative.`,
+        zh: `20%：Google 計埋風險嘅回本期由 4 個月變 8 個月，每個 win 嘅資金由 $100K 變 $200K；partner 嘅預期淨值由 $22,000 跌到 $1,000。10%：Google 上線後要 16 個月先回本，但仲係回到； partner 變咗負 $9,500，喺呢個模型入面唔回本。**Partner 會早過 Google 退出**：Google 嘅年金收入頂得住低轉化率，partner 一次過嘅 SOW 頂唔住。所以 partner 對 POC 嘅 qualify 會嚴過 Google 嘅 seller，呢個係合理嘅，唔係唔合作。`,
+        en: `At 20%: Google’s risk-adjusted payback goes from 4 months to 8 and funding per win from $100K to $200K; the partner’s expected net falls from $22,000 to $1,000. At 10%: Google needs 16 months after go-live but still pays back, while the partner is at minus $9,500 and never pays back in this model. **The partner drops out before Google does**: Google’s annuity can tolerate a low conversion rate; the partner’s one-off SOW cannot. So a partner qualifies a POC harder than Google’s seller does, which is rational, not uncooperative.`,
       } }],
     },
     {

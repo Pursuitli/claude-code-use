@@ -259,7 +259,7 @@ view: merchant_txns {
     } },
     { t: 'cards', cols: 2, items: [
       { title: { zh: '公開案例：Myer', en: 'Public example: Myer' }, kind: 'app', body: {
-        zh: '[!fact] 澳洲零售商 Myer 喺會員數據上面用 BigQuery data agent：公開數字係 50 個以上洞察項目、對分析師嘅依賴減一半、30 分鐘內診斷出一個 200 萬澳元級嘅差異。留意呢啲係客戶故事入面嘅自述數字。',
+        zh: '[!fact] 澳洲零售商 Myer 喺會員數據上面用 BigQuery data agent：公開數字係 50 個以上洞察項目、對分析師嘅依賴減一半、30 分鐘內診斷出一個 $2M 嘅差異（幣種以客戶故事原文為準）。留意呢啲係客戶故事入面嘅自述數字。',
         en: '[!fact] Australian retailer Myer uses BigQuery data agents over loyalty data: published numbers are 50+ insight projects, analyst dependency halved, and a $2M variance diagnosed in 30 minutes. These are self-reported figures from a customer story.',
       } },
       { title: { zh: '老實講嘅限制', en: 'Honest limits' }, kind: 'gov', body: {

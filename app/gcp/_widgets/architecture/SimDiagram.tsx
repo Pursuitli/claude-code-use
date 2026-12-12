@@ -12,8 +12,8 @@ export type Lens = 'products' | 'cons' | 'si' | 'gov';
 
 /* Geometry (viewBox units). Seven fixed columns, a lane above and below the
    boxes for arrows that skip a column, and the governance band underneath. */
-const W = 1100; const PADX = 8; const NW = 124; const GAP = 36; const NH = 50; const VG = 12;
-const HEAD = 26; const LANE = 24; const BAND = 56;
+const W = 1100; const PADX = 8; const NW = 124; const GAP = 36; const NH = 64; const VG = 12;
+const HEAD = 26; const LANE = 24; const BAND = 58;
 
 interface Box { x: number; y: number; w: number; h: number; col: number; node: SimNode }
 
@@ -25,6 +25,17 @@ function textW(s: string, size: number) {
 function fit(s: string, size: number, max: number, min = 9.6) {
   const w = textW(s, size);
   return w <= max ? size : Math.max(min, (size * max) / w);
+}
+
+/** Break a label into at most two lines at a space or between CJK characters. */
+function wrap2(s: string, size: number, max: number): string[] {
+  if (textW(s, size) <= max) return [s];
+  const cjk = (ch: string) => /[⺀-￯]/.test(ch);
+  let best = -1;
+  for (let i = 1; i < s.length; i++) {
+    if ((s[i] === ' ' || cjk(s[i]) || cjk(s[i - 1])) && textW(s.slice(0, i), size) <= max) best = i;
+  }
+  return best < 0 ? [s] : [s.slice(0, best).trim(), s.slice(best).trim()];
 }
 
 /** Polyline with rounded corners, so lane edges read as one arrow. */
@@ -60,7 +71,7 @@ export function useLayout(sc: SimScenario) {
     });
     const gx0 = PADX + 96; const gg = 8;
     const gw = (W - PADX - 8 - gx0 - (gov.length - 1) * gg) / Math.max(gov.length, 1);
-    gov.forEach((n, i) => { pos[n.id] = { x: gx0 + i * (gw + gg), y: bandY + 10, w: gw, h: BAND - 20, col: -1, node: n }; });
+    gov.forEach((n, i) => { pos[n.id] = { x: gx0 + i * (gw + gg), y: bandY + 9, w: gw, h: BAND - 18, col: -1, node: n }; });
 
     // Edge paths. Lane edges get their own offset so parallel lanes do not overlap.
     let nt = 0; let nb = 0;
@@ -80,7 +91,7 @@ export function useLayout(sc: SimScenario) {
       const isTop = e.lane !== 'bottom';
       const k = isTop ? nt++ : nb++;
       const ly = isTop ? top - 7 - k * 6 : bottom + 7 + k * 6;
-      const dy = isTop ? 12 : NH - 12;
+      const dy = isTop ? 13 : NH - 13;
       const s = fwd ? 1 : -1;
       const xa = x1 + s * (9 + k * 5); const xb = x2 - s * (11 + k * 5);
       return roundPoly([[x1, a.y + dy], [xa, a.y + dy], [xa, ly], [xb, ly], [xb, b.y + dy], [x2, b.y + dy]]);
@@ -155,8 +166,8 @@ export const SimDiagram = forwardRef<SVGSVGElement, Props>(function SimDiagram({
       {/* governance band spans every stage */}
       <rect x={PADX} y={L.bandY} width={W - PADX * 2} height={BAND} rx={9} fill={KIND_VAR.gov} opacity={lens === 'gov' ? 0.2 : 0.1} />
       <rect x={PADX} y={L.bandY} width={W - PADX * 2} height={BAND} rx={9} fill="none" stroke={KIND_VAR.gov} strokeOpacity={0.55} strokeDasharray="4 4" />
-      <text x={PADX + 12} y={L.bandY + 25} fontSize={11.5} fontWeight={700} fill="var(--color-fg)">{STAGE_NAME.gov[lang]}</text>
-      <text x={PADX + 12} y={L.bandY + 40} fontSize={9.8} fill="var(--color-fg3)">{lang === 'zh' ? '橫跨所有階段' : 'spans all stages'}</text>
+      <text x={PADX + 12} y={L.bandY + 26} fontSize={11.5} fontWeight={700} fill="var(--color-fg)">{STAGE_NAME.gov[lang]}</text>
+      <text x={PADX + 12} y={L.bandY + 41} fontSize={9.8} fill="var(--color-fg3)">{lang === 'zh' ? '橫跨所有階段' : 'spans all stages'}</text>
 
       {/* edges */}
       {sc.edges.map((e, i) => {
@@ -196,7 +207,7 @@ export const SimDiagram = forwardRef<SVGSVGElement, Props>(function SimDiagram({
         const band = node.stage === 'gov';
         const pct = lens === 'cons' && node.share ? Math.round((node.share / L.total) * 100) : null;
         const sub = second(node);
-        const labelMax = w - 20 - (pct != null ? 30 : 0);
+        const lines = band ? [sub] : wrap2(sub, 10.2, w - 20);
         return (
           <g key={node.id} transform={`translate(${x} ${y})`} opacity={op} style={{ cursor: 'pointer' }}
             role="button" tabIndex={0} aria-pressed={active} aria-label={`${node.label}: ${node.sub[lang]}`}
@@ -204,13 +215,15 @@ export const SimDiagram = forwardRef<SVGSVGElement, Props>(function SimDiagram({
             onKeyDown={(ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onSelect(active ? null : node.id); } }}>
             <rect width={w} height={h} rx={8} fill="var(--color-canvas)" stroke={active ? c : 'var(--color-rule)'} strokeWidth={active ? 2.2 : 1} />
             <rect x={0} y={7} width={4} height={h - 14} rx={2} fill={c} />
-            <text x={12} y={band ? 15 : 20} fontSize={fit(node.label, 11.6, labelMax)} fontWeight={600} fill="var(--color-fg)">{node.label}</text>
-            {pct != null && <text x={w - 8} y={20} textAnchor="end" fontSize={11} fontWeight={700} fill="var(--color-fg)">{pct}%</text>}
-            <text x={12} y={band ? 28.5 : 34.5} fontSize={fit(sub, 10.2, w - 20)} fill="var(--color-fg3)">{sub}</text>
+            <text x={12} y={band ? 16 : 19} fontSize={fit(node.label, 11.6, w - 20)} fontWeight={600} fill="var(--color-fg)">{node.label}</text>
+            {lines.map((ln, li) => (
+              <text key={li} x={12} y={(band ? 30 : 33) + li * 12.5} fontSize={fit(ln, 10.2, w - 20)} fill="var(--color-fg3)">{ln}</text>
+            ))}
             {pct != null && !band && (
               <>
-                <rect x={12} y={41} width={w - 24} height={4} rx={2} fill="var(--color-rule)" />
-                <rect x={12} y={41} width={Math.max(3, ((node.share ?? 0) / L.maxShare) * (w - 24))} height={4} rx={2} fill="var(--color-brand)" />
+                <rect x={12} y={52} width={w - 52} height={4} rx={2} fill="var(--color-rule)" />
+                <rect x={12} y={52} width={Math.max(3, ((node.share ?? 0) / L.maxShare) * (w - 52))} height={4} rx={2} fill="var(--color-brand)" />
+                <text x={w - 8} y={58} textAnchor="end" fontSize={11} fontWeight={700} fill="var(--color-fg)">{pct}%</text>
               </>
             )}
             {lens === 'si' && node.si && <circle cx={w - 10} cy={10} r={4} fill="var(--color-brand)" />}
