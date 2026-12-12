@@ -71,7 +71,7 @@ export const chapter: Chapter = {
           en: "The hierarchy is organization → folder → **project** → **[[dataset]]** → table / view / routine. A dataset is like a schema in Postgres: a container for tables and the most common unit for granting access.\n\nSeparately, **every query, load, extract and copy is a job**, and a job belongs to a project, not to a dataset. So one query involves two roles: the project that holds the data and the project that runs the job. On-demand compute is billed to the latter, storage to the former. [!fact]",
         },
         analogy: {
-          zh: '想像一間共享圖書館。書（data）擺喺某個部門擁有嘅書架（dataset），書架喺邊間分館（location）一早定咗。你去查資料要填一張借閱單（job），借閱單記喺你自己部門嘅帳（billing project）。書架租金由擁有書架嘅部門俾，查閱費由填單嘅部門俾。\n\n**類比唔啱嘅地方**：圖書館同一本書一次只可以一個人睇；BigQuery 幾千個 job 可以同時讀同一 張 table，互不阻礙。',
+          zh: '想像一間共享圖書館。書（data）擺喺某個部門擁有嘅書架（dataset），書架喺邊間分館（location）一早定咗。你去查資料要填一張借閱單（job），借閱單記喺你自己部門嘅帳（billing project）。書架租金由擁有書架嘅部門俾，查閱費由填單嘅部門俾。\n\n**類比唔啱嘅地方**：圖書館同一本書一次只可以一個人睇；BigQuery 幾千個 job 可以同時讀同一張 table，互不阻礙。',
           en: "Picture a shared library. Books (data) sit on a shelf owned by one department (the dataset), and which branch the shelf is in (the location) was fixed long ago. To look something up you fill in a request slip (a job), and the slip is charged to your own department (the billing project). Shelf rent is paid by the department that owns the shelf; lookup fees by the department that filed the slip.\n\n**Where the analogy breaks**: a library book serves one reader at a time; in BigQuery thousands of jobs read the same table concurrently without blocking each other.",
         },
         bridge: {
@@ -184,7 +184,7 @@ export const chapter: Chapter = {
             { zh: 'Data 已經喺 BigQuery，要造一張 transformation 後嘅新表（ELT 嘅「T」）。', en: 'Data is already in BigQuery and you are deriving a new transformed table (the "T" of ELT).' },
           ] },
         ],
-        caption: { zh: '價錢係 2026-12-12 嘅美元牌價。上限：每 張 table 每日 1,500 個 load job，每個 project 每日 100,000 個。[!fact]', en: 'Prices are USD list prices on 2026-12-12. Limits: 1,500 load jobs per table per day, 100,000 per project per day. [!fact]' },
+        caption: { zh: '價錢係 2026-12-12 嘅美元牌價。上限：每張 table 每日 1,500 個 load job，每個 project 每日 100,000 個。[!fact]', en: 'Prices are USD list prices on 2026-12-12. Limits: 1,500 load jobs per table per day, 100,000 per project per day. [!fact]' },
       },
     },
     {
@@ -285,11 +285,11 @@ export const chapter: Chapter = {
       t: 'cards', cols: 2,
       items: [
         { tag: { zh: '唔使管', en: 'Not yours' }, kind: 'transform', title: { zh: 'Cluster 同 node', en: 'Clusters and nodes' }, body: { zh: '冇 cluster 要開、冇 node 數目要揀、冇版本升級、冇 patch。冇人 query 嗰陣 compute 成本係零（on-demand）。', en: 'No cluster to start, no node count to pick, no version upgrades, no patching. When nobody queries, compute cost is zero (on-demand).' } },
-        { tag: { zh: '仲要管', en: 'Still yours' }, kind: 'gov', title: { zh: 'Schema 同 data model', en: 'Schema and data model' }, body: { zh: '表點設計、邊度用 nested、granularity 點定。engine 再快都救唔返一個要 join 十 張 table 先答到基本問題嘅 model。', en: 'How tables are shaped, where to nest, what grain to keep. No engine rescues a model that needs ten joins to answer a basic question.' } },
+        { tag: { zh: '仲要管', en: 'Still yours' }, kind: 'gov', title: { zh: 'Schema 同 data model', en: 'Schema and data model' }, body: { zh: '表點設計、邊度用 nested、granularity 點定。engine 再快都救唔返一個要 join 十張 table 先答到基本問題嘅 model。', en: 'How tables are shaped, where to nest, what grain to keep. No engine rescues a model that needs ten joins to answer a basic question.' } },
         { tag: { zh: '唔使管', en: 'Not yours' }, kind: 'transform', title: { zh: 'Index 調校同 vacuum', en: 'Index tuning and vacuum' }, body: { zh: '唔使建 B-tree index、唔使 VACUUM／ANALYZE、唔使手動重排。Capacitor file 同 clustering 由背景程序自動重新優化。[!fact]', en: 'No B-tree indexes to build, no VACUUM / ANALYZE, no manual re-sorting. Capacitor files and clustering are re-optimised by background processes. [!fact]' } },
         { tag: { zh: '仲要管', en: 'Still yours' }, kind: 'gov', title: { zh: 'Partition 同 clustering', en: 'Partitioning and clustering' }, body: { zh: 'BigQuery 唔會自動幫你揀 partition 欄。揀錯或者冇揀，每句 query 都係全表 scan。', en: 'BigQuery does not choose your partition column for you. Choose badly or not at all, and every query is a full scan.' } },
         { tag: { zh: '唔使管', en: 'Not yours' }, kind: 'transform', title: { zh: 'Capacity 規劃同 high availability', en: 'Capacity planning and availability' }, body: { zh: 'Storage 自動 scaling，跨 zone replication，設計耐用性係每年 11 個 9。[!fact] 唔使為高峰期預先買機。', en: 'Storage grows automatically, is replicated across zones and is designed for 11 nines of annual durability. [!fact] No hardware bought in advance for the peak.' } },
-        { tag: { zh: '仲要管', en: 'Still yours' }, kind: 'gov', title: { zh: '成本控制', en: 'Cost controls' }, body: { zh: 'On-demand 冇天然上限：一句寫得差嘅 query 可以掃晒成 張 table。要自己設 maximum bytes billed、每日配額、預算警報，或者用 reservation 封頂。', en: 'On-demand has no natural ceiling: one careless query can scan the whole table. You must set maximum bytes billed, daily quotas and budget alerts, or cap spend with a reservation.' } },
+        { tag: { zh: '仲要管', en: 'Still yours' }, kind: 'gov', title: { zh: '成本控制', en: 'Cost controls' }, body: { zh: 'On-demand 冇天然上限：一句寫得差嘅 query 可以掃晒成張 table。要自己設 maximum bytes billed、每日配額、預算警報，或者用 reservation 封頂。', en: 'On-demand has no natural ceiling: one careless query can scan the whole table. You must set maximum bytes billed, daily quotas and budget alerts, or cap spend with a reservation.' } },
         { tag: { zh: '唔使管', en: 'Not yours' }, kind: 'transform', title: { zh: 'Backup 基建', en: 'Backup plumbing' }, body: { zh: 'Time travel 同 fail-safe 內置，可以查返或者還原表喺過去某一刻嘅狀態。', en: 'Time travel and fail-safe are built in: you can query or restore a table as of an earlier point in time.' } },
         { tag: { zh: '仲要管', en: 'Still yours' }, kind: 'gov', title: { zh: 'Permission、位置、data quality', en: 'Access, location, data quality' }, body: { zh: '邊個睇得邊啲行同欄、data 放喺邊個 region、入嚟嘅 data 啱唔啱。Serverless 一樣都唔會幫你做。', en: 'Who may see which rows and columns, which region holds the data, whether incoming data is correct. Serverless does none of this for you.' } },
       ],
@@ -321,14 +321,14 @@ export const chapter: Chapter = {
     {
       t: 'callout', kind: 'warn', title: { zh: 'LIMIT 唔會幫你慳錢', en: 'LIMIT does not save you money' },
       body: {
-        zh: '由 Postgres 過嚟嘅人最常中伏：`SELECT * FROM big_table LIMIT 10` 喺未 clustering 嘅表上面**照樣按全表全欄計錢**。[!fact] 想睇吓 張 table 係點，用 console 嘅 table preview（免費），唔好寫 query。',
+        zh: '由 Postgres 過嚟嘅人最常中伏：`SELECT * FROM big_table LIMIT 10` 喺未 clustering 嘅表上面**照樣按全表全欄計錢**。[!fact] 想睇吓張 table 係點，用 console 嘅 table preview（免費），唔好寫 query。',
         en: 'The trap for anyone coming from Postgres: `SELECT * FROM big_table LIMIT 10` on a non-clustered table is **billed for every column of the whole table**. [!fact] To see what a table looks like, use the table preview in the console (free) instead of a query.',
       },
     },
     {
       t: 'p',
       body: {
-        zh: 'Columnar 仲帶嚟另一個 BigQuery 特色：**nested 同 repeated column**。傳統 data warehouse 將「訂單」同「訂單明細」拆成兩 張 table 再 join。BigQuery 可以將明細直接放喺訂單行入面，做成一個 `ARRAY<STRUCT<…>>` 欄。因為係 columnar，nested 入面每個子 column 都係獨立一欄，唔讀就唔使錢；而且慳咗一次大表 join（即係慳咗一次 shuffle）。',
+        zh: 'Columnar 仲帶嚟另一個 BigQuery 特色：**nested 同 repeated column**。傳統 data warehouse 將「訂單」同「訂單明細」拆成兩張 table 再 join。BigQuery 可以將明細直接放喺訂單行入面，做成一個 `ARRAY<STRUCT<…>>` 欄。因為係 columnar，nested 入面每個子 column 都係獨立一欄，唔讀就唔使錢；而且慳咗一次大表 join（即係慳咗一次 shuffle）。',
         en: 'Columnar storage also gives BigQuery a distinctive feature: **nested and repeated fields**. A traditional warehouse splits orders and order lines into two tables and joins them. BigQuery can keep the lines inside the order row as an `ARRAY<STRUCT<…>>` column. Because storage is columnar, each sub-field is its own column and costs nothing unless read, and a large join (that is, a shuffle) is avoided.',
       },
     },
@@ -354,7 +354,7 @@ GROUP BY order_id;`,
       t: 'levels',
       l100: { zh: 'BigQuery 按欄 storage，按你讀嘅欄收費。只揀需要嘅欄，係最簡單、最大效果嘅慳錢方法。', en: 'BigQuery stores by column and charges by the columns you read. Selecting only what you need is the simplest and largest saving there is.' },
       l200: { zh: 'Columnar 有三重好處：只讀需要嘅欄；同一欄嘅值相似所以 compression 得好；aggregation 可以對住成批數值做。Nested／repeated 係 BigQuery 版本嘅反正規化（denormalisation）：用 storage 換走 join。適合「父子永遠一齊查」嘅關係（訂單同明細、session 同 event）；唔適合子項要獨立頻繁更新嘅情況。', en: 'Columnar storage pays three ways: read only the needed columns; similar values in a column compress well; aggregates run over batches of values. Nested / repeated fields are BigQuery\'s form of denormalisation: trading storage for the removal of joins. They suit parent-child data always queried together (orders and lines, sessions and events), not children that are updated independently and often.' },
-      l300: { zh: 'Capacitor 用 definition level 同 repetition level（源自 Dremel 論文）將 nested 結構攤平成獨立嘅欄，所以讀 `items.quantity` 唔使解碼 `items.product_id`。[!fact] 代價：columnar format 唔啱單行更新，每次 DML 實際上係重寫受影響嘅 file，所以高頻 `UPDATE`／`DELETE` 又慢又貴；BI 工具同 SQL 生成器對 `UNNEST` 嘅支援參差；nested 設計一旦定咗，改 schema 比加一 張 table 麻煩。[!conv] storage billing 有 logical（未 compression）同 physical（compression 後）兩種模式，下一章嘅計算機會計俾你睇。', en: 'Capacitor flattens nested structure into separate columns using definition and repetition levels (from the Dremel paper), so reading `items.quantity` never decodes `items.product_id`. [!fact] The costs: columnar formats suit single-row updates poorly, since each DML statement in effect rewrites the affected files, so high-frequency `UPDATE` / `DELETE` is slow and expensive; BI tools and SQL generators vary in their support for `UNNEST`; and once a nested design is set, changing the schema is harder than adding a table. [!conv] Storage can be billed as logical (uncompressed) or physical (compressed) bytes; the calculator in the next chapter works it through.' },
+      l300: { zh: 'Capacitor 用 definition level 同 repetition level（源自 Dremel 論文）將 nested 結構攤平成獨立嘅欄，所以讀 `items.quantity` 唔使解碼 `items.product_id`。[!fact] 代價：columnar format 唔啱單行更新，每次 DML 實際上係重寫受影響嘅 file，所以高頻 `UPDATE`／`DELETE` 又慢又貴；BI 工具同 SQL 生成器對 `UNNEST` 嘅支援參差；nested 設計一旦定咗，改 schema 比加一張 table 麻煩。[!conv] storage billing 有 logical（未 compression）同 physical（compression 後）兩種模式，下一章嘅計算機會計俾你睇。', en: 'Capacitor flattens nested structure into separate columns using definition and repetition levels (from the Dremel paper), so reading `items.quantity` never decodes `items.product_id`. [!fact] The costs: columnar formats suit single-row updates poorly, since each DML statement in effect rewrites the affected files, so high-frequency `UPDATE` / `DELETE` is slow and expensive; BI tools and SQL generators vary in their support for `UNNEST`; and once a nested design is set, changing the schema is harder than adding a table. [!conv] Storage can be billed as logical (uncompressed) or physical (compressed) bytes; the calculator in the next chapter works it through.' },
     },
 
     /* ------------------------------------------------------------ 6 */
@@ -502,7 +502,7 @@ GROUP BY order_id;`,
           explain: { zh: 'Serverless 將工作由「管機器」轉去「管設計同管錢」。團隊可以細啲，但唔會變零。', en: 'Serverless shifts the work from running machines to managing design and spend. The team can be smaller, not zero.' },
         },
         {
-          q: { zh: '電商將訂單同訂單明細存成一 張 table，明細係 `ARRAY<STRUCT>`。以下邊個係呢個設計嘅真正代價？', en: 'An e-commerce firm stores orders and order lines in one table, with lines as an `ARRAY<STRUCT>`. Which is a real cost of this design?' },
+          q: { zh: '電商將訂單同訂單明細存成一張 table，明細係 `ARRAY<STRUCT>`。以下邊個係呢個設計嘅真正代價？', en: 'An e-commerce firm stores orders and order lines in one table, with lines as an `ARRAY<STRUCT>`. Which is a real cost of this design?' },
           options: [
             { zh: '每句 query 都要讀晒所有子 column', en: 'Every query must read every sub-field' },
             { zh: '如果明細要獨立而頻繁咁更新，每次更新都要重寫成行（成個 file），又慢又貴', en: 'If lines must be updated independently and often, each update rewrites whole rows (whole files), which is slow and expensive' },

@@ -12,7 +12,7 @@ const DIMS: Dim[] = [
       b('重要嘅 data 資產有清單：喺邊、邊個 owner、幾耐更新一次。', 'Important data assets are inventoried: where they are, who owns them, how often they refresh.'),
       b('同一個題目（例如「客戶」）有一張公認嘅權威表，而唔係幾張 replica。', 'Each subject (e.g. "customer") has one agreed authoritative table rather than several copies.'),
     ],
-    blocker: b('冇人講得出邊 張 table 先係啱。Agent 同新同事一樣，只可以靠估。', 'Nobody can say which table is the right one. The agent, like a new hire, can only guess.'),
+    blocker: b('冇人講得出邊張 table 先係啱。Agent 同新同事一樣，只可以靠估。', 'Nobody can say which table is the right one. The agent, like a new hire, can only guess.'),
     engage: b('Data 資產盤點 + Knowledge Catalog 落地（自動收集 metadata、定 owner、標記 certified 資產）', 'Data-estate discovery + Knowledge Catalog rollout (harvest metadata, assign owners, mark certified assets)') },
   { id: 'quality', name: b('2 quality', '2 Quality'),
     statements: [

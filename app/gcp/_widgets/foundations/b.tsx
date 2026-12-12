@@ -194,7 +194,7 @@ function Iceberg() {
       <div className="mt-3 rounded-lg bg-well px-3 py-2 text-[12.5px] leading-[1.6] text-fg2">{t.log[lang === 'zh' ? 0 : 1]}</div>
 
       <div className="mt-3 rounded-lg border border-rule2 px-3">
-        <Layer label="Catalog" hint={z('每 張 table 一個指針；commit = 原子切換呢個指針', 'One pointer per table; a commit is an atomic swap of it')}>
+        <Layer label="Catalog" hint={z('每張 table 一個指針；commit = 原子切換呢個指針', 'One pointer per table; a commit is an atomic swap of it')}>
           <Chip on>db.payments → v{m.v}.metadata.json</Chip>
         </Layer>
         <Layer label="metadata.json" hint={z('schema、partition spec、snapshot 清單', 'Schemas, partition spec, the list of snapshots')}>

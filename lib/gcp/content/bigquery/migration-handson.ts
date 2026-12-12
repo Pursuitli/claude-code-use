@@ -87,7 +87,7 @@ export const chapter: Chapter = {
     } },
     { t: 'steps', items: [
       { title: { zh: '1. 評估（Assess）', en: '1. Assess' }, body: {
-        zh: '由舊系統抽取 metadata 同 query 日誌，交俾 [[bigquery-migration-service|BigQuery Migration Service]] 嘅 migration assessment 分析：有幾多 張 table、幾多條 query、邊啲 SQL 翻譯唔到、邊啲表根本冇人用、workload 點分佈。產出：一份清單同複雜度分級。\n\n最有價值嘅發現通常係「三成表同 report 已經冇人用」。唔搬嘅嘢係最平嘅 migration。[!conv]',
+        zh: '由舊系統抽取 metadata 同 query 日誌，交俾 [[bigquery-migration-service|BigQuery Migration Service]] 嘅 migration assessment 分析：有幾多張 table、幾多條 query、邊啲 SQL 翻譯唔到、邊啲表根本冇人用、workload 點分佈。產出：一份清單同複雜度分級。\n\n最有價值嘅發現通常係「三成表同 report 已經冇人用」。唔搬嘅嘢係最平嘅 migration。[!conv]',
         en: 'Extract metadata and query logs from the old system and feed them to the migration assessment of the [[bigquery-migration-service|BigQuery Migration Service]]: how many tables, how many queries, which SQL will not translate, which tables nobody uses, how the workload is distributed. Output: an inventory with complexity grades.\n\nThe most valuable finding is usually "30% of tables and reports are no longer used". What you do not move is the cheapest migration. [!conv]',
       } },
       { title: { zh: '2. 規劃（Plan）', en: '2. Plan' }, body: {
@@ -388,7 +388,7 @@ FROM \`bigquery-public-data.usa_names.usa_1910_current\`;
 -- (c) Every column with LIMIT. Same estimate as (b).
 SELECT *
 FROM \`bigquery-public-data.usa_names.usa_1910_current\`
-LIMIT 10;`, caption: { zh: '留意 (a) 嘅 `WHERE year >= 2000` 冇減少估計 bytes：呢 張 table 冇按 `year` partition，所以 BigQuery 仍然要讀晒成個 `year` 欄先知邊啲行啱。Lab 2 就係解決呢個問題。', en: 'Note that `WHERE year >= 2000` in (a) does not reduce the estimate: the table is not partitioned by `year`, so BigQuery still reads the whole `year` column to find matching rows. Lab 2 addresses exactly that.' } },
+LIMIT 10;`, caption: { zh: '留意 (a) 嘅 `WHERE year >= 2000` 冇減少估計 bytes：呢張 table 冇按 `year` partition，所以 BigQuery 仍然要讀晒成個 `year` 欄先知邊啲行啱。Lab 2 就係解決呢個問題。', en: 'Note that `WHERE year >= 2000` in (a) does not reduce the estimate: the table is not partitioned by `year`, so BigQuery still reads the whole `year` column to find matching rows. Lab 2 addresses exactly that.' } },
     { t: 'code', lang: 'bash', code: `# The same from Cloud Shell: dry run first, then run with a hard cap.
 bq query --use_legacy_sql=false --dry_run \\
   'SELECT name, SUM(number) AS babies
@@ -398,12 +398,12 @@ bq query --use_legacy_sql=false --dry_run \\
 bq query --use_legacy_sql=false --maximum_bytes_billed=1000000000 \\
   'SELECT name, SUM(number) AS babies
    FROM \`bigquery-public-data.usa_names.usa_1910_current\`
-   WHERE year >= 2000 GROUP BY name ORDER BY babies DESC LIMIT 10'`, caption: { zh: '**預期輸出**：dry run 印出「Query successfully validated. Assuming the tables are not modified, running this query will process N bytes of data.」；第二條返回 10 行名同數目。成 張 table 大約係一兩百 MB 嘅級數 [!assume]，(a) 只讀三欄會更細。**成本**：遠低於每月 1 TiB 免費額度，實際係零。公開 data 集嘅 storage 由 Google 俾，你只俾 query。**清理**：冇嘢要清理。', en: '**Expected output**: the dry run prints "Query successfully validated. Assuming the tables are not modified, running this query will process N bytes of data."; the second command returns 10 rows of names and counts. The whole table is on the order of one or two hundred MB [!assume], and (a) reads three columns so it is smaller. **Cost**: far inside the 1 TiB monthly free tier, so effectively zero. Google pays for public-dataset storage; you pay only for queries. **Cleanup**: nothing to clean up.' } },
+   WHERE year >= 2000 GROUP BY name ORDER BY babies DESC LIMIT 10'`, caption: { zh: '**預期輸出**：dry run 印出「Query successfully validated. Assuming the tables are not modified, running this query will process N bytes of data.」；第二條返回 10 行名同數目。成張 table 大約係一兩百 MB 嘅級數 [!assume]，(a) 只讀三欄會更細。**成本**：遠低於每月 1 TiB 免費額度，實際係零。公開 data 集嘅 storage 由 Google 俾，你只俾 query。**清理**：冇嘢要清理。', en: '**Expected output**: the dry run prints "Query successfully validated. Assuming the tables are not modified, running this query will process N bytes of data."; the second command returns 10 rows of names and counts. The whole table is on the order of one or two hundred MB [!assume], and (a) reads three columns so it is smaller. **Cost**: far inside the 1 TiB monthly free tier, so effectively zero. Google pays for public-dataset storage; you pay only for queries. **Cleanup**: nothing to clean up.' } },
 
     /* ---------- Lab 2 ---------- */
     { t: 'h', id: 'lab-2', text: { zh: 'Lab 2 · 自己建 partition 加 clustering 表，比較 bytes scanned', en: 'Lab 2 · Build your own partitioned and clustered table and compare bytes scanned' } },
     { t: 'p', body: {
-      zh: '**目標**：用同一批 data 建兩 張 table （一張普通、一張 partition 加 clustering），對住同一條 query 睇估計 bytes 差幾多。data 用 `bigquery-public-data.austin_bikeshare.bikeshare_trips`（德州 Austin 共享單車行程；用到嘅欄：`trip_id`、`subscriber_type`、`start_time`、`start_station_name`、`end_station_name`、`duration_minutes`）。如果有欄名改咗，喺 Schema 分頁核對。\n\n**建議用路徑 B**（見 Lab 0 表格：sandbox 嘅 partition 過期可能令舊日期嘅 partition 即刻消失）。',
+      zh: '**目標**：用同一批 data 建兩張 table （一張普通、一張 partition 加 clustering），對住同一條 query 睇估計 bytes 差幾多。data 用 `bigquery-public-data.austin_bikeshare.bikeshare_trips`（德州 Austin 共享單車行程；用到嘅欄：`trip_id`、`subscriber_type`、`start_time`、`start_station_name`、`end_station_name`、`duration_minutes`）。如果有欄名改咗，喺 Schema 分頁核對。\n\n**建議用路徑 B**（見 Lab 0 表格：sandbox 嘅 partition 過期可能令舊日期嘅 partition 即刻消失）。',
       en: '**Goal**: build two tables from the same data (one plain, one partitioned and clustered) and compare the byte estimate for the same query. The data is `bigquery-public-data.austin_bikeshare.bikeshare_trips` (bike-share trips in Austin, Texas; columns used: `trip_id`, `subscriber_type`, `start_time`, `start_station_name`, `end_station_name`, `duration_minutes`). If a column name has changed, check the Schema tab.\n\n**Path B is recommended** (see the Lab 0 table: sandbox partition expiry may make partitions with old dates vanish at once).',
     } },
     { t: 'code', lang: 'bash', code: `# A dataset in the US multi-region (the public data lives there; a CREATE TABLE AS SELECT
@@ -454,11 +454,11 @@ ORDER BY partition_id;
 ALTER TABLE lab.trips_part SET OPTIONS (require_partition_filter = TRUE);
 
 SELECT COUNT(*) FROM lab.trips_part;            -- fails: no filter on start_time`, caption: {
-      zh: '**預期輸出**：(3) 兩條 query 返回同樣嘅 10 行，但估計 bytes 差好遠：`trips_flat` 要讀三個欄嘅全部行；`trips_part` 只讀 2019 年 6 月嗰一個 partition，大約係百分之一嘅級數（張 table 有一百幾個月份 partition）[!illus]。如果 2019-06 冇 data，就用 (4) 揀一個有行嘅月份。(5) 最後一條會報錯，講明要有 `start_time` 嘅 filter 條件。\n\n**老實講**：呢 張 table 太細，clustering （clustering）睇唔到效果；文件講 clustering 喺每個 partition 大約 64 MB 以上先值得 [!fact]。而且每個月只有幾 MB，喺 production 會被視為 partition 過細。實驗嘅目的係睇機制，唔係示範最佳設計。',
+      zh: '**預期輸出**：(3) 兩條 query 返回同樣嘅 10 行，但估計 bytes 差好遠：`trips_flat` 要讀三個欄嘅全部行；`trips_part` 只讀 2019 年 6 月嗰一個 partition，大約係百分之一嘅級數（張 table 有一百幾個月份 partition）[!illus]。如果 2019-06 冇 data，就用 (4) 揀一個有行嘅月份。(5) 最後一條會報錯，講明要有 `start_time` 嘅 filter 條件。\n\n**老實講**：呢張 table 太細，clustering睇唔到效果；文件講 clustering 喺每個 partition 大約 64 MB 以上先值得 [!fact]。而且每個月只有幾 MB，喺 production 會被視為 partition 過細。實驗嘅目的係睇機制，唔係示範最佳設計。',
       en: '**Expected output**: the two queries in (3) return the same 10 rows with very different estimates: `trips_flat` reads every row of three columns; `trips_part` reads only the June 2019 partition, on the order of one hundredth (the table has a hundred-odd monthly partitions) [!illus]. If 2019-06 has no data, use (4) to pick a month that has rows. The last statement in (5) fails with an error saying a filter on `start_time` is required.\n\n**Honest note**: the table is too small for clustering to show an effect; the docs say clustering pays above roughly 64 MB per partition [!fact]. At a few MB per month these partitions would also count as too small in production. The lab shows the mechanism, not best-practice design.',
     } },
     { t: 'callout', kind: 'warn', title: { zh: 'Lab 2 成本同清理', en: 'Lab 2 cost and cleanup' }, body: {
-      zh: '**成本**：兩條 `CREATE TABLE AS SELECT` 各掃一次源表嘅六個欄（幾百 MB 以內，行之前睇估計）[!assume]；兩 張 table 合共遠低於 10 GiB 免費 storage。全部喺免費額度之內。如果你設咗 1 GB 嘅 maximum bytes billed 而 CTAS 被擋，暫時調高到 `5000000000`。\n\n**清理**：Lab 3、4 仲要用 `lab.trips_part`，所以而家只刪普通嗰張：`DROP TABLE lab.trips_flat;`。成個 dataset 喺 Lab 4 之後先刪。',
+      zh: '**成本**：兩條 `CREATE TABLE AS SELECT` 各掃一次源表嘅六個欄（幾百 MB 以內，行之前睇估計）[!assume]；兩張 table 合共遠低於 10 GiB 免費 storage。全部喺免費額度之內。如果你設咗 1 GB 嘅 maximum bytes billed 而 CTAS 被擋，暫時調高到 `5000000000`。\n\n**清理**：Lab 3、4 仲要用 `lab.trips_part`，所以而家只刪普通嗰張：`DROP TABLE lab.trips_flat;`。成個 dataset 喺 Lab 4 之後先刪。',
       en: '**Cost**: each `CREATE TABLE AS SELECT` scans six columns of the source once (within a few hundred MB; read the estimate before running) [!assume]; the two tables together are far below the 10 GiB of free storage. All within the free tier. If your 1 GB maximum bytes billed blocks the CTAS, raise it temporarily to `5000000000`.\n\n**Cleanup**: Labs 3 and 4 still use `lab.trips_part`, so drop only the plain table now: `DROP TABLE lab.trips_flat;`. The whole dataset goes after Lab 4.',
     } },
 
@@ -619,7 +619,7 @@ gcloud projects delete bq-lab-yourname
           { zh: 'BigQuery 唔支援按日 partition', en: 'BigQuery does not support daily partitioning' },
           { zh: '按月 partition 免費', en: 'Monthly partitioning is free' },
         ], answer: 1,
-        explain: { zh: '[!fact] 每 張 table 最多 10,000 個 partition，一個 job 最多改 4,000 個。partition granularity 要配合 data 量：partition 太細，metadata 開銷大過 pruning 嘅好處。', en: '[!fact] A table holds at most 10,000 partitions and one job may modify at most 4,000. Partition granularity must fit the data volume: with partitions too small, metadata overhead outweighs the pruning benefit.' } },
+        explain: { zh: '[!fact] 每張 table 最多 10,000 個 partition，一個 job 最多改 4,000 個。partition granularity 要配合 data 量：partition 太細，metadata 開銷大過 pruning 嘅好處。', en: '[!fact] A table holds at most 10,000 partitions and one job may modify at most 4,000. Partition granularity must fit the data volume: with partitions too small, metadata overhead outweighs the pruning benefit.' } },
       { q: { zh: '一個 partner 嘅 migration 建議書冇提 dual-run，報價比其他低三成。你會點睇？', en: 'A partner\'s migration proposal never mentions a dual-run and is 30% cheaper than the others. How do you read it?' },
         options: [
           { zh: '最有效率，應該揀佢', en: 'The most efficient; choose it' },

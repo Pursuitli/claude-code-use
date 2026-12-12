@@ -27,7 +27,7 @@ export const LESSONS: Lesson[] = [
   {
     id: 'select', group: 'basics',
     title: { zh: '1 · SELECT：只攞你要嘅欄', en: '1 · SELECT: take only the columns you need' },
-    idea: { zh: '一 張 table 有好多欄。`SELECT` 揀欄，`FROM` 講邊 張 table，`LIMIT` 限制顯示幾多行。喺 columnar database 入面，揀少啲欄＝讀少啲 data＝平啲。', en: 'A table has many columns. `SELECT` picks columns, `FROM` names the table, `LIMIT` caps the rows shown. In a columnar database, fewer columns means less data read, which means lower cost.' },
+    idea: { zh: '一張 table 有好多欄。`SELECT` 揀欄，`FROM` 講邊張 table，`LIMIT` 限制顯示幾多行。喺 columnar database 入面，揀少啲欄＝讀少啲 data＝平啲。', en: 'A table has many columns. `SELECT` picks columns, `FROM` names the table, `LIMIT` caps the rows shown. In a columnar database, fewer columns means less data read, which means lower cost.' },
     sql: `SELECT txn_id, txn_date, amount, category\nFROM bank.transactions\nLIMIT 10`,
     notice: { zh: '睇下面嘅成本面板：只計你揀嗰四欄嘅 bytes。留意 `LIMIT` 並冇令 bytes scanned 減少。', en: 'Look at the cost panel below: only the four selected columns are billed. Note that `LIMIT` does not reduce the bytes scanned.' },
     tryIt: [{ zh: '將欄名改成 `*`（全部欄），睇成本點變。', en: 'Replace the column list with `*` and watch the cost.' }, { zh: '將 `LIMIT 10` 改成 `LIMIT 1000`：成本有冇變？', en: 'Change `LIMIT 10` to `LIMIT 1000`: does the cost change?' }],
@@ -50,10 +50,10 @@ export const LESSONS: Lesson[] = [
   },
   {
     id: 'agg', group: 'aggregate',
-    title: { zh: '4 · aggregation function：一 張 table 變一行', en: '4 · Aggregates: a whole table becomes one row' },
+    title: { zh: '4 · aggregation function：一張 table 變一行', en: '4 · Aggregates: a whole table becomes one row' },
     idea: { zh: '`COUNT`、`SUM`、`AVG`、`MIN`、`MAX` 將好多行壓成一個數。呢個就係 OLAP 嘅本質：讀好多行、少數幾欄，出一個答案。', en: '`COUNT`, `SUM`, `AVG`, `MIN`, `MAX` squeeze many rows into one number. This is the essence of OLAP: read many rows of a few columns and return one answer.' },
     sql: `SELECT\n  COUNT(*) AS txn_count,\n  ROUND(SUM(amount), 2) AS total_amount,\n  ROUND(AVG(amount), 2) AS avg_amount,\n  MAX(amount) AS largest\nFROM bank.transactions\nWHERE direction = 'debit'`,
-    notice: { zh: '六千行入，一行出。喺真實 BigQuery，呢 張 table 係三十億行，寫法一模一樣。', en: 'Six thousand rows in, one row out. On the real three-billion-row table the SQL would be identical.' },
+    notice: { zh: '六千行入，一行出。喺真實 BigQuery，呢張 table 係三十億行，寫法一模一樣。', en: 'Six thousand rows in, one row out. On the real three-billion-row table the SQL would be identical.' },
     tryIt: [{ zh: '加 `COUNT(DISTINCT account_id)` 計有幾多個唔同戶口。', en: 'Add `COUNT(DISTINCT account_id)` to count distinct accounts.' }],
   },
   {
@@ -77,12 +77,12 @@ export const LESSONS: Lesson[] = [
     title: { zh: '7 · 按月 aggregation：時間序列', en: '7 · Bucket by month: a time series' },
     idea: { zh: '`DATE_TRUNC(日期, MONTH)` 將每日「截」去該月一號，再 GROUP BY，就得到每月趨勢。', en: '`DATE_TRUNC(date, MONTH)` snaps each date to the first of its month; group by it to get a monthly trend.' },
     sql: `SELECT\n  DATE_TRUNC(txn_date, MONTH) AS month,\n  COUNT(*) AS txns,\n  ROUND(SUM(amount_usd), 2) AS volume_usd,\n  ROUND(SUM(fee_usd), 2) AS fee_revenue\nFROM pay.merchant_txns\nWHERE status = 'approved'\nGROUP BY month\nORDER BY month`,
-    notice: { zh: '呢個係支付公司嘅月度 TPV 同手續費收入。CFO 每個月睇嘅就係呢 張 table。', en: 'Monthly payment volume and fee revenue for the payment company: the table a CFO reads every month.' },
+    notice: { zh: '呢個係支付公司嘅月度 TPV 同手續費收入。CFO 每個月睇嘅就係呢張 table。', en: 'Monthly payment volume and fee revenue for the payment company: the table a CFO reads every month.' },
     tryIt: [{ zh: '將 `MONTH` 改成 `WEEK`。', en: 'Change `MONTH` to `WEEK`.' }, { zh: '加 `method` 落 SELECT 同 GROUP BY，睇每種支付方式。', en: 'Add `method` to SELECT and GROUP BY to split by payment method.' }],
   },
   {
     id: 'join', group: 'join',
-    title: { zh: '8 · JOIN：將兩 張 table 砌埋', en: '8 · JOIN: put two tables together' },
+    title: { zh: '8 · JOIN：將兩張 table 砌埋', en: '8 · JOIN: put two tables together' },
     idea: { zh: 'Transaction 表只有 `account_id`，冇產品名。`JOIN … ON` 用共同嘅 key 將 transaction 同戶口配對。短名 `t`、`a` 叫 alias。', en: 'Transactions only carry `account_id`, not the product. `JOIN … ON` matches transactions to accounts on the shared key. `t` and `a` are aliases.' },
     sql: `SELECT\n  t.txn_id, t.txn_date, t.amount,\n  a.product, a.customer_id\nFROM bank.transactions AS t\nJOIN bank.accounts AS a\n  ON t.account_id = a.account_id\nWHERE t.amount > 10000\nORDER BY t.amount DESC\nLIMIT 20`,
     notice: { zh: '每行 transaction 都多咗兩欄戶口資料。呢種「fact table JOIN dimension table」係分析最常見嘅形狀。', en: 'Each transaction row gains two account columns. “Fact table joined to a dimension table” is the most common shape in analytics.' },
@@ -91,9 +91,9 @@ export const LESSONS: Lesson[] = [
   {
     id: 'join3', group: 'join',
     title: { zh: '9 · 三表 JOIN + GROUP BY', en: '9 · Three-table JOIN + GROUP BY' },
-    idea: { zh: '先 JOIN 砌闊 張 table，再 GROUP BY aggregation。問題：「每個客群喺每個城市嘅消費總額？」要用齊三 張 table。', en: 'Join to widen, then group to summarise. “Total spend by customer segment and city” needs all three tables.' },
+    idea: { zh: '先 JOIN 砌闊張 table，再 GROUP BY aggregation。問題：「每個客群喺每個城市嘅消費總額？」要用齊三張 table。', en: 'Join to widen, then group to summarise. “Total spend by customer segment and city” needs all three tables.' },
     sql: `SELECT\n  c.segment,\n  c.city,\n  COUNT(DISTINCT c.customer_id) AS customers,\n  ROUND(SUM(t.amount), 0) AS total_spend\nFROM bank.transactions AS t\nJOIN bank.accounts AS a ON t.account_id = a.account_id\nJOIN bank.customers AS c ON a.customer_id = c.customer_id\nWHERE t.direction = 'debit'\nGROUP BY c.segment, c.city\nORDER BY total_spend DESC`,
-    notice: { zh: '成本面板而家列出三 張 table。大表（transaction）佔絕大部分 bytes scanned，細表（客戶）幾乎免費。', en: 'The cost panel now lists three tables. The big fact table dominates the bytes scanned; the small dimension tables are nearly free.' },
+    notice: { zh: '成本面板而家列出三張 table。大表（transaction）佔絕大部分 bytes scanned，細表（客戶）幾乎免費。', en: 'The cost panel now lists three tables. The big fact table dominates the bytes scanned; the small dimension tables are nearly free.' },
     tryIt: [{ zh: '加 `ROUND(SUM(t.amount) / COUNT(DISTINCT c.customer_id), 0) AS spend_per_customer`。', en: 'Add `ROUND(SUM(t.amount) / COUNT(DISTINCT c.customer_id), 0) AS spend_per_customer`.' }],
   },
   {
@@ -162,7 +162,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     id: 'cost-cluster', group: 'cost',
-    title: { zh: '18 · 成本實驗三：clustering （clustering）', en: '18 · Cost experiment 3: clustering' },
+    title: { zh: '18 · 成本實驗三：clustering', en: '18 · Cost experiment 3: clustering' },
     idea: { zh: 'Clustering 即係喺每個 partition 入面，將 data 按某幾欄排好序 storage。咁樣篩某一個 `merchant_id` 嗰陣，engine 只需要讀包含嗰個值嘅少數 block。', en: 'Clustering stores the data inside each partition sorted by chosen columns. A filter on one `merchant_id` then reads only the few blocks that can contain it.' },
     sql: `SELECT txn_date, COUNT(*) AS txns, ROUND(SUM(amount_usd), 2) AS volume_usd\nFROM pay.merchant_txns\nWHERE merchant_id = 7\n  AND txn_date >= '2026-04-01'\nGROUP BY txn_date\nORDER BY txn_date`,
     notice: { zh: 'Partition pruning （只睇四月起）乘埋 clustering 裁剪（只睇一個 merchant）。逐個開關熄咗嚟睇各自貢獻幾多。', en: 'Partition pruning (April onward) multiplied by cluster pruning (one merchant). Switch each toggle off to see what each contributes.' },
@@ -187,9 +187,9 @@ export const LESSONS: Lesson[] = [
   {
     id: 'biz-margin', group: 'business',
     title: { zh: '21 · 電商：收入同 gross margin', en: '21 · E-commerce: revenue and gross margin' },
-    idea: { zh: '四 張 table：訂單、訂單明細、產品、客戶。收入＝數量 × unit price ×（1 − discount）；gross margin＝收入 − 數量 × 成本。', en: 'Four tables: orders, order lines, products, customers. Revenue = quantity × price × (1 − discount); margin = revenue − quantity × cost.' },
+    idea: { zh: '四張 table：訂單、訂單明細、產品、客戶。收入＝數量 × unit price ×（1 − discount）；gross margin＝收入 − 數量 × 成本。', en: 'Four tables: orders, order lines, products, customers. Revenue = quantity × price × (1 − discount); margin = revenue − quantity × cost.' },
     sql: `SELECT\n  p.category,\n  COUNT(DISTINCT o.order_id) AS orders,\n  ROUND(SUM(i.quantity * i.unit_price * (1 - i.discount)), 0) AS revenue,\n  ROUND(SUM(i.quantity * i.unit_price * (1 - i.discount) - i.quantity * p.unit_cost), 0) AS gross_margin,\n  ROUND(100 * SAFE_DIVIDE(\n    SUM(i.quantity * i.unit_price * (1 - i.discount) - i.quantity * p.unit_cost),\n    SUM(i.quantity * i.unit_price * (1 - i.discount))), 1) AS margin_pct\nFROM shop.order_items AS i\nJOIN shop.orders AS o ON i.order_id = o.order_id\nJOIN shop.products AS p ON i.product_id = p.product_id\nWHERE o.status IN ('delivered', 'shipped')\nGROUP BY p.category\nORDER BY revenue DESC`,
-    notice: { zh: '「收入」嘅定義（包唔包取消單？扣唔扣 discount？）寫死咗喺 SQL 入面。semantic layer （semantic layer）存在嘅原因，就係唔想每個人各自寫一個版本。', en: 'The definition of “revenue” (cancelled orders? net of discount?) is baked into the SQL. A semantic layer exists so that not everyone writes their own version.' },
+    notice: { zh: '「收入」嘅定義（包唔包取消單？扣唔扣 discount？）寫死咗喺 SQL 入面。semantic layer存在嘅原因，就係唔想每個人各自寫一個版本。', en: 'The definition of “revenue” (cancelled orders? net of discount?) is baked into the SQL. A semantic layer exists so that not everyone writes their own version.' },
     tryIt: [{ zh: 'JOIN `shop.customers` 再按 `country` 分組。', en: 'Join `shop.customers` and group by `country`.' }],
   },
 ];

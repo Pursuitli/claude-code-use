@@ -134,7 +134,7 @@ export const chapter: Chapter = {
       cols: [
         { label: t('Data （底層）', 'Data (underneath)'), nodes: [
           { id: 'bq', label: 'BigQuery', sub: t('Structured data', 'structured data'), kind: 'analytics', note: t('Agent 問數嘅地方。有 managed MCP server、Conversational Analytics API、SQL 入面嘅 AI function。', 'Where agents ask for numbers. Managed MCP server, Conversational Analytics API, AI functions in SQL.') },
-          { id: 'kc', label: 'Knowledge Catalog', sub: t('context graph', 'context graph'), kind: 'gov', note: t('前稱 Dataplex Universal Catalog。話俾 agent 知邊 張 table 先啱、每個 column 點解。Google 自己嘅 benchmark 話接咗佢嘅 agent 準確度「接近 4 倍」，呢個係 vendor 數字。[!fact]', 'Formerly Dataplex Universal Catalog. Tells the agent which table is right and what each column means. Google\'s own benchmark claims agents grounded in it are "nearly 4x more accurate"; treat that as a vendor figure. [!fact]') },
+          { id: 'kc', label: 'Knowledge Catalog', sub: t('context graph', 'context graph'), kind: 'gov', note: t('前稱 Dataplex Universal Catalog。話俾 agent 知邊張 table 先啱、每個 column 點解。Google 自己嘅 benchmark 話接咗佢嘅 agent 準確度「接近 4 倍」，呢個係 vendor 數字。[!fact]', 'Formerly Dataplex Universal Catalog. Tells the agent which table is right and what each column means. Google\'s own benchmark claims agents grounded in it are "nearly 4x more accurate"; treat that as a vendor figure. [!fact]') },
           { id: 'db', label: 'AlloyDB / Spanner', sub: t('Transaction data', 'transactional data'), kind: 'store', note: t('Agent 讀寫營運 data 嘅地方；兩個都有 vector search 同 managed MCP server。', 'Where agents read and write operational data; both have vector search and managed MCP servers.') },
           { id: 'docs', label: t('文件', 'Documents'), sub: 'Drive / SharePoint', kind: 'source', note: t('Unstructured 知識：經 connector 入 Agent Search 或者 Gemini Enterprise 嘅 data store。', 'Unstructured knowledge: reaches Agent Search or a Gemini Enterprise data store through connectors.') },
         ] },
@@ -252,7 +252,7 @@ export const chapter: Chapter = {
       pitch: {
         cfo: { zh: '冇 licence 費，用幾多俾幾多，而且同你現有嘅雲 commit 用同一個錢包。', en: 'There is no licence fee. You pay for what runs, from the same wallet as your existing cloud commitment.' },
         cto: { zh: '你嘅團隊可以用 open source framework 寫 agent，我哋負責 runtime、identity、記憶同 trace，唔使每個團隊自己砌一次。', en: 'Your teams write agents in open-source frameworks, and the platform provides runtime, identity, memory and tracing so that each team does not rebuild them.' },
-        cdo: { zh: 'Agent 同你啲 data 用同一套 permission 同 audit。邊個 agent 讀過邊 張 table，查得返。', en: 'Agents sit under the same permissions and audit as your data. You can see which agent read which table.' },
+        cdo: { zh: 'Agent 同你啲 data 用同一套 permission 同 audit。邊個 agent 讀過邊張 table，查得返。', en: 'Agents sit under the same permissions and audit as your data. You can see which agent read which table.' },
       },
       interviewQs: [
         { q: t('Vertex AI 仲存唔存在？', 'Does Vertex AI still exist?'),

@@ -189,7 +189,7 @@ export const chapter: Chapter = {
       },
     },
     {
-      t: 'callout', kind: 'tip', title: { zh: '點樣用呢 張 table', en: 'How to use the map' },
+      t: 'callout', kind: 'tip', title: { zh: '點樣用呢張 table', en: 'How to use the map' },
       body: {
         zh: '1. 先 filter 去「data」，由上至下讀 Google 一欄，確保每個名你都講得出佢做乜。\n1. 再逐行橫睇，搵**空格**：Databricks 同 Snowflake 無 wide-column 同 document DB；model 商無 data 層。空格就係佢哋要靠 partner 或者輸嘅位。\n1. 最後睇「AI」同「治理」：呢度七間公司全部都有嘢賣，係最擠迫嘅戰場。',
         en: '1. Filter to Data and read the Google column top to bottom until you can say what each name does.\n1. Then read across each row looking for **gaps**: Databricks and Snowflake have no wide-column or document database; the labs have no data layer. A gap is where they must partner or lose.\n1. Finally look at AI and Governance: all seven companies sell something here. It is the most crowded battlefield.',

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useOfflineWorker } from './Offline';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { BookA, Bookmark, Check, ChevronDown, GraduationCap, Layers, Library, Menu, Moon, Search, Sun, X } from 'lucide-react';
@@ -178,6 +179,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
 export function Shell({ children }: { children: React.ReactNode }) {
   const s = useStore(); const lang = s.lang;
   const dark = useDark(s.theme);
+  useOfflineWorker();
   const path = usePathname() ?? '';
   const [drawer, setDrawer] = useState(false);
   const [search, setSearch] = useState(false);

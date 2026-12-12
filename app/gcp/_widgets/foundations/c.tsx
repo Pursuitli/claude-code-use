@@ -653,7 +653,7 @@ function Lineage() {
             {up.size ? <ul className="mt-1.5 space-y-1 text-[12.5px] leading-[1.5] text-fg2">{assets(up).map(({ t, cols }) => <li key={t.id}><span className="font-medium text-fg">{t.name}</span>: {cols.join(', ')}</li>)}</ul>
               : <div className="mt-1.5 text-[12.5px] text-fg3">{L('冇 upstream：呢個係源頭。', 'Nothing upstream: this is an origin.')}</div>}
           </div>
-          {mode === 'table' && <div className={cx('rounded-lg px-3 py-2.5 text-[12.5px] leading-[1.6] sm:col-span-2', toneCls.warn)}>{L('Table-level lineage 只知道「表駁表」，所以成 張 table 所有 column 都當受影響。切返去 column-level，睇下真正受影響嘅範圍細幾多。', 'Table-level lineage only knows “table feeds table”, so every column of every connected table is flagged. Switch back to column-level to see how much smaller the real blast radius is.')}</div>}
+          {mode === 'table' && <div className={cx('rounded-lg px-3 py-2.5 text-[12.5px] leading-[1.6] sm:col-span-2', toneCls.warn)}>{L('Table-level lineage 只知道「表駁表」，所以成張 table 所有 column 都當受影響。切返去 column-level，睇下真正受影響嘅範圍細幾多。', 'Table-level lineage only knows “table feeds table”, so every column of every connected table is flagged. Switch back to column-level to see how much smaller the real blast radius is.')}</div>}
           {mode === 'col' && L_NOTES[sel] && <div className="rounded-lg bg-well px-3 py-2.5 text-[12.5px] leading-[1.6] text-fg2 sm:col-span-2">{L(L_NOTES[sel].zh, L_NOTES[sel].en)}</div>}
         </div>
       ) : <p className="mt-3 text-[12.5px] text-fg3">{L('撳任何一個 column 開始。試下 currency、status、hkid。', 'Click any column to start. Try currency, status and hkid.')}</p>}
@@ -713,7 +713,7 @@ function AccessControl() {
   const td = 'gc-num px-2.5 py-1.5 text-[12.5px] whitespace-nowrap text-fg2';
   return (
     <Panel>
-      <Head title={L('同一 張 table，三個人，三種睇法', 'One table, three people, three views')} sub={L('大家行同一句 SELECT * FROM customers。policy 決定各自見到咩。', 'Everyone runs the same SELECT * FROM customers. Policy decides what each one gets.')} />
+      <Head title={L('同一張 table，三個人，三種睇法', 'One table, three people, three views')} sub={L('大家行同一句 SELECT * FROM customers。policy 決定各自見到咩。', 'Everyone runs the same SELECT * FROM customers. Policy decides what each one gets.')} />
       <Segmented value={who} onChange={setWho} options={(Object.keys(AC_P) as Persona[]).map((k) => ({ value: k, label: L(AC_P[k].zh, AC_P[k].en) }))} />
       <div className="mt-1.5 text-[11.5px] text-fg3">{L('Identity 屬性', 'Identity attributes')}: <code className="text-fg2">{p.attrs}</code></div>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -834,7 +834,7 @@ function Quality() {
         <Stat label={L('唔合格嘅 row', 'Failing rows')} value={`${failing} / ${Q_ROWS.length}`} tone={failing ? 'bad' : active.length ? 'ok' : undefined} />
         <Stat label={L('合格率', 'Pass rate')} value={active.length ? fmt.pct(1 - failing / Q_ROWS.length) : '—'} sub={L('合格 row ÷ 總 row', 'passing rows ÷ all rows')} />
       </div>
-      <p className="mt-3 text-[11.5px] leading-[1.6] text-fg3">{L('留意：頭五條規則淨係睇呢 張 table 就驗到；「準確性」一定要攞第二個可信來源嚟對（呢度係核心銀行系統），所以最貴亦最少人做。冇開規則嗰陣合格率係「—」而唔係 100%：冇量度唔等於冇問題。', 'Note: the first five rules can be checked from this table alone; accuracy needs a second trusted source to compare against (here, the core banking system), which is why it is the most expensive and the least often done. With no rule running the pass rate reads “—”, not 100%: unmeasured is not the same as clean.')}</p>
+      <p className="mt-3 text-[11.5px] leading-[1.6] text-fg3">{L('留意：頭五條規則淨係睇呢張 table 就驗到；「準確性」一定要攞第二個可信來源嚟對（呢度係核心銀行系統），所以最貴亦最少人做。冇開規則嗰陣合格率係「—」而唔係 100%：冇量度唔等於冇問題。', 'Note: the first five rules can be checked from this table alone; accuracy needs a second trusted source to compare against (here, the core banking system), which is why it is the most expensive and the least often done. With no rule running the pass rate reads “—”, not 100%: unmeasured is not the same as clean.')}</p>
     </Panel>
   );
 }

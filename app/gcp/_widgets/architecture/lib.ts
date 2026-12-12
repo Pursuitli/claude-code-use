@@ -64,7 +64,7 @@ export const P: Record<string, Prod> = {
   bq: {
     name: 'BigQuery', full: z('BigQuery', 'BigQuery'), units: ['slots', 'bytes', 'gib'], tags: ['catalog', 'lineage', 'rowcol', 'keys', 'residency', 'audit'],
     meter: z('Compute：on-demand 每 TiB scan US$6.25，或者 editions 按 slot-hour（Enterprise US$0.06）。storage 按 GiB-month 另計（active logical 約 US$0.023）。', 'Compute: on-demand at US$6.25 per TiB scanned, or editions per slot-hour (Enterprise US$0.06). Storage bills separately per GiB-month (active logical about US$0.023).'),
-    why: z('Serverless columnar data warehouse：storage 同 compute 分開 scaling，唔使管 cluster。partition （partition）同 clustering （cluster）決定每條 query 掃幾多 bytes。', 'A serverless columnar warehouse: storage and compute scale independently and there is no cluster to manage. Partitioning and clustering decide how many bytes each query scans.'),
+    why: z('Serverless columnar data warehouse：storage 同 compute 分開 scaling，唔使管 cluster。partition同 clustering （cluster）決定每條 query 掃幾多 bytes。', 'A serverless columnar warehouse: storage and compute scale independently and there is no cluster to manage. Partitioning and clustering decide how many bytes each query scans.'),
     alt: z('Snowflake 同 Databricks SQL 係真正 competitor；客人已經深度用緊其中一個，重新 platform 化要有好強理由。BigQuery 唔適合做逐行、毫秒級嘅 serving。', 'Snowflake and Databricks SQL are the real rivals; a customer deep in either needs a strong reason to re-platform. BigQuery is not for row-level, millisecond serving.'),
     gov: z('Dataset 有固定 location；IAM 到 dataset／table；row access policy、policy tag（column）同動態 masking 要 Enterprise 或以上（或 on-demand）；所有 query 有 audit log。', 'A dataset has a fixed location; IAM down to dataset and table; row access policies, policy tags (columns) and dynamic masking need Enterprise or above (or on-demand); every query is audit-logged.'),
   },
@@ -99,14 +99,14 @@ export const P: Record<string, Prod> = {
   cq: {
     name: 'Continuous query', full: z('BigQuery continuous queries', 'BigQuery continuous queries'), units: ['slots'], tags: ['lineage', 'rowcol'],
     meter: z('要 Enterprise／Enterprise Plus reservation，用 CONTINUOUS assignment 嘅 slots 長期行。', 'Needs an Enterprise or Enterprise Plus reservation; slots under a CONTINUOUS assignment run all the time.'),
-    why: z('一條長開嘅 SQL：新行一到就處理，結果可以寫去 Pub/Sub、Bigtable、Spanner 或另一 張 table。', 'An always-on SQL statement: rows are processed as they arrive, and results can go to Pub/Sub, Bigtable, Spanner or another table.'),
+    why: z('一條長開嘅 SQL：新行一到就處理，結果可以寫去 Pub/Sub、Bigtable、Spanner 或另一張 table。', 'An always-on SQL statement: rows are processed as they arrive, and results can go to Pub/Sub, Bigtable, Spanner or another table.'),
     alt: z('Dataflow 更靈活（複雜 window、外部呼叫）；continuous query 嘅 join 同 windowing 仲係 Preview。', 'Dataflow is more flexible (complex windows, external calls); joins and windowing in continuous queries are still Preview.'),
     gov: z('以 service account identity 行最長 150 日；讀寫都受 BigQuery 嘅 permission 同 audit log 管。', 'Runs for up to 150 days as a service account; reads and writes are covered by BigQuery permissions and audit logs.'),
   },
   looker: {
     name: 'Looker', full: z('Looker', 'Looker'), units: ['seats', 'slots'], tags: ['catalog', 'rowcol', 'iam'],
     meter: z('Platform 費加按 user 類型（Developer／Standard／Viewer）計 seat，要搵 sales 報價。每次 dashboard 刷新同時喺 BigQuery 產生 slot consumption。', 'A platform fee plus seats by user type (Developer, Standard, Viewer), priced by sales. Every dashboard refresh also generates BigQuery slot consumption.'),
-    why: z('LookML semantic layer （semantic layer）：metric 只定義一次，dashboard、embedded analytics 同 conversational analytics 都用同一個定義。', 'The LookML semantic layer: a metric is defined once, and dashboards, embedded analytics and conversational analytics all use that definition.'),
+    why: z('LookML semantic layer：metric 只定義一次，dashboard、embedded analytics 同 conversational analytics 都用同一個定義。', 'The LookML semantic layer: a metric is defined once, and dashboards, embedded analytics and conversational analytics all use that definition.'),
     alt: z('Power BI（客人有 Microsoft E5 嘅話幾乎唔使額外錢）同 Tableau 係常見現況。Looker 贏在 governed metrics，唔係贏在畫圖靚。', 'Power BI (nearly free to a Microsoft E5 customer) and Tableau are the usual incumbents. Looker wins on governed metrics, not on prettier charts.'),
     gov: z('LookML 用 access filter 同 user attribute 做行級限制；user 睇到嘅數永遠經過同一個 model。', 'LookML applies row-level limits through access filters and user attributes; every number a user sees comes through the same model.'),
   },
@@ -176,7 +176,7 @@ export const P: Record<string, Prod> = {
   kc: {
     name: 'Knowledge Catalog', full: z('Knowledge Catalog（前稱 Dataplex Universal Catalog）', 'Knowledge Catalog (formerly Dataplex Universal Catalog)'), units: ['dcu', 'gib'], tags: ['catalog', 'lineage'],
     meter: z('Lineage、data quality、profiling 按 DCU-hour（premium US$0.089）；metadata storage 約 US$2/GiB-月；搜尋同 API 免費。', 'Lineage, data quality and profiling per DCU-hour (premium US$0.089); metadata storage about US$2 per GiB-month; search and API calls are free.'),
-    why: z('自動收集 BigQuery、Spanner、AlloyDB、Cloud Storage、Looker 嘅 metadata；column 級 lineage、data quality scan、business glossary。Agent 亦係靠佢搵「邊 張 table 先啱」。', 'Automatically harvests metadata from BigQuery, Spanner, AlloyDB, Cloud Storage and Looker; column-level lineage, data quality scans, business glossary. It is also how an agent finds the right table.'),
+    why: z('自動收集 BigQuery、Spanner、AlloyDB、Cloud Storage、Looker 嘅 metadata；column 級 lineage、data quality scan、business glossary。Agent 亦係靠佢搵「邊張 table 先啱」。', 'Automatically harvests metadata from BigQuery, Spanner, AlloyDB, Cloud Storage and Looker; column-level lineage, data quality scans, business glossary. It is also how an agent finds the right table.'),
     alt: z('Collibra、Alation、Atlan 喺 cross-cloud 同 stewardship 流程上更深；Databricks 環境嘅預設係 Unity Catalog。', 'Collibra, Alation and Atlan go deeper on multi-cloud and stewardship workflows; in a Databricks estate the default is Unity Catalog.'),
     gov: z('Catalog 本身唔執行 permission：佢話你知 data 係咩、邊度嚟、quality 點；permission 由 IAM 同 BigQuery policy 執行。', 'The catalog does not enforce access: it tells you what data is, where it came from and how good it is; IAM and BigQuery policies enforce.'),
   },

@@ -550,7 +550,7 @@ function SemanticLayer() {
       </div>
       <p className="mt-2 text-[11.5px] leading-[1.5] text-fg3">
         {lang === 'zh'
-          ? '公式：net revenue = Σ(gross − tax)，只計 status = completed。三個數都係由上面 張 table 即場計出嚟。Semantic layer 唔會令 model 變聰明；佢係將「revenue 點計」由 model 嘅猜測變成一個有人負責嘅定義。'
+          ? '公式：net revenue = Σ(gross − tax)，只計 status = completed。三個數都係由上面張 table 即場計出嚟。Semantic layer 唔會令 model 變聰明；佢係將「revenue 點計」由 model 嘅猜測變成一個有人負責嘅定義。'
           : 'Formula: net revenue = Σ(gross − tax) over status = completed. All three numbers are computed live from the table above. A semantic layer does not make the model smarter; it turns “how revenue is calculated” from a guess into a definition somebody owns.'}
       </p>
     </div>

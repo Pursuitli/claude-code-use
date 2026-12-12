@@ -47,11 +47,11 @@ const iamData: Product = {
     en: "Five layers, coarse to fine, all enforced by BigQuery at query time:\n\n1. **IAM roles**: inherited down organization → folder → project → dataset → table. A typical analyst holds `bigquery.dataViewer` on the dataset plus `bigquery.jobUser` on a project (needed to run queries at all) [!fact].\n2. **Authorized views**: users have access only to the dataset holding the view, and the view itself is authorised to read the source table, which users never see [!fact].\n3. **Row-level security**: `CREATE ROW ACCESS POLICY … GRANT TO (group) FILTER USING (region = \"APAC\")`. Anyone not on a policy's grantee list sees no rows at all [!fact].\n4. **Column-level security**: build a taxonomy of **policy tags** (for example `PII > National ID`) and attach them to columns; only holders of the Fine-Grained Reader role can read them. A user needs both dataset permission and policy-tag permission [!fact].\n5. **Dynamic data masking**: attach a data policy to the policy tag so that Masked Readers receive null, a default value, a hash or the output of a custom routine; existing queries need no change [!fact].\n\n**How Knowledge Catalog fits**: Knowledge Catalog (formerly Dataplex Universal Catalog) is the metadata and governance plane: discovery, lineage, data quality, business glossary, and data products with their access groups [!fact]. Policy tags themselves come from Policy Tag Manager, whose API is still `datacatalog.googleapis.com` and is not deprecated; there are also data governance tags built on Resource Manager tags (Preview) [!fact]. So the accurate phrasing is: **policy is defined once in the catalog and taxonomy, and BigQuery enforces it on every query**.",
   },
   where: {
-    zh: '包住 BigQuery 每一 張 table 嘅最內幾層。佢哋喺 engine 入面執行，所以無論 request 嚟自 Looker、notebook、API 定 AI agent 都一樣生效；Lakehouse 嘅 Iceberg 表都支援 row／column security 同 masking（2026-11-18 GA）[!fact]。',
+    zh: '包住 BigQuery 每一張 table 嘅最內幾層。佢哋喺 engine 入面執行，所以無論 request 嚟自 Looker、notebook、API 定 AI agent 都一樣生效；Lakehouse 嘅 Iceberg 表都支援 row／column security 同 masking（2026-11-18 GA）[!fact]。',
     en: "The innermost layers around every BigQuery table. They are enforced in the engine, so they apply equally to requests from Looker, a notebook, an API or an AI agent; Lakehouse Iceberg tables support row and column security and masking too (GA 2026-11-18) [!fact].",
   },
   useWhen: [
-    { zh: '同一 張 table 要服務唔同敏感度嘅群組，唔想維護多個 replica。', en: 'One table serves audiences of different sensitivity and you do not want to maintain copies.' },
+    { zh: '同一張 table 要服務唔同敏感度嘅群組，唔想維護多個 replica。', en: 'One table serves audiences of different sensitivity and you do not want to maintain copies.' },
     { zh: '有 PII、財務或者按地區／法律實體分隔嘅要求（銀行、保險、醫療）。', en: 'There are PII, financial, or regional and legal-entity segregation requirements (banking, insurance, healthcare).' },
     { zh: '準備開放 data 俾 AI agent 或者自助分析：permission 一定要喺 data 層，而唔係應用層。', en: 'You are opening data to AI agents or self-service analytics: permissions must live in the data layer, not the application.' },
     { zh: '要向 audit 證明「邊個可以見到乜」係由 policy 決定，而唔係靠人手 replica。', en: 'You must show auditors that who-sees-what is set by policy, not by hand-made copies.' },
@@ -82,7 +82,7 @@ const iamData: Product = {
     en: "[!conv]\n\n- Data classification and access-model design: taxonomy, policy tags, group and role mapping, typically 4–8 weeks and a standard work package in a data-platform project.\n- Access migration from a legacy warehouse: converting Teradata or Oracle roles and views into IAM + policy tags.\n- Governance operating model: who the data owners are, request and approval flows, periodic access reviews.\n- Audit evidence packs: the who-can-see-what reporting for internal audit and regulators.",
   },
   pitch: {
-    cfo: { zh: '一 張 table 服務所有人，唔使再為每個部門養一份 replica 同對數；audit 問「邊個睇到乜」可以即刻出報告。', en: 'One table serves everyone, with no per-department copies to store and reconcile, and when audit asks who can see what, the report is immediate.' },
+    cfo: { zh: '一張 table 服務所有人，唔使再為每個部門養一份 replica 同對數；audit 問「邊個睇到乜」可以即刻出報告。', en: 'One table serves everyone, with no per-department copies to store and reconcile, and when audit asks who can see what, the report is immediate.' },
     cto: { zh: 'Policy 喺 engine 執行，唔係喺 BI 工具或者應用層，所以無論由邊個入口嚟，包括 AI agent，都繞唔過。policy 用 tag 管理，一次定義、套用喺幾千個 column。', en: 'Policy is enforced in the engine, not in the BI tool or the application, so no entry point can bypass it, AI agents included. Policies are managed by tag: define once, apply to thousands of columns.' },
     cdo: { zh: '可以放心開放更多 data 俾更多人：敏感 column 自動 masking，分類同 lineage 喺 Knowledge Catalog 睇得到，governance 由「擋」變成「放得安心」。', en: 'You can open more data to more people with confidence: sensitive columns are masked automatically, classification and lineage are visible in Knowledge Catalog, and governance changes from blocking to enabling safely.' },
   },
@@ -101,7 +101,7 @@ const iamData: Product = {
     },
     {
       q: { zh: '點解話 authorized view 而家少咗人用？', en: 'Why are authorized views used less than they were?' },
-      a: { zh: '佢仍然有用（例如只暴露匯總結果，或者跨團隊分享一個精選介面），但每個群組一個 view 會好快增生。Row／column policy 同 masking 令一 張 table 可以服務所有人，policy 集中管理。Google 文件亦將 row／column policy 列為 authorized view 嘅替代方案 [!fact]。', en: "They remain useful (exposing only aggregates, or sharing a curated interface across teams), but one view per audience multiplies quickly. Row and column policies and masking let one table serve everyone with centrally managed policy. Google's documentation lists row- and column-level policies as alternatives to authorized views [!fact]." },
+      a: { zh: '佢仍然有用（例如只暴露匯總結果，或者跨團隊分享一個精選介面），但每個群組一個 view 會好快增生。Row／column policy 同 masking 令一張 table 可以服務所有人，policy 集中管理。Google 文件亦將 row／column policy 列為 authorized view 嘅替代方案 [!fact]。', en: "They remain useful (exposing only aggregates, or sharing a curated interface across teams), but one view per audience multiplies quickly. Row and column policies and masking let one table serve everyone with centrally managed policy. Google's documentation lists row- and column-level policies as alternatives to authorized views [!fact]." },
     },
   ],
   sources: [SRC.bqAccess, SRC.bqRls, SRC.bqCls, SRC.bqMask, SRC.bqAuthView, SRC.bqEd, SRC.kc, SRC.kcPrice],
@@ -114,7 +114,7 @@ const sdp: Product = {
   tagline: { zh: '答三條問題：敏感 data 喺邊？有幾敏感？點樣令佢可以 security 噉用？', en: 'Answers three questions: where is the sensitive data, how sensitive is it, and how can it be made safe to use?' },
   status: { zh: '前稱 **Cloud DLP**（Data Loss Prevention）[!fact]。API 名仍然係 DLP。', en: 'Formerly **Cloud DLP** (Data Loss Prevention) [!fact]. The API is still called DLP.' },
   problem: {
-    zh: '你冇辦法保護你唔知道存在嘅 data。大企業嘅 PII 散落喺幾千 張 table、備註欄、log、客服對話同上載嘅文件入面；人手盤點永遠追唔上。而且 AI 項目令問題更急：將客服對話餵俾 model 之前，要先搵出同處理入面嘅 identity 證號碼同信用卡號。',
+    zh: '你冇辦法保護你唔知道存在嘅 data。大企業嘅 PII 散落喺幾千張 table、備註欄、log、客服對話同上載嘅文件入面；人手盤點永遠追唔上。而且 AI 項目令問題更急：將客服對話餵俾 model 之前，要先搵出同處理入面嘅 identity 證號碼同信用卡號。',
     en: "You cannot protect data you do not know exists. An enterprise's PII is scattered across thousands of tables, free-text fields, logs, chat transcripts and uploaded documents, and manual inventories never catch up. AI projects make it urgent: before chat transcripts are fed to a model, the ID and card numbers inside them must be found and dealt with.",
   },
   before: {
@@ -317,7 +317,7 @@ const sovereign: Product = {
   },
   interviewQs: [
     {
-      q: { zh: 'Data residency （residency）同 data sovereignty （sovereignty）有咩分別？', en: 'What is the difference between data residency and data sovereignty?' },
+      q: { zh: 'Data residency同 data sovereignty有咩分別？', en: 'What is the difference between data residency and data sovereignty?' },
       a: { zh: 'Residency 係地理：data storage 同處理喺邊個地區。Sovereignty 係管轄同控制：邊個國家嘅法律適用、邊個可以強制取得 data、邊個營運、key 喺邊個手。data 可以喺香港 region（符合 residency），但如果 key 同營運人員都喺境外，某啲 regulator 仍然會認為 sovereignty 不足。所以要分開問：位置、key、人員、法律實體。', en: "Residency is geography: the region where data is stored and processed. Sovereignty is jurisdiction and control: whose law applies, who can compel access, who operates, who holds the keys. Data can sit in the Hong Kong region (residency satisfied) while keys and operators are offshore, and some regulators will still call that insufficient sovereignty. So ask separately about location, keys, personnel and legal entity." },
     },
     {

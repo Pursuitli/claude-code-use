@@ -149,7 +149,7 @@ const LAYERS: Layer[] = [
         meter: b('On-demand $6.25／TiB bytes scanned，或者 slot-hour（$0.04–0.10）', 'On-demand $6.25 per TiB scanned, or slot-hours ($0.04–0.10)'),
         eq: { openai: NONE, anthropic: NONE, microsoft: 'Fabric Data Warehouse', aws: 'Redshift' } },
       { id: 'kc', name: 'Knowledge Catalog', kind: 'gov',
-        one: b('Metadata、lineage、data quality、business glossary 砌成嘅 context graph；agent 經 LookupContext API 或者 MCP server 攞「邊 張 table 先係啱」。', 'A context graph of metadata, lineage, data quality and business glossary; agents ask it "which table is the right one" via the LookupContext API or its MCP server.'),
+        one: b('Metadata、lineage、data quality、business glossary 砌成嘅 context graph；agent 經 LookupContext API 或者 MCP server 攞「邊張 table 先係啱」。', 'A context graph of metadata, lineage, data quality and business glossary; agents ask it "which table is the right one" via the LookupContext API or its MCP server.'),
         former: b('Data Catalog → Dataplex Catalog → Dataplex Universal Catalog → Knowledge Catalog（2026-04）', 'Data Catalog → Dataplex Catalog → Dataplex Universal Catalog → Knowledge Catalog (Apr 2026)'),
         buyer: b('CDO、data governance 負責人', 'CDO, data-governance lead'),
         meter: b('DCU-hour（$0.06 標準／$0.089 進階）+ metadata storage （約 $2／GiB／月）', 'DCU-hours ($0.06 standard / $0.089 premium) + metadata storage (about $2 per GiB-month)'),

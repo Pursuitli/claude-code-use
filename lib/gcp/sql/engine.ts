@@ -19,6 +19,7 @@ let conn: Promise<any> | null = null;
 async function boot() {
   const duckdb = await import('@duckdb/duckdb-wasm');
   let bundle: any;
+  let local = true;
   try {
     const head = await fetch('/gcp/duckdb/duckdb-eh.wasm', { method: 'HEAD' });
     if (!head.ok) throw new Error('local runtime missing');
@@ -28,14 +29,16 @@ async function boot() {
     });
     bundle = { ...bundle, mainModule: new URL(bundle.mainModule, location.origin).href, mainWorker: new URL(bundle.mainWorker!, location.origin).href };
   } catch {
+    local = false;
     bundle = await duckdb.selectBundle(duckdb.getJsDelivrBundles());
   }
-  // A worker must be same-origin; wrap the script in a blob so the CDN fallback also works.
-  const workerUrl = URL.createObjectURL(new Blob([`importScripts("${bundle.mainWorker}");`], { type: 'text/javascript' }));
-  const worker = new Worker(workerUrl);
+  // Our own copy is loaded directly, so the offline cache can serve the worker and its wasm.
+  // A worker must be same-origin, so the CDN fallback is wrapped in a blob.
+  const workerUrl = local ? '' : URL.createObjectURL(new Blob([`importScripts("${bundle.mainWorker}");`], { type: 'text/javascript' }));
+  const worker = new Worker(local ? bundle.mainWorker : workerUrl);
   const db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), worker);
   await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
-  URL.revokeObjectURL(workerUrl);
+  if (workerUrl) URL.revokeObjectURL(workerUrl);
   await db.open({ query: { castBigIntToDouble: true, castDecimalToDouble: true } });
   const c = await db.connect();
 
@@ -44,11 +47,15 @@ async function boot() {
   for (const s of schemas) await c.query(`CREATE SCHEMA IF NOT EXISTS ${s}`);
   for (const t of ALL_TABLES) {
     const key = `${t.schema}.${t.name}`;
-    const file = `${t.schema}_${t.name}.json`;
-    await db.registerFileText(file, JSON.stringify(data[key]));
+    // CSV, not JSON: the CSV reader is built into the engine, while the JSON reader is an
+    // extension DuckDB downloads from its own server, which would break offline use.
+    const file = `${t.schema}_${t.name}.csv`;
+    const names = t.columns.map((col) => col.name);
+    const cell = (v: unknown) => (v === null || v === undefined ? '' : `"${String(v).replace(/"/g, '""')}"`);
+    const csv = [names.join(','), ...data[key].map((r) => names.map((n) => cell(r[n])).join(','))].join('\n');
+    await db.registerFileText(file, csv);
     const cols = t.columns.map((col) => `CAST(${col.name} AS ${col.type}) AS ${col.name}`).join(', ');
-    const spec = t.columns.map((col) => `${col.name}: 'VARCHAR'`).join(', ');
-    await c.query(`CREATE TABLE ${key} AS SELECT ${cols} FROM read_json('${file}', format='array', columns={${spec}})`);
+    await c.query(`CREATE TABLE ${key} AS SELECT ${cols} FROM read_csv('${file}', header=true, all_varchar=true, nullstr='', quote='"', escape='"', delim=',')`);
   }
   // BigQuery-flavoured helpers
   await c.query(`CREATE MACRO safe_divide(a, b) AS CASE WHEN b = 0 THEN NULL ELSE a / b END`);

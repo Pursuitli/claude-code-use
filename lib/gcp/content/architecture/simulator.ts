@@ -88,7 +88,7 @@ export const chapter: Chapter = {
       kind: 'bridge',
       title: { zh: '由你識嘅嘢開始', en: 'Start from what you know' },
       body: {
-        zh: '你做過支付同穩定幣：ledger （ledger）就係 system of record，webhook 就係 event，reconciliation 就係兩個 system of record 之間嘅比較。simulator 第二個情境（穩定幣支付公司）就係用你熟嘅業務去講陌生嘅產品，建議由嗰個開始。',
+        zh: '你做過支付同穩定幣：ledger就係 system of record，webhook 就係 event，reconciliation 就係兩個 system of record 之間嘅比較。simulator 第二個情境（穩定幣支付公司）就係用你熟嘅業務去講陌生嘅產品，建議由嗰個開始。',
         en: 'You have built payments and stablecoin products: the ledger is the system of record, a webhook is an event, and reconciliation is a comparison between two systems of record. The second scenario in the simulator (a stablecoin payment company) explains unfamiliar products through a business you know, so start there.',
       },
     },

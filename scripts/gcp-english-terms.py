@@ -71,6 +71,8 @@ def convert(text, path):
     text = re.sub(rf'(?<=[{CJK}A-Za-z0-9）)%])' + S, ' ', text)
     text = re.sub(E + rf'(?=[{CJK}A-Za-z0-9（(])', ' ', text)
     text = text.replace(S, '').replace(E, '')
+    text = re.sub(rf'(?<=[{CJK}]) 張 table', '張 table', text)
+    text = re.sub(r"\b([A-Za-z][A-Za-z -]{2,30}?) ?（\1）", r"\1", text, flags=re.I)
     for i, k in enumerate(KEEP): text = text.replace(f'\u0002{i}\u0002', k)
     return text
 
