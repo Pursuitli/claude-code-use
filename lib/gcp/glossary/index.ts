@@ -14,8 +14,9 @@ import * as partners from './parts/partners';
 import * as dealsroi from './parts/dealsroi';
 import * as ainative from './parts/ainative';
 import * as interview from './parts/interview';
+import * as core from './parts/core';
 
-const PARTS = [f1, f2, f3, p1, p2, p3, bq1, bq2, arch, ai, comp, partners, dealsroi, ainative, interview, ];
+const PARTS = [f1, f2, f3, p1, p2, p3, bq1, bq2, arch, ai, comp, partners, dealsroi, ainative, interview, core];
 
 const seen = new Set<string>();
 export const GLOSSARY: GlossaryTerm[] = PARTS.flatMap((m) => m.terms)

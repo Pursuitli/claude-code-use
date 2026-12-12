@@ -246,7 +246,7 @@ export function MatrixView({ m }: { m: Matrix }) {
           <thead>
             <tr className="bg-panel">
               {m.cols.map((c, i) => (
-                <th key={i} className={cx('border-b border-rule px-3.5 py-2.5 align-bottom text-[12px] font-semibold text-fg', i === 0 && 'sticky left-0 z-10 min-w-[120px] bg-panel', i > 0 && 'min-w-[170px]', m.highlight != null && i === m.highlight + 1 && 'text-brand')}>{tx(c, lang)}</th>
+                <th key={i} className={cx('border-b border-rule px-3.5 py-2.5 align-bottom text-[12px] font-semibold text-fg', i === 0 && 'sticky left-0 z-10 min-w-[120px] bg-panel', i > 0 && 'min-w-[170px]', m.highlight != null && i === m.highlight + 1 && 'text-brand')}><RT text={c} /></th>
               ))}
             </tr>
           </thead>

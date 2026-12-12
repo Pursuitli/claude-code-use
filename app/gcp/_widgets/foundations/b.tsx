@@ -408,7 +408,7 @@ function EtlElt() {
 
       <div className="mt-3 grid gap-2.5 md:grid-cols-3">
         {lanes.map((name, i) => (
-          <div key={i} className={cx('rounded-lg border p-2.5', active === i ? 'border-brand bg-brandsoft/40' : 'border-rule2 bg-panel')}>
+          <div key={i} className={cx('min-w-0 rounded-lg border p-2.5', active === i ? 'border-brand bg-brandsoft/40' : 'border-rule2 bg-panel')}>
             <div className="text-[12.5px] font-semibold text-fg">{name}</div>
             {i === 0 && <Mini name="app.orders" rows={raw} note={step === LAST ? z('只剩最近 90 日', 'Only the last 90 days remain') : undefined} />}
             {etl && i === 1 && step === 1 && <Mini name={z('暫存：原始行', 'staging: raw rows')} rows={raw} />}

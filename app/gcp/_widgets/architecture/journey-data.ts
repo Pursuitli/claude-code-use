@@ -22,7 +22,7 @@ export const JNODES: JNode[] = [
   { id: 'fact', label: 'Dataform', sub: z('→ mart.fct_payments', '→ mart.fct_payments'), kind: 'transform', col: 5, row: 0 },
   { id: 'human', label: 'Risk officer', sub: z('批准或者否決', 'Approves or rejects'), kind: 'app', col: 0, row: 1 },
   { id: 'agent', label: 'Investigation agent', sub: z('ADK + Agent Runtime', 'ADK + Agent Runtime'), kind: 'ai', col: 1, row: 1 },
-  { id: 'score', label: 'Bigtable + model', sub: z('特徵查詢 → 評分', 'Feature lookup → score'), kind: 'ai', col: 3, row: 1 },
+  { id: 'score', label: 'Bigtable + model', sub: z('特徵查詢 → 評分', 'Features → score'), kind: 'ai', col: 3, row: 1 },
   { id: 'alert', label: 'Alert', sub: z('Pub/Sub → 個案隊列', 'Pub/Sub → case queue'), kind: 'app', col: 4, row: 1 },
   { id: 'dash', label: 'Looker', sub: z('管理層 dashboard', 'Executive dashboard'), kind: 'analytics', col: 5, row: 1 },
 ];

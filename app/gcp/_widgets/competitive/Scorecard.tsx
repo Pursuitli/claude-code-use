@@ -53,7 +53,7 @@ export function Scorecard() {
 
       <div className="mt-4 grid gap-5 lg:grid-cols-[1fr_300px]">
         {/* criteria */}
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Eyebrow>{zh ? '採購準則同權重（0 = 唔關事，5 = 決定性）' : 'Buying criteria and weights (0 = irrelevant, 5 = decisive)'}</Eyebrow>
           {CRITERIA.map((c) => {
             const isOpen = open === c.id;
