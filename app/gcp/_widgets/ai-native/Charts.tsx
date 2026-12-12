@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { Bars, Legend, Lines, SERIES } from '../../_components/charts';
 import { Segmented, cx } from '../../_components/ui';
 import {
-  INDUSTRIES, LAST_Q, MARKETS, PARTNERS, PARTNER_BY_ID, PTYPES, QUARTERS,
+  INDUSTRIES, MARKETS, PARTNERS, PARTNER_BY_ID, PTYPES, QUARTERS,
   agg, groupBy, isNewPartner, ratio, select, type Agg, type Filters, type Row,
 } from './data';
 import { Card, f, useL } from './kit';
@@ -127,9 +127,7 @@ export function InvestPanel({ filters, onPick }: { filters: Filters; onPick: (id
       sub={L(`${f.range(filters.from, filters.to)}。兩條 bar 各自有自己嘅比例（最長 = 該指標最大值），數字直接標喺旁邊。每個 go-live 成本 = 資助投入 ÷ go-live 數。`, `${f.range(filters.from, filters.to)}. Each bar has its own scale (longest = the maximum of that metric) and carries its value. Cost per go-live = funded investment ÷ go-lives.`)}>
       <Legend series={series} />
       <div className="space-y-1">
-        <div className="grid grid-cols-[minmax(0,1fr)_68px] gap-2 text-[11px] text-fg3 sm:grid-cols-[150px_minmax(0,1fr)_76px]">
-          <span className="hidden sm:block">Partner</span><span className="sm:hidden">Partner</span><span className="hidden sm:block" /><span className="text-right">{L('每個 go-live', 'Per go-live')}</span>
-        </div>
+        <div className="flex justify-between px-1 text-[11px] text-fg3"><span>Partner</span><span>{L('每個 go-live 成本', 'Cost per go-live')}</span></div>
         {list.map(({ p, a }) => (
           <button key={p.id} type="button" onClick={() => onPick(p.id)}
             className="grid w-full grid-cols-[minmax(0,1fr)_68px] items-center gap-x-2 rounded-md px-1 py-1 text-left hover:bg-panel sm:grid-cols-[150px_minmax(0,1fr)_76px]">
@@ -152,5 +150,3 @@ export function InvestPanel({ filters, onPick }: { filters: Filters; onPick: (id
     </Card>
   );
 }
-
-export const TREND_NOTE = LAST_Q;

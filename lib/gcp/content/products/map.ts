@@ -100,7 +100,7 @@ const matrix: Matrix = {
     { head: 'BigQuery', cells: [
       { zh: 'OLAP：大規模 SQL 分析、ML、AI 函數', en: 'OLAP: large-scale SQL analytics, ML, AI functions' }, { zh: '列式表（支援 nested／repeated）', en: 'Columnar tables (nested / repeated supported)' },
       { zh: '冇 cluster；on-demand 每 project 最多 2,000 個並發 slot', en: 'No clusters; on-demand up to 2,000 concurrent slots per project' },
-      { zh: 'ACID 嘅分析表，但唔係 OLTP', en: 'ACID analytical tables, but not OLTP' },
+      { zh: '查詢睇到一致嘅 snapshot，但唔係 OLTP [!assume]', en: 'Queries see a consistent snapshot, but it is not OLTP [!assume]' },
       { zh: '掃描嘅 TiB，或者 slot 小時；儲存另計', en: 'TiB scanned, or slot-hours; storage separate' }, 'Redshift / Fabric Data Warehouse' ] },
     { head: { zh: 'Lakehouse（前稱 BigLake）', en: 'Lakehouse (formerly BigLake)' }, cells: [
       { zh: '開放格式、多引擎分析', en: 'Open-format, multi-engine analytics' }, { zh: 'Apache Iceberg 表＋catalog', en: 'Apache Iceberg tables + catalog' },
@@ -242,7 +242,7 @@ const t3: DecisionTree = {
     ] },
     rFederate: { result: { zh: '留喺 Snowflake，再 federate', en: 'Stay on Snowflake and federate' },
       why: { zh: '唔使搬。Borderless Lakehouse 嘅 catalog federation 可以讀 Snowflake Horizon 入面嘅 Iceberg 表（GA 2026-11-02），BigQuery 同 Gemini 喺上面做新工作負載，原有 Snowflake 用戶乜都唔使改。[!fact]', en: 'Do not migrate. Borderless Lakehouse catalog federation can read Iceberg tables registered in Snowflake Horizon (GA 2026-11-02); BigQuery and Gemini take the new workload on top while existing Snowflake users change nothing. [!fact]' },
-      caveat: { zh: '兩個前提：嗰啲表要係 Iceberg 表（Snowflake 原生表唔係開放格式，要先轉）[!assume]；如果數據喺 AWS，bytes 過嚟 Google 要有 interconnect 或者接受 egress。另外 Gemini 喺 Snowflake Cortex 入面都用得，客人未必需要 BigQuery 先用到 Gemini。', en: 'Two preconditions: the tables must be Iceberg tables (native Snowflake tables are not an open format and must be converted first) [!assume]; and if the data is in AWS, bytes reaching Google need the interconnect or you accept egress. Also, Gemini is available inside Snowflake Cortex, so the customer may not need BigQuery to use Gemini.' } },
+      caveat: { zh: '兩個前提：嗰啲表要係 Iceberg 表（Snowflake 原生表唔係開放格式，要先轉）[!assume]；如果數據喺 AWS，bytes 過嚟 Google 要有 interconnect 或者接受 egress。另外據報道 Gemini 喺 Snowflake Cortex 入面都用得 [!assume]，客人未必需要 BigQuery 先用到 Gemini。', en: 'Two preconditions: the tables must be Iceberg tables (native Snowflake tables are not an open format and must be converted first) [!assume]; and if the data is in AWS, bytes reaching Google need the interconnect or you accept egress. Also, Gemini is reported to be available inside Snowflake Cortex [!assume], so the customer may not need BigQuery to use Gemini.' } },
     rBeside: { result: { zh: '新工作負載落 BigQuery，同 Snowflake 並存', en: 'Land the new workload in BigQuery, alongside Snowflake' },
       why: { zh: 'Google Ads 同 GA4 數據原生就係入 BigQuery；喺度贏係因為數據已經喺度，唔係因為要取代 Snowflake。之後用 Iceberg 互通。[!conv]', en: 'Google Ads and GA4 data land natively in BigQuery; you win here because the data is already there, not by displacing Snowflake. Interoperate through Iceberg afterwards. [!conv]' },
       caveat: { zh: '兩個平台即係兩套權限、兩套成本監控、兩班人。要有人（通常係 SI）負責中間嘅管治，唔係就會變成兩個孤島。', en: 'Two platforms mean two permission models, two cost controls and two teams. Someone (usually the SI) has to own the governance in between, or you get two silos.' } },
