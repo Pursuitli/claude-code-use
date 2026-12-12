@@ -47,23 +47,23 @@ function evaluate(t: Traits): Record<DbId, Hit[]> {
 
   // --- data model
   if (t.model === 'rel') {
-    add('cloudsql', 25, '關係型：真 MySQL / PostgreSQL / SQL Server 引擎', 'Relational: the real MySQL / PostgreSQL / SQL Server engines');
+    add('cloudsql', 25, '關係型：真 MySQL / PostgreSQL / SQL Server engine', 'Relational: the real MySQL / PostgreSQL / SQL Server engines');
     add('alloydb', 25, '關係型：PostgreSQL 相容', 'Relational: PostgreSQL-compatible');
-    add('spanner', 20, '關係型：SQL、join、跨行 ACID 交易', 'Relational: SQL, joins, multi-row ACID transactions');
-    add('bigtable', -45, '冇 join、冇 secondary index、只有單行交易', 'No joins, no secondary indexes, single-row transactions only', true);
-    add('firestore', -35, '文件模型；關係型 join 同複雜交易唔係強項', 'Document model; relational joins and complex transactions are not its strength');
+    add('spanner', 20, '關係型：SQL、join、跨行 ACID transaction', 'Relational: SQL, joins, multi-row ACID transactions');
+    add('bigtable', -45, '冇 join、冇 secondary index、只有單行 transaction', 'No joins, no secondary indexes, single-row transactions only', true);
+    add('firestore', -35, '文件 model；關係型 join 同複雜 transaction 唔係強項', 'Document model; relational joins and complex transactions are not its strength');
   } else if (t.model === 'doc') {
-    add('firestore', 35, '原生文件數據庫，serverless', 'Native serverless document database');
-    add('cloudsql', -20, '有 JSON 欄位，但唔係文件數據庫（冇 real-time sync、要自己管 instance）', 'Has JSON columns, but is not a document database (no real-time sync, you manage instances)');
-    add('alloydb', -20, '同 Cloud SQL 一樣：JSONB 可以用，但模型唔啱', 'Same as Cloud SQL: JSONB works, but the model does not match');
+    add('firestore', 35, '原生文件 database，serverless', 'Native serverless document database');
+    add('cloudsql', -20, '有 JSON column，但唔係文件 database （冇 real-time sync、要自己管 instance）', 'Has JSON columns, but is not a document database (no real-time sync, you manage instances)');
+    add('alloydb', -20, '同 Cloud SQL 一樣：JSONB 可以用，但 model 唔啱', 'Same as Cloud SQL: JSONB works, but the model does not match');
     add('spanner', -15, '有 JSON 類型，但本質係關係型 schema', 'Has a JSON type, but is fundamentally relational');
-    add('bigtable', -15, '可以放 blob，但查詢只可以靠 row key', 'Can hold blobs, but you can only query by row key');
+    add('bigtable', -15, '可以放 blob，但 query 只可以靠 row key', 'Can hold blobs, but you can only query by row key');
   } else {
     add('bigtable', 35, 'wide-column：sorted map，靠 row key 讀寫', 'Wide-column: a sorted map read and written by row key');
     add('spanner', -5, '做到 key-value（亦有 Cassandra interface），但每 GB 同每次寫入都貴過 Bigtable', 'Can do key-value (and has a Cassandra interface), but costs more per GB and per write than Bigtable');
-    add('firestore', -10, '細規模 key 查詢可以，但按 operation 收費', 'Fine for small-scale key lookups, but billed per operation');
-    add('cloudsql', -30, '單機關係型引擎唔係為 wide-column 吞吐而設', 'A single-node relational engine is not built for wide-column throughput');
-    add('alloydb', -30, '單一 writer 嘅關係型引擎，唔係 wide-column', 'A single-writer relational engine, not wide-column');
+    add('firestore', -10, '細規模 key query 可以，但按 operation 收費', 'Fine for small-scale key lookups, but billed per operation');
+    add('cloudsql', -30, '單機關係型 engine 唔係為 wide-column throughput 而設', 'A single-node relational engine is not built for wide-column throughput');
+    add('alloydb', -30, '單一 writer 嘅關係型 engine，唔係 wide-column', 'A single-writer relational engine, not wide-column');
   }
 
   // --- peak writes per second (thresholds for the single-writer engines are illustrative rules of thumb)
@@ -78,34 +78,34 @@ function evaluate(t: Traits): Record<DbId, Hit[]> {
     add('alloydb', -10, '仲係單一 writer：做到都冇晒 headroom（示意門檻）', 'Still a single writer: possible, but with no headroom left (illustrative threshold)');
   } else {
     add('cloudsql', -40, '寫入只可以 scale up；遠超一部機', 'Writes only scale up; far beyond one machine', true);
-    add('alloydb', -35, 'Read pool 只擴展讀取；寫入仍然係一部 primary', 'Read pools scale reads only; writes are still one primary', true);
+    add('alloydb', -35, 'Read pool 只 scaling 讀取；寫入仍然係一部 primary', 'Read pools scale reads only; writes are still one primary', true);
   }
   if (t.wps > 20000) {
-    add('spanner', 25, `寫入橫向擴展：約 ${spNodes} 個 node（regional 約 3,500 writes/s 一個 node）`, `Writes scale out: about ${spNodes} node(s) (roughly 3,500 writes/s per regional node)`);
-    add('bigtable', 20, `吞吐優先：約 ${btNodes} 個 SSD node（約 14,000 writes/s 一個 node）`, `Throughput-first: about ${btNodes} SSD node(s) (roughly 14,000 writes/s per node)`);
+    add('spanner', 25, `寫入 horizontal scaling：約 ${spNodes} 個 node（regional 約 3,500 writes/s 一個 node）`, `Writes scale out: about ${spNodes} node(s) (roughly 3,500 writes/s per regional node)`);
+    add('bigtable', 20, `Throughput 優先：約 ${btNodes} 個 SSD node（約 14,000 writes/s 一個 node）`, `Throughput-first: about ${btNodes} SSD node(s) (roughly 14,000 writes/s per node)`);
   } else if (t.wps >= 1000) {
     add('spanner', 10, `加 node 就加寫入量，唔使停機（約 ${spNodes} 個 node）`, `Add nodes to add write capacity, online (about ${spNodes} node(s))`);
     add('bigtable', 5, '一個 node 已經綽綽有餘', 'A single node is already more than enough');
   } else {
-    add('bigtable', -15, '最少一個 node 約 $475／月，細流量唔抵', 'Minimum one node at about $475/month; poor value at low traffic');
+    add('bigtable', -15, '最少一個 node 約 $475／月，細 traffic 唔抵', 'Minimum one node at about $475/month; poor value at low traffic');
   }
-  if (t.wps < 1000) add('firestore', 10, '按 operation 計，細流量幾乎零成本', 'Per-operation billing: almost free at low traffic');
+  if (t.wps < 1000) add('firestore', 10, '按 operation 計，細 traffic 幾乎零成本', 'Per-operation billing: almost free at low traffic');
   else if (t.wps > 10000) add('firestore', -25, `如果 24×7 維持呢個寫入量，淨寫入費約 ${fmt.usdK(fsWriteUsd)}／月（$0.09／10 萬次）`, `If sustained 24×7, write charges alone are about ${fmt.usdK(fsWriteUsd)}/month ($0.09 per 100k)`);
 
   // --- synchronous multi-region strong consistency
   if (t.global) {
-    add('spanner', 30, '跨 region 同步複製 + external consistency（要 Enterprise Plus）', 'Synchronous cross-region replication with external consistency (needs Enterprise Plus)');
-    add('firestore', 15, 'Multi-region location 入面同步複製、強一致（只限預設嘅 multi-region 組合）', 'Synchronous and strongly consistent inside a multi-region location (predefined multi-region sets only)');
-    add('cloudsql', -45, '跨 region replica 係非同步，RPO 唔係零', 'Cross-region replicas are asynchronous; RPO is not zero', true);
-    add('alloydb', -45, '跨 region secondary cluster 係非同步', 'Cross-region secondary clusters are asynchronous', true);
-    add('bigtable', -40, 'Cluster 之間嘅複製係非同步、最終一致', 'Replication between clusters is asynchronous and eventually consistent', true);
+    add('spanner', 30, '跨 region synchronous replication + external consistency（要 Enterprise Plus）', 'Synchronous cross-region replication with external consistency (needs Enterprise Plus)');
+    add('firestore', 15, 'Multi-region location 入面 synchronous replication、強一致（只限預設嘅 multi-region 組合）', 'Synchronous and strongly consistent inside a multi-region location (predefined multi-region sets only)');
+    add('cloudsql', -45, '跨 region replica 係 asynchronous，RPO 唔係零', 'Cross-region replicas are asynchronous; RPO is not zero', true);
+    add('alloydb', -45, '跨 region secondary cluster 係 asynchronous', 'Cross-region secondary clusters are asynchronous', true);
+    add('bigtable', -40, 'Cluster 之間嘅 replication 係 asynchronous、eventually consistent', 'Replication between clusters is asynchronous and eventually consistent', true);
   }
 
   // --- full PostgreSQL compatibility
   if (t.pg) {
     add('alloydb', 20, 'PostgreSQL 相容，支援 extension 同 PL/pgSQL', 'PostgreSQL-compatible, with extensions and PL/pgSQL');
     add('cloudsql', 15, '未改過嘅 community PostgreSQL', 'Unmodified community PostgreSQL');
-    add('spanner', -30, 'PostgreSQL interface 只係方言同 wire protocol，遷移通常要改 code', 'The PostgreSQL interface is a dialect and wire protocol; migrations usually need rework');
+    add('spanner', -30, 'PostgreSQL interface 只係方言同 wire protocol，migration 通常要改 code', 'The PostgreSQL interface is a dialect and wire protocol; migrations usually need rework');
     add('bigtable', -50, '完全唔係 PostgreSQL', 'Not PostgreSQL at all', true);
     add('firestore', -50, '完全唔係 PostgreSQL', 'Not PostgreSQL at all', true);
   }
@@ -114,7 +114,7 @@ function evaluate(t: Traits): Record<DbId, Hit[]> {
   if (five9) {
     add('spanner', 20, 'Multi-region / dual-region SLA 99.999%', 'Multi-region / dual-region SLA of 99.999%');
     add('firestore', 15, 'Multi-region SLA 99.999%', 'Multi-region SLA of 99.999%');
-    add('bigtable', 5, '99.999% 要 3 個以上 region 兼 multi-cluster routing（最終一致）', '99.999% needs 3+ regions with multi-cluster routing (eventually consistent)');
+    add('bigtable', 5, '99.999% 要 3 個以上 region 兼 multi-cluster routing（eventually consistent）', '99.999% needs 3+ regions with multi-cluster routing (eventually consistent)');
     add('cloudsql', -40, '最高 SLA 係 99.99%（Enterprise Plus）', 'Top SLA is 99.99% (Enterprise Plus)', true);
     add('alloydb', -40, '最高 SLA 係 99.99%', 'Top SLA is 99.99%', true);
   } else if (four9) {
@@ -135,14 +135,14 @@ function evaluate(t: Traits): Record<DbId, Hit[]> {
     add('cloudsql', -20, '幾十 TB 喺單機上面，backup、restore、schema change 都好慢', 'Tens of TB on one node makes backup, restore and schema change slow');
     add('alloydb', -5, '超過預設 16 TiB quota，要申請加（上限 128 TiB）', 'Above the default 16 TiB quota; request an increase (max 128 TiB)');
   } else if (t.gb <= 10240) {
-    add('cloudsql', 5, '數據量喺單機舒適範圍', 'Data size is comfortable for one node');
-    add('alloydb', 5, '數據量喺預設 quota 之內', 'Data size is within the default quota');
+    add('cloudsql', 5, 'Data 量喺單機舒適範圍', 'Data size is comfortable for one node');
+    add('alloydb', 5, 'Data 量喺預設 quota 之內', 'Data size is within the default quota');
   }
-  if (t.gb > 10240) add('spanner', 10, '每個 node 10 TiB，加 node 就加容量', '10 TiB per node; add nodes to add capacity');
+  if (t.gb > 10240) add('spanner', 10, '每個 node 10 TiB，加 node 就加 capacity', '10 TiB per node; add nodes to add capacity');
   if (t.gb > 1000) add('bigtable', 10, 'TB 至 PB 級正係佢嘅主場（SSD 約 $0.17／GiB／月）', 'Terabytes to petabytes is its home ground (SSD about $0.17/GiB-month)');
   if (t.gb > 100000) add('bigtable', 10, '呢個規模每 GB 成本最低', 'Lowest cost per GB at this scale');
-  if (t.gb < 100) add('bigtable', -15, '數據太少，一個 node 嘅底價唔抵', 'Too little data to justify the one-node floor');
-  if (t.gb > 10240) add('firestore', -15, '大數據量加掃描會好貴：讀取按文件計', 'Large data plus scans gets expensive: reads are billed per document');
+  if (t.gb < 100) add('bigtable', -15, 'Data 太少，一個 node 嘅底價唔抵', 'Too little data to justify the one-node floor');
+  if (t.gb > 10240) add('firestore', -15, '大 data 量加 scan 會好貴：讀取按文件計', 'Large data plus scans gets expensive: reads are billed per document');
   if (t.gb < 100) add('firestore', 10, '冇最低消費，仲有每日免費額度', 'No minimum spend, plus a daily free quota');
 
   // --- cost floor at small scale
@@ -186,13 +186,13 @@ function DbPicker() {
   return (
     <Panel>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-[15px] font-semibold text-fg">{L('Workload → 數據庫 探索器', 'Workload-to-database explorer')}</div>
+        <div className="text-[15px] font-semibold text-fg">{L('Workload → database 探索器', 'Workload-to-database explorer')}</div>
         <SimBadge>{L('示意指引 · 唔係官方 sizing 工具', 'Illustrative guidance · not an official sizing tool')}</SimBadge>
       </div>
       <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="space-y-4">
           <div>
-            <div className="mb-1.5 text-[12.5px] font-medium text-fg2">{L('數據模型', 'Data model')}</div>
+            <div className="mb-1.5 text-[12.5px] font-medium text-fg2">{L('Data model', 'Data model')}</div>
             <Segmented size="sm" value={model} onChange={setModel} options={[
               { value: 'rel', label: L('關係型', 'Relational') },
               { value: 'doc', label: L('文件', 'Document') },
@@ -201,11 +201,11 @@ function DbPicker() {
           </div>
           <Slider label={L('高峰每秒寫入（log 尺度）', 'Peak writes per second (log scale)')} value={wLog} onChange={setWLog} min={10} max={60}
             format={() => `${fmt.num(wps)} /s`} />
-          <Slider label={L('數據量（log 尺度）', 'Dataset size (log scale)')} value={gLog} onChange={setGLog} min={0} max={60} format={() => sizeLabel(gb)} />
+          <Slider label={L('Data 量（log 尺度）', 'Dataset size (log scale)')} value={gLog} onChange={setGLog} min={0} max={60} format={() => sizeLabel(gb)} />
           {toggle(global, setGlobal, '跨 region 同步強一致（零 RPO）？', 'Synchronous strong consistency across regions (zero RPO)?')}
           {toggle(pg, setPg, '要完整 PostgreSQL（extension、PL/pgSQL、trigger）？', 'Full PostgreSQL needed (extensions, PL/pgSQL, triggers)?')}
           <div>
-            <div className="mb-1.5 text-[12.5px] font-medium text-fg2">{L('可用性目標（SLA）', 'Availability target (SLA)')}</div>
+            <div className="mb-1.5 text-[12.5px] font-medium text-fg2">{L('Availability 目標（SLA）', 'Availability target (SLA)')}</div>
             <Segmented size="sm" value={avail} onChange={setAvail} options={(['99.9', '99.95', '99.99', '99.999'] as Avail[]).map((a) => ({ value: a, label: `${a}%` }))} />
           </div>
         </div>
@@ -259,7 +259,7 @@ function DbPicker() {
       </div>
       <div className="mt-4 rounded-lg bg-well px-3.5 py-2.5 text-[12.5px] leading-[1.65] text-fg3">
         {L(
-          '計法：分數 = 50 + 所有觸發規則嘅加減分，再限制喺 0 至 100；有任何「硬傷」就封頂 10 分。撳一個數據庫睇晒佢嘅規則。Node 估算用官方文件嘅大約峰值（Spanner regional 約 3,500 writes/s 一個 node、10 TiB 一個 node；Bigtable SSD 約 14,000 writes/s、5 TB 一個 node）；Cloud SQL / AlloyDB 嘅寫入門檻係經驗法則，實際要 benchmark。',
+          '計法：分數 = 50 + 所有觸發規則嘅加減分，再限制喺 0 至 100；有任何「硬傷」就封頂 10 分。撳一個 database 睇晒佢嘅規則。Node 估算用官方文件嘅大約峰值（Spanner regional 約 3,500 writes/s 一個 node、10 TiB 一個 node；Bigtable SSD 約 14,000 writes/s、5 TB 一個 node）；Cloud SQL / AlloyDB 嘅寫入門檻係經驗法則，實際要 benchmark。',
           'Method: score = 50 + the sum of every rule that fires, clamped to 0–100; any “blocker” caps the score at 10. Click a database to see its rules. Node estimates use the approximate peaks in the docs (Spanner regional about 3,500 writes/s and 10 TiB per node; Bigtable SSD about 14,000 writes/s and 5 TB per node); the write thresholds for Cloud SQL / AlloyDB are rules of thumb, so benchmark before committing.',
         )}
       </div>
@@ -304,7 +304,7 @@ function TrueTime() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Segmented value={mode} onChange={setMode} options={[
           { value: 'tt', label: L('Spanner：TrueTime + commit wait', 'Spanner: TrueTime + commit wait') },
-          { value: 'ntp', label: L('對照：NTP 時鐘 + 非同步複製', 'Contrast: NTP clocks + async replication') },
+          { value: 'ntp', label: L('對照：NTP 時鐘 + 非 synchronous replication', 'Contrast: NTP clocks + async replication') },
         ]} />
         <SimBadge>{L('示意時間軸 · 毫秒數字係模擬', 'Illustrative timeline · millisecond values are simulated')}</SimBadge>
       </div>
@@ -320,14 +320,14 @@ function TrueTime() {
               <text x={x(t)} y={16} textAnchor="middle" fontSize={10} fill="var(--color-fg3)">{t}</text>
             </g>
           ))}
-          <text x={4} y={16} fontSize={10} fill="var(--color-fg3)">{L('真實時間 ms', 'real time, ms')}</text>
+          <text x={4} y={16} fontSize={10} fill="var(--color-fg3)">{L('真 real-time 間 ms', 'real time, ms')}</text>
           {/* lanes */}
           <text x={4} y={yA - 4} fontSize={11} fontWeight={600} fill="var(--color-fg)">Region A</text>
           <text x={4} y={yA + 9} fontSize={10} fill="var(--color-fg3)">T1</text>
           <text x={4} y={yB - 4} fontSize={11} fontWeight={600} fill="var(--color-fg)">Region B</text>
           <text x={4} y={yB + 9} fontSize={10} fill="var(--color-fg3)">T2</text>
           <text x={4} y={yT - 2} fontSize={11} fontWeight={600} fill="var(--color-fg)">{L('時間戳', 'Timestamps')}</text>
-          <text x={4} y={yT + 11} fontSize={10} fill="var(--color-fg3)">{L('數據庫記低嘅', 'as recorded')}</text>
+          <text x={4} y={yT + 11} fontSize={10} fill="var(--color-fg3)">{L('Database 記低嘅', 'as recorded')}</text>
           <line x1={X0} x2={X1} y1={yA} y2={yA} stroke="var(--color-rule)" />
           <line x1={X0} x2={X1} y1={yB} y2={yB} stroke="var(--color-rule)" />
           <line x1={X0} x2={X1} y1={yT} y2={yT} stroke="var(--color-fg4)" />
@@ -379,9 +379,9 @@ function TrueTime() {
         ) : (
           <>
             <Slider label={L('Region B 時鐘慢咗幾多', 'Region B clock is behind by')} value={skew} onChange={setSkew} min={0} max={50} format={(v) => `${v} ms`}
-              hint={L('NTP 冇硬性上限；數據庫亦唔知自己偏差幾多。', 'NTP gives no hard bound, and the database does not know its own error.')} />
+              hint={L('NTP 冇硬性上限；database 亦唔知自己偏差幾多。', 'NTP gives no hard bound, and the database does not know its own error.')} />
             <Slider label={L('T1 回覆後幾耐 T2 開始', 'T2 starts this long after T1’s ack')} value={gap} onChange={setGap} min={1} max={60} format={(v) => `${v} ms`} />
-            <Slider label={L('非同步複製延遲 A → B', 'Async replication lag A → B')} value={lag} onChange={setLag} min={5} max={70} step={5} format={(v) => `${v} ms`} />
+            <Slider label={L('非 synchronous replication latency A → B', 'Async replication lag A → B')} value={lag} onChange={setLag} min={5} max={70} step={5} format={(v) => `${v} ms`} />
           </>
         )}
       </div>
@@ -391,7 +391,7 @@ function TrueTime() {
           sub={inverted ? L('同真實先後相反', 'Opposite to real-time order') : L('同真實先後一致', 'Matches real-time order')} />
         <Stat label={tt ? L('Commit wait（最壞情況）', 'Commit wait (worst case)') : L('T2 喺 B 讀到 T1？', 'Does T2 see T1 at B?')}
           value={tt ? `${f1(2 * eps)} ms` : stale ? L('讀唔到', 'No') : L('讀到', 'Yes')} tone={tt ? undefined : stale ? 'bad' : 'ok'}
-          sub={tt ? L('= 2 × ε；同 Paxos 複製重疊進行', '= 2 × ε; overlaps with Paxos replication') : stale ? L(`T1 要到 ${arrive} ms 先到 B，T2 喺 ${t2} ms 已經讀`, `T1 reaches B at ${arrive} ms; T2 reads at ${t2} ms`) : L('複製啱啱趕得切', 'Replication happened to arrive in time')} />
+          sub={tt ? L('= 2 × ε；同 Paxos replication 重疊進行', '= 2 × ε; overlaps with Paxos replication') : stale ? L(`T1 要到 ${arrive} ms 先到 B，T2 喺 ${t2} ms 已經讀`, `T1 reaches B at ${arrive} ms; T2 reads at ${t2} ms`) : L('Replication 啱啱趕得切', 'Replication happened to arrive in time')} />
         <Stat label={L('結論', 'Verdict')} tone={tt || (!inverted && !stale) ? 'ok' : 'bad'}
           value={tt ? L('External consistency', 'Externally consistent') : inverted || stale ? L('出事', 'Anomaly') : L('今次冇事', 'Fine this time')}
           sub={tt ? L('你點拉都破壞唔到', 'No slider setting can break it') : inverted || stale ? L('次序倒轉或者讀到舊數', 'Order inverted or stale read') : L('靠彩數，唔係保證', 'By luck, not by guarantee')} />
@@ -401,25 +401,25 @@ function TrueTime() {
         {tt ? (
           <ol className="list-decimal space-y-1 pl-5">
             <li>{L(`T1 喺 ${t1} ms 準備 commit。TT.now() 回傳區間 [${f1(t1 - eps)}, ${f1(t1 + eps)}]；Spanner 揀 latest 做 commit timestamp：s1 = ${f1(s1)}。`, `T1 is ready to commit at ${t1} ms. TT.now() returns [${f1(t1 - eps)}, ${f1(t1 + eps)}]; Spanner picks latest as the commit timestamp: s1 = ${f1(s1)}.`)}</li>
-            <li>{L(`Commit wait：等到 TT.now().earliest > s1（最壞要等到 ${f1(ack)} ms）先至回覆 client 同放鎖。呢刻開始，世界上任何一部機嘅真實時間都已經過咗 s1。`, `Commit wait: do not reply or release locks until TT.now().earliest > s1 (at worst ${f1(ack)} ms). From then on, real time on every machine anywhere is already past s1.`)}</li>
-            <li>{L(`T2 喺 ${f1(t2)} ms 先開始（T1 回覆之後）。就算 B 嘅鐘偏咗 ${f1((offPct / 100) * eps)} ms，佢嘅區間都一定包住真實時間，所以 s2 = latest = ${f1(s2)} ≥ ${f1(t2)} > s1。`, `T2 starts at ${f1(t2)} ms, after T1’s ack. Even with B’s clock off by ${f1((offPct / 100) * eps)} ms, its interval must contain real time, so s2 = latest = ${f1(s2)} ≥ ${f1(t2)} > s1.`)}</li>
+            <li>{L(`Commit wait：等到 TT.now().earliest > s1（最壞要等到 ${f1(ack)} ms）先至回覆 client 同放鎖。呢刻開始，世界上任何一部機嘅真 real-time 間都已經過咗 s1。`, `Commit wait: do not reply or release locks until TT.now().earliest > s1 (at worst ${f1(ack)} ms). From then on, real time on every machine anywhere is already past s1.`)}</li>
+            <li>{L(`T2 喺 ${f1(t2)} ms 先開始（T1 回覆之後）。就算 B 嘅鐘偏咗 ${f1((offPct / 100) * eps)} ms，佢嘅區間都一定包住真 real-time 間，所以 s2 = latest = ${f1(s2)} ≥ ${f1(t2)} > s1。`, `T2 starts at ${f1(t2)} ms, after T1’s ack. Even with B’s clock off by ${f1((offPct / 100) * eps)} ms, its interval must contain real time, so s2 = latest = ${f1(s2)} ≥ ${f1(t2)} > s1.`)}</li>
             <li>{L('所以：T1 喺 T2 開始之前完成 ⇒ s1 < s2。任何 replica 用時間戳做 snapshot read，都見到同一個、合乎真實先後嘅歷史。公式：s = TT.now().latest；ack 喺 TT.now().earliest > s 之後。', 'Therefore: T1 finished before T2 started ⇒ s1 < s2. A snapshot read at a timestamp on any replica sees one history that matches real-time order. Formula: s = TT.now().latest; ack only after TT.now().earliest > s.')}</li>
           </ol>
         ) : (
           <ol className="list-decimal space-y-1 pl-5">
-            <li>{L(`T1 喺 A 本地 commit，時間戳 s1 = ${s1}，即刻回覆 client（${ack} ms），之後先慢慢複製去 B（${arrive} ms 到）。`, `T1 commits locally at A with timestamp s1 = ${s1}, replies immediately (${ack} ms), and only then replicates to B (arrives at ${arrive} ms).`)}</li>
-            <li>{L(`T2 喺 ${t2} ms 喺 B 開始，但 B 嘅鐘慢 ${skew} ms，所以記低 s2 = ${s2}。公式：s2 = 真實時間 − 偏差。`, `T2 starts at B at ${t2} ms, but B’s clock is ${skew} ms behind, so it records s2 = ${s2}. Formula: s2 = real time − skew.`)}</li>
+            <li>{L(`T1 喺 A 本地 commit，時間戳 s1 = ${s1}，即刻回覆 client（${ack} ms），之後先慢慢 replication 去 B（${arrive} ms 到）。`, `T1 commits locally at A with timestamp s1 = ${s1}, replies immediately (${ack} ms), and only then replicates to B (arrives at ${arrive} ms).`)}</li>
+            <li>{L(`T2 喺 ${t2} ms 喺 B 開始，但 B 嘅鐘慢 ${skew} ms，所以記低 s2 = ${s2}。公式：s2 = 真 real-time 間 − 偏差。`, `T2 starts at B at ${t2} ms, but B’s clock is ${skew} ms behind, so it records s2 = ${s2}. Formula: s2 = real time − skew.`)}</li>
             <li>{inverted
-              ? L('s2 < s1：明明後發生嘅 T2 排咗喺 T1 前面。用 last-write-wins 嘅系統會靜靜雞掉咗 T2；用時間戳做 snapshot 嘅報表會見到「未入錢就已經出錢」。', 's2 < s1: T2, which really happened later, sorts before T1. A last-write-wins system silently discards T2; a snapshot report by timestamp shows money leaving before it arrived.')
-              : L('今次 s1 < s2，但只係因為偏差細過兩個交易嘅間隔。將偏差拉大或者間隔拉細就會倒轉。', 'This time s1 < s2, but only because the skew is smaller than the gap between the transactions. Increase the skew or shrink the gap and it inverts.')}</li>
+              ? L('s2 < s1：明明後發生嘅 T2 排咗喺 T1 前面。用 last-write-wins 嘅系統會靜靜雞掉咗 T2；用時間戳做 snapshot 嘅 report 會見到「未入錢就已經出錢」。', 's2 < s1: T2, which really happened later, sorts before T1. A last-write-wins system silently discards T2; a snapshot report by timestamp shows money leaving before it arrived.')
+              : L('今次 s1 < s2，但只係因為偏差細過兩個 transaction 嘅間隔。將偏差拉大或者間隔拉細就會倒轉。', 'This time s1 < s2, but only because the skew is smaller than the gap between the transactions. Increase the skew or shrink the gap and it inverts.')}</li>
             <li>{stale
-              ? L('再加上非同步複製：T2 讀嗰陣 T1 仲未到 B，佢用舊結餘做決定（例如重複扣數、超賣）。', 'And with async replication: T1 has not reached B when T2 reads, so T2 decides on a stale balance (double spend, overselling).')
-              : L('今次複製趕得切；將複製延遲拉長過 T2 開始時間就會讀到舊數。', 'Replication arrived in time here; make the lag longer than T2’s start and the read goes stale.')}</li>
+              ? L('再加上非 synchronous replication：T2 讀嗰陣 T1 仲未到 B，佢用舊結餘做決定（例如重複扣數、超賣）。', 'And with async replication: T1 has not reached B when T2 reads, so T2 decides on a stale balance (double spend, overselling).')
+              : L('今次 replication 趕得切；將 replication latency 拉長過 T2 開始時間就會讀到舊數。', 'Replication arrived in time here; make the lag longer than T2’s start and the read goes stale.')}</li>
           </ol>
         )}
       </div>
       <p className="mt-2 text-[12px] leading-[1.6] text-fg3">
-        {L('簡化咗：假設 Region A 時鐘無誤差、每個交易只寫一個 split。External consistency 只保證「T1 完成後先開始嘅 T2」嘅次序；兩個同時進行嘅交易可以任排。',
+        {L('簡化咗：假設 Region A 時鐘無誤差、每個 transaction 只寫一個 split。External consistency 只保證「T1 完成後先開始嘅 T2」嘅次序；兩個同時進行嘅 transaction 可以任排。',
           'Simplified: Region A’s clock is assumed exact and each transaction touches one split. External consistency orders T2 after T1 only when T2 starts after T1 has finished; truly concurrent transactions may be ordered either way.')}
       </p>
     </Panel>
@@ -445,14 +445,14 @@ const ARCH: Record<Arch, { nodes: ANode[]; edges: AEdge[] }> = {
       { id: 'primary', x: 150, y: 86, w: 150, h: 66, label: ['Primary VM', 'Primary VM'], sub: ['buffer cache + WAL', 'buffer cache + WAL'], c: C_CPU },
       { id: 'disk', x: 370, y: 86, w: 150, h: 66, label: ['附屬磁碟', 'Attached disk'], sub: ['data files + WAL', 'data files + WAL'], c: C_STORE },
       { id: 'standby', x: 150, y: 190, w: 150, h: 46, label: ['Standby VM', 'Standby VM'], sub: ['第二個 zone', 'second zone'], c: C_CPU },
-      { id: 'replica', x: 370, y: 8, w: 150, h: 52, label: ['Read replica', 'Read replica'], sub: ['VM + 自己成份數據', 'VM + its own full copy'], c: C_CPU },
+      { id: 'replica', x: 370, y: 8, w: 150, h: 52, label: ['Read replica', 'Read replica'], sub: ['VM + 自己成份 data', 'VM + its own full copy'], c: C_CPU },
       { id: 'etl', x: 560, y: 96, w: 112, h: 46, label: ['另一個分析系統', 'Separate analytics'], sub: ['經 ETL / CDC', 'via ETL / CDC'], c: C_OLAP },
     ],
     edges: [
       { id: 'a-p', p: [94, 119, 150, 119] },
       { id: 'p-d', p: [300, 119, 370, 119], label: ['WAL + 整頁', 'WAL + pages'] },
       { id: 'd-s', p: [400, 152, 300, 205], dashed: true, label: ['failover 先接手', 'attaches on failover'] },
-      { id: 'p-r', p: [270, 86, 370, 40], dashed: true, label: ['非同步 WAL', 'async WAL'] },
+      { id: 'p-r', p: [270, 86, 370, 40], dashed: true, label: ['Asynchronous WAL', 'async WAL'] },
       { id: 'd-e', p: [520, 119, 560, 119], dashed: true },
       { id: 'a-r', p: [60, 96, 370, 26], dashed: true },
     ],
@@ -474,7 +474,7 @@ const ARCH: Record<Arch, { nodes: ANode[]; edges: AEdge[] }> = {
       { id: 'l-lps', p: [419, 60, 419, 94] },
       { id: 'lps-b', p: [419, 146, 419, 180] },
       { id: 'b-p', p: [344, 206, 262, 166], dashed: true, label: ['讀 block', 'read blocks'] },
-      { id: 'l-r', p: [494, 34, 580, 72], dashed: true, label: ['WAL 串流', 'WAL stream'] },
+      { id: 'l-r', p: [494, 34, 580, 72], dashed: true, label: ['WAL streaming', 'WAL stream'] },
       { id: 'b-r', p: [494, 206, 590, 166], dashed: true, label: ['讀 block', 'read blocks'] },
       { id: 'a-r', p: [60, 142, 600, 166], dashed: true },
     ],
@@ -500,18 +500,18 @@ const SCN: Record<Scn, { label: [string, string]; classic: { on: string[]; text:
     },
   },
   read: {
-    label: ['擴展讀取', 'Scale reads'],
+    label: ['Scaling 讀取', 'Scale reads'],
     classic: {
       on: ['app', 'primary', 'replica', 'p-r', 'a-r'],
       text: [
-        '每個 read replica 係一部獨立 VM 連自己一份完整數據，靠非同步 WAL 重播追貼 primary。加一個 replica = 多一份 storage 費用 + 先要複製成個數據庫；寫入多嘅時候 replica lag 會拉長。',
+        '每個 read replica 係一部獨立 VM 連自己一份完整 data，靠 asynchronous WAL 重播追貼 primary。加一個 replica = 多一份 storage 費用 + 先要 replication 成個 database；寫入多嘅時候 replica lag 會拉長。',
         'Each read replica is a separate VM with its own full copy of the data, catching up by replaying WAL asynchronously. Adding a replica means paying for another copy of storage and copying the whole database first; replica lag grows under heavy writes.',
       ],
     },
     alloy: {
       on: ['app', 'pool', 'log', 'block', 'l-r', 'b-r', 'a-r'],
       text: [
-        'Read pool node 冇自己嘅數據：佢哋由同一份 block storage 讀 block，再收 WAL 串流更新 cache。所以加 node 唔加 storage 成本、幾分鐘就用得、lag 細。一個 cluster 最多 20 個 read node。呢個係讀取橫向擴展，唔係寫入。',
+        'Read pool node 冇自己嘅 data：佢哋由同一份 block storage 讀 block，再收 WAL streaming 更新 cache。所以加 node 唔加 storage 成本、幾分鐘就用得、lag 細。一個 cluster 最多 20 個 read node。呢個係讀取 horizontal scaling，唔係寫入。',
         'Read pool nodes hold no data of their own: they read blocks from the same block storage and receive the WAL stream to refresh their caches. Adding a node adds no storage cost, is ready in minutes, and lags little. Up to 20 read nodes per cluster. This is horizontal scaling of reads, not writes.',
       ],
     },
@@ -521,31 +521,31 @@ const SCN: Record<Scn, { label: [string, string]; classic: { on: string[]; text:
     classic: {
       on: ['primary', 'disk', 'standby', 'd-s'],
       text: [
-        'Primary 死咗：standby VM 接手 regional disk，再由上一個 checkpoint 開始重播 WAL 先可以開門。喺 Cloud SQL，連線大約要 60 秒先重新建立。跨 region 靠非同步 replica，RPO 唔係零。',
+        'Primary 死咗：standby VM 接手 regional disk，再由上一個 checkpoint 開始重播 WAL 先可以開門。喺 Cloud SQL，連線大約要 60 秒先重新建立。跨 region 靠 asynchronous replica，RPO 唔係零。',
         'When the primary dies, the standby VM attaches the regional disk and replays WAL from the last checkpoint before opening. On Cloud SQL, connections take roughly 60 seconds to re-establish. Cross-region protection relies on asynchronous replicas, so RPO is not zero.',
       ],
     },
     alloy: {
       on: ['primary', 'log', 'lps', 'block', 'l-lps', 'lps-b', 'b-p'],
       text: [
-        'Block 由 LPS 持續物化，compute node 冇持久狀態，所以重啟或者切去 standby 時要重播嘅 WAL 好少，恢復時間短；維護通常少過 1 秒停頓。Zone 故障由 storage 層頂住。跨 region 仍然係非同步 secondary cluster（最多 5 個），RPO 唔係零。',
+        'Block 由 LPS 持續物化，compute node 冇持久狀態，所以重啟或者切去 standby 時要重播嘅 WAL 好少，恢復時間短；維護通常少過 1 秒停頓。Zone 故障由 storage 層頂住。跨 region 仍然係 asynchronous secondary cluster（最多 5 個），RPO 唔係零。',
         'Blocks are continuously materialised by the LPS and compute nodes hold no durable state, so a restart or switch to the standby has little WAL to replay and recovery is short; maintenance typically pauses the primary for under a second. The storage layer absorbs a zone failure. Cross-region is still asynchronous secondary clusters (up to 5): RPO is not zero.',
       ],
     },
   },
   olap: {
-    label: ['分析查詢', 'Analytical query'],
+    label: ['分析 query', 'Analytical query'],
     classic: {
       on: ['primary', 'disk', 'etl', 'd-e'],
       text: [
-        'Row store 做大範圍 scan 同 aggregate 好慢，仲會同交易搶 CPU 同 I/O。常見做法係將數據經 ETL / CDC 搬去另一個分析系統，代價係延遲同多一條 pipeline。',
+        'Row store 做大範圍 scan 同 aggregate 好慢，仲會同 transaction 搶 CPU 同 I/O。常見做法係將 data 經 ETL / CDC 搬去另一個分析系統，代價係 latency 同多一條 pipeline。',
         'A row store is slow at wide scans and aggregates, and they compete with transactions for CPU and I/O. The usual answer is to move data by ETL / CDC into a separate analytics system, at the cost of latency and one more pipeline.',
       ],
     },
     alloy: {
       on: ['primary', 'colp', 'pool', 'colr', 'a-r', 'a-p'],
       text: [
-        'Columnar engine 喺記憶體入面保存熱門欄位嘅列式副本（預設用 instance 30% RAM），有自己嘅 planner 同 executor，可以自動揀邊啲欄位列式化；喺 primary 或者 read pool 都用得。適合熱數據上面嘅營運分析；佢受 RAM 限制，唔係 PB 級歷史數據嘅 warehouse。',
+        'Columnar engine 喺 memory 入面保存熱門 column 嘅 columnar replica （預設用 instance 30% RAM），有自己嘅 planner 同 executor，可以自動揀邊啲 column columnar 化；喺 primary 或者 read pool 都用得。適合熱 data 上面嘅營運分析；佢受 RAM 限制，唔係 PB 級歷史 data 嘅 warehouse。',
         'The columnar engine keeps an in-memory columnar copy of hot columns (30% of instance RAM by default) with its own planner and executor and automatic column selection; it runs on the primary or on read pools. Good for operational analytics on hot data; it is bounded by RAM and is not a warehouse for petabytes of history.',
       ],
     },
@@ -610,7 +610,7 @@ function AlloyArch() {
         {cur.text[li]}
       </div>
       <p className="mt-2 text-[12px] leading-[1.6] text-fg3">
-        {L('示意圖：亮起嘅格同線係呢個情境用到嘅部件。切換上面兩排掣，逐個情境比較兩種架構。「傳統」一欄大致等於 Cloud SQL for PostgreSQL 嘅做法。',
+        {L('示意圖：亮起嘅格同線係呢個情境用到嘅部件。切換上面兩排掣，逐個情境比較兩種 architecture。「傳統」一欄大致等於 Cloud SQL for PostgreSQL 嘅做法。',
           'Schematic: lit boxes and lines are the parts this scenario uses. Switch the two rows of buttons to compare the architectures scenario by scenario. The “classic” side is roughly how Cloud SQL for PostgreSQL works.')}
       </p>
     </Panel>
@@ -689,7 +689,7 @@ function DbCost() {
   const cfg = useMemo(() => configs(size), [size]);
   const sum = (c: Config, k: Line['kind']) => c.lines.filter((l) => l.kind === k).reduce((s, l) => s + l.usd, 0);
   const data = DB_ORDER.map((id) => ({ name: DB_NAME[id], compute: Math.round(sum(cfg[id], 'compute')), storage: Math.round(sum(cfg[id], 'storage')), ops: Math.round(sum(cfg[id], 'ops')) }));
-  const kindName = (k: Line['kind']) => (k === 'compute' ? L('運算', 'Compute') : k === 'storage' ? L('儲存', 'Storage') : L('操作次數', 'Operations'));
+  const kindName = (k: Line['kind']) => (k === 'compute' ? L('Compute', 'Compute') : k === 'storage' ? L('Storage', 'Storage') : L('操作次數', 'Operations'));
   return (
     <Panel>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -702,8 +702,8 @@ function DbCost() {
       </div>
       <div className="mt-4">
         <Bars data={data} x="name" horizontal stacked height={230} fmt={(v) => fmt.usdK(v)} series={[
-          { key: 'compute', label: L('運算（node / vCPU / 記憶體）', 'Compute (nodes / vCPU / memory)') },
-          { key: 'storage', label: L('儲存', 'Storage') },
+          { key: 'compute', label: L('Compute （node / vCPU / memory）', 'Compute (nodes / vCPU / memory)') },
+          { key: 'storage', label: L('Storage', 'Storage') },
           { key: 'ops', label: L('操作次數（只限 Firestore）', 'Operations (Firestore only)') },
         ]} />
         <div className="mt-1 text-center text-[11.5px] text-fg3">{L('每月美元（牌價）', 'US dollars per month (list price)')}</div>
@@ -743,7 +743,7 @@ function DbCost() {
       </div>
       <p className="mt-3 text-[12px] leading-[1.65] text-fg3">
         {L(
-          '點讀：同一個尺碼唔代表同一個處理能力，呢度比較嘅係「收費形狀」同底價。每月 730 小時；Firestore 每月當 30 日，未扣每日免費額度。Cloud SQL HA 將 vCPU、記憶體、SSD 都計兩份；AlloyDB storage 全 cluster 共用只計一份；Spanner node 價已包三個 replica。唔包括：CUD 同議價折扣、網絡、backup、Spanner multi-region 複製費、SQL Server licence、Data Boost。',
+          '點讀：同一個尺碼唔代表同一個處理能力，呢度比較嘅係「收費形狀」同底價。每月 730 小時；Firestore 每月當 30 日，未扣每日免費額度。Cloud SQL HA 將 vCPU、memory、SSD 都計兩份；AlloyDB storage 全 cluster 共用只計一份；Spanner node 價已包三個 replica。唔包括：CUD 同議價 discount、network、backup、Spanner multi-region replication 費、SQL Server licence、Data Boost。',
           'How to read it: the same T-shirt size is not the same capacity; this compares pricing shapes and floors. 730 hours per month; Firestore uses a 30-day month with the daily free quota not deducted. Cloud SQL HA doubles vCPU, memory and SSD; AlloyDB storage is shared by the cluster and billed once; the Spanner node price already includes three replicas. Excluded: CUDs and negotiated discounts, network, backups, Spanner multi-region replication charges, SQL Server licences, Data Boost.',
         )}
       </p>

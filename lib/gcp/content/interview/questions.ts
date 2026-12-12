@@ -12,7 +12,7 @@ export const chapter: Chapter = {
   minutes: 90,
   outcomes: [
     { zh: '任何一類題目都有一套推理次序，而唔係背答案', en: 'Have a reasoning order for every question type instead of memorised answers' },
-    { zh: '用英文喺九十秒內講完一個有結論、有理由、有取捨嘅答案', en: 'Deliver a conclusion, the reasons and the trade-off in ninety seconds of English' },
+    { zh: '用英文喺九十秒內講完一個有結論、有理由、有 trade-off 嘅答案', en: 'Deliver a conclusion, the reasons and the trade-off in ninety seconds of English' },
     { zh: '分得出強答案同弱答案嘅差別', en: 'Tell a strong answer from a weak one' },
   ],
   blocks: [

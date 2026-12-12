@@ -9,56 +9,56 @@ interface Dim { id: string; name: B; statements: B[]; blocker: B; engage: B }
 const DIMS: Dim[] = [
   { id: 'catalog', name: b('1 盤點同 catalog', '1 Inventory & catalog'),
     statements: [
-      b('重要嘅數據資產有清單：喺邊、邊個 owner、幾耐更新一次。', 'Important data assets are inventoried: where they are, who owns them, how often they refresh.'),
-      b('同一個題目（例如「客戶」）有一張公認嘅權威表，而唔係幾張副本。', 'Each subject (e.g. "customer") has one agreed authoritative table rather than several copies.'),
+      b('重要嘅 data 資產有清單：喺邊、邊個 owner、幾耐更新一次。', 'Important data assets are inventoried: where they are, who owns them, how often they refresh.'),
+      b('同一個題目（例如「客戶」）有一張公認嘅權威表，而唔係幾張 replica。', 'Each subject (e.g. "customer") has one agreed authoritative table rather than several copies.'),
     ],
-    blocker: b('冇人講得出邊張表先係啱。Agent 同新同事一樣，只可以靠估。', 'Nobody can say which table is the right one. The agent, like a new hire, can only guess.'),
-    engage: b('數據資產盤點 + Knowledge Catalog 落地（自動收集 metadata、定 owner、標記 certified 資產）', 'Data-estate discovery + Knowledge Catalog rollout (harvest metadata, assign owners, mark certified assets)') },
-  { id: 'quality', name: b('2 質素', '2 Quality'),
+    blocker: b('冇人講得出邊 張 table 先係啱。Agent 同新同事一樣，只可以靠估。', 'Nobody can say which table is the right one. The agent, like a new hire, can only guess.'),
+    engage: b('Data 資產盤點 + Knowledge Catalog 落地（自動收集 metadata、定 owner、標記 certified 資產）', 'Data-estate discovery + Knowledge Catalog rollout (harvest metadata, assign owners, mark certified assets)') },
+  { id: 'quality', name: b('2 quality', '2 Quality'),
     statements: [
-      b('關鍵表有自動化質素檢查（完整、唯一、及時），唔合格有人收到通知。', 'Key tables have automated quality checks (completeness, uniqueness, timeliness) and someone is alerted on failure.'),
-      b('客戶、產品等主數據已去重，跨系統有共同 key。', 'Master data such as customer and product is deduplicated, with a shared key across systems.'),
+      b('關鍵表有自動化 quality 檢查（完整、唯一、及時），唔合格有人收到通知。', 'Key tables have automated quality checks (completeness, uniqueness, timeliness) and someone is alerted on failure.'),
+      b('客戶、產品等主 data 已 dedup，跨系統有共同 key。', 'Master data such as customer and product is deduplicated, with a shared key across systems.'),
     ],
-    blocker: b('數據有重複、過期、對唔上。Agent 會好有信心咁答錯。', 'Data is duplicated, stale or unjoinable. The agent will be confidently wrong.'),
-    engage: b('數據質素規則同 pipeline 整治；主數據去重同 key 對齊', 'Data-quality rules and pipeline remediation; master-data deduplication and key alignment') },
-  { id: 'access', name: b('3 權限同管治', '3 Access & governance'),
+    blocker: b('Data 有重複、過期、對唔上。Agent 會好有信心咁答錯。', 'Data is duplicated, stale or unjoinable. The agent will be confidently wrong.'),
+    engage: b('Data quality 規則同 pipeline 整治；主 data dedup 同 key 對齊', 'Data-quality rules and pipeline remediation; master-data deduplication and key alignment') },
+  { id: 'access', name: b('3 permission 同 governance', '3 Access & governance'),
     statements: [
-      b('數據已分級（公開／內部／機密／PII），權限按角色管理，唔係逐個人批。', 'Data is classified (public / internal / confidential / PII) and access is role-based, not granted person by person.'),
-      b('文件庫嘅權限乾淨：冇大量「全公司可讀」嘅敏感文件。', 'Document permissions are clean: no large pool of sensitive files readable by the whole company.'),
+      b('Data 已分級（公開／內部／機密／PII），permission 按角色管理，唔係逐個人批。', 'Data is classified (public / internal / confidential / PII) and access is role-based, not granted person by person.'),
+      b('文件庫嘅 permission 乾淨：冇大量「全公司可讀」嘅敏感文件。', 'Document permissions are clean: no large pool of sensitive files readable by the whole company.'),
     ],
-    blocker: b('權限本身係亂嘅。Agent 一接上去，就將一直存在嘅過度分享變成一句 prompt 就問得出。', 'Permissions are already a mess. Connecting an agent turns long-standing oversharing into something one prompt can surface.'),
-    engage: b('數據分級、IAM 同 row／column 級權限設計；文件庫權限清理；敏感數據掃描', 'Classification, IAM and row/column-level policy design; document-permission clean-up; sensitive-data scanning') },
+    blocker: b('Permission 本身係亂嘅。Agent 一接上去，就將一直存在嘅過度分享變成一句 prompt 就問得出。', 'Permissions are already a mess. Connecting an agent turns long-standing oversharing into something one prompt can surface.'),
+    engage: b('Data 分級、IAM 同 row／column 級 permission 設計；文件庫 permission 清理；敏感 data scan', 'Classification, IAM and row/column-level policy design; document-permission clean-up; sensitive-data scanning') },
   { id: 'semantic', name: b('4 語意層', '4 Semantic layer'),
     statements: [
-      b('核心指標（收入、活躍客戶、流失）得一個定義，寫喺 code 或者語意模型入面，唔係各部門各自一條 SQL。', 'Core metrics (revenue, active customer, churn) have one definition held in code or a semantic model, not one SQL per department.'),
-      b('表同欄位有業務描述同 glossary，新人唔使問人都睇得明。', 'Tables and columns carry business descriptions and a glossary a newcomer can read without asking.'),
+      b('核心 metric （收入、活躍客戶、流失）得一個定義，寫喺 code 或者語意 model 入面，唔係各部門各自一條 SQL。', 'Core metrics (revenue, active customer, churn) have one definition held in code or a semantic model, not one SQL per department.'),
+      b('表同 column 有業務描述同 glossary，新人唔使問人都睇得明。', 'Tables and columns carry business descriptions and a glossary a newcomer can read without asking.'),
     ],
     blocker: b('「收入」有三個定義。NL2SQL 每次都可能答到唔同嘅數，CFO 一次就唔再信。', '"Revenue" has three definitions. NL2SQL may return a different number each time, and the CFO stops trusting it after once.'),
-    engage: b('語意層建設（LookML／BigQuery 語意模型、business glossary、verified queries）', 'Semantic-layer build (LookML / BigQuery semantic models, business glossary, verified queries)') },
-  { id: 'retrieval', name: b('5 檢索', '5 Retrieval'),
+    engage: b('語意層建設（LookML／BigQuery 語意 model、business glossary、verified queries）', 'Semantic-layer build (LookML / BigQuery semantic models, business glossary, verified queries)') },
+  { id: 'retrieval', name: b('5 retrieval', '5 Retrieval'),
     statements: [
-      b('非結構化內容（合約、政策、SOP）有可搜尋嘅 index，會跟源頭更新，而且尊重原有權限。', 'Unstructured content (contracts, policies, SOPs) has a searchable index that follows the source and respects source permissions.'),
+      b('Unstructured 內容（contract、policy、SOP）有可搜尋嘅 index，會跟源頭更新，而且尊重原有 permission。', 'Unstructured content (contracts, policies, SOPs) has a searchable index that follows the source and respects source permissions.'),
     ],
     blocker: b('知識仲鎖喺 PDF 同 share drive。Agent 只識答公開知識，唔識答你公司嘅事。', 'Knowledge is still locked in PDFs and shared drives. The agent can answer public knowledge, not your company\'s.'),
-    engage: b('企業檢索落地（Agent Search／Gemini Enterprise connector、ACL 同步、解析同評估集）', 'Enterprise retrieval rollout (Agent Search / Gemini Enterprise connectors, ACL sync, parsing and an evaluation set)') },
+    engage: b('企業 retrieval 落地（Agent Search／Gemini Enterprise connector、ACL 同步、解析同評估集）', 'Enterprise retrieval rollout (Agent Search / Gemini Enterprise connectors, ACL sync, parsing and an evaluation set)') },
   { id: 'actions', name: b('6 有動作嘅 agent', '6 Agents with actions'),
     statements: [
-      b('關鍵系統（CRM、ERP、核心系統）有穩定、有文件、有權限控制嘅 API，寫入動作有審計紀錄同批准流程。', 'Key systems (CRM, ERP, core) expose stable, documented, access-controlled APIs, and write actions have audit logs and an approval flow.'),
+      b('關鍵系統（CRM、ERP、核心系統）有穩定、有文件、有 permission 控制嘅 API，寫入動作有 audit 紀錄同批准流程。', 'Key systems (CRM, ERP, core) expose stable, documented, access-controlled APIs, and write actions have audit logs and an approval flow.'),
     ],
-    blocker: b('系統冇安全嘅寫入口。Agent 只可以講，唔可以做。', 'Systems have no safe way to be written to. The agent can talk but not act.'),
-    engage: b('API 化同 agent 接入層（Apigee、MCP server、Agent Gateway 政策、人手批准流程）', 'API enablement and the agent access layer (Apigee, MCP servers, Agent Gateway policy, human-approval flows)') },
+    blocker: b('系統冇 security 嘅寫入口。Agent 只可以講，唔可以做。', 'Systems have no safe way to be written to. The agent can talk but not act.'),
+    engage: b('API 化同 agent 接入層（Apigee、MCP server、Agent Gateway policy、人手批准流程）', 'API enablement and the agent access layer (Apigee, MCP servers, Agent Gateway policy, human-approval flows)') },
 ];
 
 const SCALE: B[] = [b('0 冇', '0 No'), b('1 零星', '1 Patchy'), b('2 大部分', '2 Mostly'), b('3 有而且有人維護', '3 Yes, and maintained')];
 
 /* Use cases realistic once every rung up to that level scores >= 50%. */
 const REALISTIC: B[] = [
-  b('公開知識同個人生產力：寫作、總結、寫 code、翻譯。唔接內部數據。', 'Public knowledge and personal productivity: writing, summarising, coding, translation. No internal data.'),
-  b('喺人手揀定嘅少量文件上面做問答（例如一份合約、一個 notebook）。', 'Q&A over a small hand-picked set of documents (one contract, one notebook).'),
-  b('喺一個整理好嘅數據域上面做 agent 輔助分析，答案要人覆核。', 'Agent-assisted analysis over one cleaned-up data domain, with a human checking answers.'),
-  b('內部 copilot 可以接真實數據同文件，因為權限已經信得過。', 'Internal copilots connected to real data and documents, because permissions can now be trusted.'),
-  b('俾業務用戶自助問數（conversational analytics）：同一條問題，次次同一個答案。', 'Self-service numbers for business users (conversational analytics): the same question gets the same answer every time.'),
-  b('跨結構化同非結構化數據嘅 grounded 助手，有引用，可以面向客戶。', 'Grounded assistants across structured and unstructured data, with citations, fit for customers.'),
+  b('公開知識同個人生產力：寫作、總結、寫 code、翻譯。唔接內部 data。', 'Public knowledge and personal productivity: writing, summarising, coding, translation. No internal data.'),
+  b('喺人手揀定嘅少量文件上面做問答（例如一份 contract、一個 notebook）。', 'Q&A over a small hand-picked set of documents (one contract, one notebook).'),
+  b('喺一個整理好嘅 data 域上面做 agent 輔助分析，答案要人覆核。', 'Agent-assisted analysis over one cleaned-up data domain, with a human checking answers.'),
+  b('內部 copilot 可以接真實 data 同文件，因為 permission 已經信得過。', 'Internal copilots connected to real data and documents, because permissions can now be trusted.'),
+  b('俾業務 user 自助問數（conversational analytics）：同一條問題，次次同一個答案。', 'Self-service numbers for business users (conversational analytics): the same question gets the same answer every time.'),
+  b('跨 structured 同 unstructured data 嘅 grounded 助手，有引用，可以面向客戶。', 'Grounded assistants across structured and unstructured data, with citations, fit for customers.'),
   b('有寫入動作嘅 agent：退款、開單、更新紀錄，按風險設人手批准。', 'Agents that act: refunds, tickets, record updates, with risk-based human approval.'),
 ];
 
@@ -90,13 +90,13 @@ export function Readiness() {
   return (
     <Panel>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Eyebrow>{z('數據就緒度自評（10 條）', 'Data-readiness self-assessment (10 statements)')}</Eyebrow>
+        <Eyebrow>{z('Data 就緒度自評（10 條）', 'Data-readiness self-assessment (10 statements)')}</Eyebrow>
         <SimBadge>{z('示意啟發式 · 唔係 Google 官方評估', 'Illustrative heuristic · not an official Google assessment')}</SimBadge>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-2 text-[12.5px] text-fg3">
         <span>{z('試吓典型情況：', 'Try a typical profile:')}</span>
-        <Button size="sm" onClick={() => preset([1, 0, 1, 0, 1, 1, 0, 1, 0, 0])}>{z('傳統企業，數據散晒', 'Legacy enterprise, scattered data')}</Button>
-        <Button size="sm" onClick={() => preset([3, 2, 2, 2, 2, 1, 1, 1, 1, 1])}>{z('有數據倉，冇語意層', 'Has a warehouse, no semantic layer')}</Button>
+        <Button size="sm" onClick={() => preset([1, 0, 1, 0, 1, 1, 0, 1, 0, 0])}>{z('傳統企業，data 散晒', 'Legacy enterprise, scattered data')}</Button>
+        <Button size="sm" onClick={() => preset([3, 2, 2, 2, 2, 1, 1, 1, 1, 1])}>{z('有 data warehouse，冇語意層', 'Has a warehouse, no semantic layer')}</Button>
         <Button size="sm" onClick={() => preset([3, 3, 3, 2, 3, 2, 3, 2, 2, 2])}>{z('數碼原生公司', 'Digital native')}</Button>
         <Button size="sm" variant="ghost" onClick={() => setAns({})}>{z('清除', 'Clear')}</Button>
       </div>

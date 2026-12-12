@@ -56,8 +56,8 @@ export function Dashboard({ recs = false }: { recs?: boolean }) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-[15px] font-semibold text-fg">{L('APAC partner 績效儀表板', 'APAC partner performance dashboard')}</div>
-        <SimBadge>{L('模擬 · 全部虛構數據 · 唔係任何真實 scorecard', 'Simulated · entirely fictional data · not any real scorecard')}</SimBadge>
+        <div className="text-[15px] font-semibold text-fg">{L('APAC partner 績效 dashboard', 'APAC partner performance dashboard')}</div>
+        <SimBadge>{L('模擬 · 全部虛構 data · 唔係任何真實 scorecard', 'Simulated · entirely fictional data · not any real scorecard')}</SimBadge>
       </div>
 
       {/* filters: one row above everything they scope */}
@@ -75,24 +75,24 @@ export function Dashboard({ recs = false }: { recs?: boolean }) {
 
       {/* KPI tiles */}
       <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4">
-        <Tile label="Consumption" value={f.usd(now.consumption)} d={d(now.consumption, prev?.consumption)} sub={L('期內 partner 相關用量', 'Partner-attached usage in the period')} />
+        <Tile label="Consumption" value={f.usd(now.consumption)} d={d(now.consumption, prev?.consumption)} sub={L('期內 partner 相關 usage', 'Partner-attached usage in the period')} />
         <Tile label={L('Pipeline（sourced + influenced）', 'Pipeline (sourced + influenced)')} value={f.usd(now.pipeline)} d={d(now.pipeline, prev?.pipeline)}
           sub={`${f.pct(ratio(now.sourced, now.pipeline))} sourced · ${f.pct(ratio(now.influenced, now.pipeline))} influenced`} />
         <Tile label="Sourced pipeline" value={f.usd(now.sourced)} d={d(now.sourced, prev?.sourced)}
           sub={<>Influenced {f.usd(now.influenced)} {prev && <Delta value={delta(now.influenced, prev.influenced)} text={f.signedPct(delta(now.influenced, prev.influenced))} good="none" />}</>} />
         <Tile label={L('Production go-live', 'Production go-lives')} value={f.num(now.goLives)} d={d(now.goLives, prev?.goLives)} sub={L(`${now.pilots} 個 pilot、${now.workshops} 場 workshop`, `${now.pilots} pilots, ${now.workshops} workshops`)} />
         <Tile label="Pilot → production" value={f.pct(p2p)} d={prev ? <Delta value={p2p - p2pPrev} text={f.signedPts(p2p - p2pPrev)} /> : undefined} sub={`${now.goLives} / ${now.pilots}`} />
-        <Tile label={L('資助投入', 'Funded investment')} value={f.usd(now.invest)} d={d(now.invest, prev?.invest, 'none')} sub={L(`每個 go-live ${f.usd(ratio(now.invest, now.goLives))}`, `${f.usd(ratio(now.invest, now.goLives))} per go-live`)} />
+        <Tile label={L('Funding 投入', 'Funded investment')} value={f.usd(now.invest)} d={d(now.invest, prev?.invest, 'none')} sub={L(`每個 go-live ${f.usd(ratio(now.invest, now.goLives))}`, `${f.usd(ratio(now.invest, now.goLives))} per go-live`)} />
         <Tile label={L('認證人數（期末）', 'Certified headcount (period end)')} value={f.num(cap.certified)} d={d(cap.certified, capPrev?.certified)} sub={L(`Bench ${cap.bench} 人`, `Bench ${cap.bench}`)} />
         <Tile label={L('CSAT（按問卷數加權）', 'CSAT (response-weighted)')} value={f.num(cap.csat, 2)} d={capPrev ? <Delta value={cap.csat - capPrev.csat} text={`${Math.abs(cap.csat - capPrev.csat) < 0.005 ? '' : cap.csat > capPrev.csat ? '+' : '−'}${Math.abs(cap.csat - capPrev.csat).toFixed(2)}`} /> : undefined}
           sub={L(`${cap.csatN} 份問卷 · deal reg 回覆 ${f.num(cap.regHours)} 小時`, `${cap.csatN} responses · deal-reg response ${f.num(cap.regHours)}h`)} />
       </div>
-      {filters.industry !== 'ALL' && <p className="text-[11.5px] text-fg3">{L('留意：認證人數、bench、回覆時間同 CSAT 係按 partner × 市場記錄，唔分行業，所以行業篩選對呢幾項冇影響。', 'Note: certified headcount, bench, response time and CSAT are recorded per partner × market, not per industry, so the industry filter does not change them.')}</p>}
+      {filters.industry !== 'ALL' && <p className="text-[11.5px] text-fg3">{L('留意：認證人數、bench、回覆時間同 CSAT 係按 partner × 市場記錄，唔分行業，所以行業 filter 對呢幾項冇影響。', 'Note: certified headcount, bench, response time and CSAT are recorded per partner × market, not per industry, so the industry filter does not change them.')}</p>}
 
       {/* data notes: the change log a governed scorecard carries */}
       <div className="rounded-xl border border-rule bg-canvas p-3.5">
-        <div className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold text-fg"><FileText className="h-3.5 w-3.5 text-fg3" />{L('數據備註（change log）', 'Data notes (change log)')} <span className="font-normal text-fg3">· {notes.length}</span></div>
-        {notes.length === 0 ? <p className="text-[12.5px] text-fg3">{L('呢個篩選範圍冇備註。', 'No notes apply to this selection.')}</p> : (
+        <div className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold text-fg"><FileText className="h-3.5 w-3.5 text-fg3" />{L('Data 備註（change log）', 'Data notes (change log)')} <span className="font-normal text-fg3">· {notes.length}</span></div>
+        {notes.length === 0 ? <p className="text-[12.5px] text-fg3">{L('呢個 filter 範圍冇備註。', 'No notes apply to this selection.')}</p> : (
           <ul className="grid gap-2 md:grid-cols-2">
             {notes.map((n) => (
               <li key={n.id} className="rounded-lg bg-panel px-3 py-2 text-[12.5px] leading-[1.6] text-fg2">
@@ -117,13 +117,13 @@ export function Dashboard({ recs = false }: { recs?: boolean }) {
 
       <Disclosure summary={L('呢啲數字點嚟？（生成規則）', 'Where do these numbers come from? (generation rules)')}>
         <div className="space-y-2 text-[13px] leading-[1.7] text-fg2">
-          <p>{L('全部數據喺瀏覽器入面用固定種子嘅偽隨機數生成，每次開都一樣。12 間虛構 partner × 7 個市場 × 4 個行業 × 6 季。', 'All data is generated in the browser from a fixed-seed pseudo-random generator, so it is identical on every load: 12 fictional partners × 7 markets × 4 industries × 6 quarters.')}</p>
+          <p>{L('全部 data 喺瀏覽器入面用固定種子嘅偽隨機數生成，每次開都一樣。12 間虛構 partner × 7 個市場 × 4 個行業 × 6 季。', 'All data is generated in the browser from a fixed-seed pseudo-random generator, so it is identical on every load: 12 fictional partners × 7 markets × 4 industries × 6 quarters.')}</p>
           <p className="gc-mono text-[12px] leading-[1.7] text-fg3">
             workshops = qualified × rate(type) · pilots = workshops × w2p(tenure) · go-lives = pilots × p2p(industry, partner)<br />
             pipeline = qualified × deal size(type, industry) · investment = workshops × unit + pilots × unit<br />
             consumption[q] = consumption[q−1] × (1 − 1.2%) + go-lives[q−1] × ramp(type, industry)
           </p>
-          <p>{L('之後再加幾件「事件」（定義改動、一單大 deal、一個延期上線、新 partner 加入、一間 partner 冇晒 bench），全部寫咗喺數據備註度。指導調查嘅答案就係由呢啲事件嚟。', 'A handful of "events" are then applied (a definition change, one mega-deal, one slipped go-live, new partners joining, one partner running out of bench), each written up in the data notes. The guided investigations get their answers from these events.')}</p>
+          <p>{L('之後再加幾件「event」（定義改動、一單大 deal、一個延期 go-live、新 partner 加入、一間 partner 冇晒 bench），全部寫咗喺 data 備註度。指導調查嘅答案就係由呢啲 event 嚟。', 'A handful of "events" are then applied (a definition change, one mega-deal, one slipped go-live, new partners joining, one partner running out of bench), each written up in the data notes. The guided investigations get their answers from these events.')}</p>
         </div>
       </Disclosure>
 

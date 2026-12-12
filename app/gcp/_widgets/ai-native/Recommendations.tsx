@@ -45,7 +45,7 @@ export function Recommendations({ embedded = false }: { embedded?: boolean }) {
         <SimBadge>{L('模擬 agent 輸出 · 冇 call 任何 model', 'Simulated agent output · no model is called')}</SimBadge>
       </div>
       <p className="mt-1.5 max-w-[80ch] text-[12.5px] leading-[1.65] text-fg3">
-        {L('以下五個建議係用寫死嘅規則喺同一份虛構數據（全部市場、六季）上面計出嚟，每個都寫明用咗邊條規則。你嘅工作：逐項做五個檢查，然後自己落判斷，再睇答案。',
+        {L('以下五個建議係用寫死嘅規則喺同一份虛構 data （全部市場、六季）上面計出嚟，每個都寫明用咗邊條規則。你嘅工作：逐項做五個檢查，然後自己落判斷，再睇答案。',
           'The five recommendations below are computed by fixed rules over the same fictional dataset (all markets, six quarters), and each one states the rule that produced it. Your job: work through the five checks, commit to a verdict, then see the answer.')}
       </p>
 
@@ -104,7 +104,7 @@ export function Recommendations({ embedded = false }: { embedded?: boolean }) {
                       </span>
                       {open ? <span className={cx('shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold', F.cls)}>{L(F)}</span> : <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-fg4" />}
                     </button>
-                    {open && <div className="gc-fade border-t border-rule2 px-3 py-2.5 pl-[38px] text-[13px] leading-[1.7] text-fg2"><span className="mr-1.5 text-[11px] font-semibold text-fg3">{L('數據顯示：', 'What the data shows:')}</span>{L(c.finding)}</div>}
+                    {open && <div className="gc-fade border-t border-rule2 px-3 py-2.5 pl-[38px] text-[13px] leading-[1.7] text-fg2"><span className="mr-1.5 text-[11px] font-semibold text-fg3">{L('Data 顯示：', 'What the data shows:')}</span>{L(c.finding)}</div>}
                   </div>
                 );
               })}

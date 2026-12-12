@@ -26,7 +26,7 @@ const partner: InterviewQ[] = [
 4. Keep a deliberate minority bet (for example an AI-native boutique) so the portfolio is not only incumbents.
 5. Set a review date and the evidence that moves a partner up or down.`,
       zh: `1. 先講清楚成果：上到 production 嘅 workload 同隨之而來嘅 consumption，唔係 partner 數目或者 badge。
-2. 每間 partner 用三樣可以查證嘅嘢評分：**capacity**（最近真係交付過、人喺當地）、**access**（喺你嘅 whitespace 入面已經有嘅客同合約）、**commitment**（有名有姓、揹住數嘅負責人，自己出錢請咗人）。
+2. 每間 partner 用三樣可以查證嘅嘢評分：**capacity**（最近真係 delivery 過、人喺當地）、**access**（喺你嘅 whitespace 入面已經有嘅客同 contract）、**commitment**（有名有姓、揹住數嘅負責人，自己出錢請咗人）。
 3. 分三層：少數幾間做 joint plan，中層俾一個 programme play，長尾自助。
 4. 刻意留少量另類注碼（例如 AI-native boutique），唔好成個組合得返現有大行。
 5. 定好幾時檢討，同埋咩證據會令 partner 升級或者降級。`,
@@ -39,7 +39,7 @@ Having run an SI, I know the third test is the tell. A partner who has put three
 In practice that gives me three groups. Five to eight partners get a joint plan and a monthly meeting with their leadership. A middle group gets one clear play and the standard programmes. The tail is self-service. I'd also keep one or two bets on AI-native boutiques on purpose. The tier thresholds reported in the trade press this year favour large firms, but in data and AI a small senior team is often the one that gets a pilot into production.
 
 Then I re-cut the list every two quarters on workloads that went live, not pipeline that was promised.`,
-      zh: `我會睇下一個鐘嘅時間或者下一蚊資金，放喺邊度可以帶嚟最多 production consumption，用三個可以查證嘅測試去排。第一係真嘅 capacity：過去十二個月真係交付過、人喺當地嘅認證工程師，唔係一張寫滿 badge 數目嘅 slide。第二係 access：喺我想打開嘅客入面，佢哋有冇現成關係或者已簽嘅 master agreement。第三係 commitment：Google Cloud 喺佢哋 P&L 入面係咪有一行、有人負責。
+      zh: `我會睇下一個鐘嘅時間或者下一蚊資金，放喺邊度可以帶嚟最多 production consumption，用三個可以查證嘅測試去排。第一係真嘅 capacity：過去十二個月真係 delivery 過、人喺當地嘅認證工程師，唔係一張寫滿 badge 數目嘅 slide。第二係 access：喺我想打開嘅客入面，佢哋有冇現成關係或者已簽嘅 master agreement。第三係 commitment：Google Cloud 喺佢哋 P&L 入面係咪有一行、有人負責。
 
 我自己做過 SI，知道第三個測試最能夠睇穿。一間自己出錢擺三個工程師喺 bench 嘅 partner，同一間話「你俾咗 funding 我哋先請人」嘅 partner，行為完全唔同。
 
@@ -51,12 +51,12 @@ Then I re-cut the list every two quarters on workloads that went live, not pipel
       en: `I would focus on our most strategic partners, the big global names, because they have the most reach and the strongest brands. I'd build win-win relationships with their leadership, align on a joint business plan and make sure we give them the support they need to grow with us. Over time the best partners will naturally rise to the top.`,
       why: {
         en: `No criteria, no trade-off and no numbers: "strategic" is asserted, not tested. It equates size with value, which is exactly the bias the question probes. The interviewer concludes the candidate would spread resources by relationship and could not defend an allocation to a VP.`,
-        zh: `冇準則、冇取捨、冇數字：「strategic」只係講出嚟，冇驗證過。將規模等同價值，正正係呢條題目要試嘅偏見。面試官會覺得呢個人會按交情派資源，喺 VP 面前講唔出點解咁分。`,
+        zh: `冇準則、冇 trade-off、冇數字：「strategic」只係講出嚟，冇驗證過。將規模等同價值，正正係呢條題目要試嘅偏見。面試官會覺得呢個人會按交情派資源，喺 VP 面前講唔出點解咁分。`,
       },
     },
     followups: [
-      { en: `A Diamond-tier GSI's regional head complains that you are giving attention to a twenty-person boutique. What do you say?`, zh: `一間 Diamond 級 GSI 嘅區域主管投訴你將注意力放喺一間得廿人嘅 boutique 度。你點答？` },
-      { en: `Which single data point would make you move a partner out of your top group?`, zh: `邊一個數據會令你將一間 partner 踢出頭嗰組？` },
+      { en: `A Diamond-tier GSI's regional head complains that you are giving attention to a twenty-person boutique. What do you say?`, zh: `一間 Diamond 級 GSI 嘅 region 主管投訴你將注意力放喺一間得廿人嘅 boutique 度。你點答？` },
+      { en: `Which single data point would make you move a partner out of your top group?`, zh: `邊一個 data 會令你將一間 partner 踢出頭嗰組？` },
       { en: `How would your criteria differ between Hong Kong and Indonesia?`, zh: `你嘅準則喺香港同印尼會有咩唔同？` },
       { en: `How do you verify "capacity" when every partner's deck says they have a hundred certified engineers?`, zh: `個個 partner 份 deck 都話有一百個認證工程師，你點查證「capacity」？` },
     ],
@@ -66,7 +66,7 @@ Then I re-cut the list every two quarters on workloads that went live, not pipel
     cat: 'partner',
     q: {
       en: `GSI, regional SI or AI-native boutique: how do you decide which one to bring into a given deal?`,
-      zh: `GSI、區域 SI 定係 AI-native boutique：一單 deal 你點決定帶邊個入場？`,
+      zh: `GSI、region SI 定係 AI-native boutique：一單 deal 你點決定帶邊個入場？`,
     },
     assessing: {
       en: `Whether you understand that the three partner types have different business models and different things they are good at, and whether you match them to the deal's actual constraint instead of having a favourite. A senior answer also covers combining them and the cost of doing so.`,
@@ -78,9 +78,9 @@ Then I re-cut the list every two quarters on workloads that went live, not pipel
 3. Check the customer's constraints: procurement rules, regulator, language, an existing preferred vendor.
 4. Decide on one accountable prime; add a second partner only for a named gap.
 5. State the risk of your choice and how you will see it early.`,
-      zh: `1. 問單 deal 缺乜：高層 access、合約渠道、行業流程知識、工程深度、速度，定係人手規模。
+      zh: `1. 問單 deal 缺乜：高層 access、contract 渠道、行業流程知識、工程深度、速度，定係人手規模。
 2. 將每類 partner 對應佢提供到乜、代價係乜（動員時間、價錢、中立性、關鍵人物風險）。
-3. 睇客嘅限制：採購規則、監管、語言、現有 preferred vendor。
+3. 睇客嘅限制：procurement 規則、監管、語言、現有 preferred vendor。
 4. 定一個負全責嘅 prime；有講得出嘅缺口先加第二間。
 5. 講明你個選擇嘅風險，同點樣及早見到。`,
     },
@@ -98,17 +98,17 @@ So quite often the real answer is a pairing: the boutique builds the first use c
 
 如果缺嘅係高層 access，而且要跨幾個國家改業務流程，咁就係 GSI 嘅範圍。佢哋有 C-suite 關係，亦擺得出二百人做 rollout。代價係佢哋天生 multi-cloud、動員慢，而中型 deal 未必攞到佢哋最好嘅人。
 
-如果限制係本地因素，即係監管、語言或者現有 vendor 合約，通常區域 SI 先啱。我會舉嘅公開例子係越南 BIDV：Cloud Ace 起個 analytics 平台，Google 嘅客戶故事話原定十二個月，七個月就交付。
+如果限制係本地因素，即係監管、語言或者現有 vendor contract，通常 region SI 先啱。我會舉嘅公開例子係越南 BIDV：Cloud Ace 起個 analytics platform，Google 嘅客戶故事話原定十二個月，七個月就 delivery。
 
 如果限制係「呢度冇人真係將 agent 放過上 production」，我就要 AI-native boutique：五個資深嘅人，自己起、自己營運。佢哋通常做唔到嘅，係單獨通過銀行嘅 vendor onboarding，或者 scale。
 
-所以好多時真正答案係配搭：boutique 喺一間已經有合約嘅公司名下做第一個 use case。以我經營 SI 嘅角度，呢種安排要行得通，就要有一方清楚負全責，而且 margin 點分要喺 pitch 之前講好，唔係贏咗先講。`,
+所以好多時真正答案係配搭：boutique 喺一間已經有 contract 嘅公司名下做第一個 use case。以我經營 SI 嘅角度，呢種安排要行得通，就要有一方清楚負全責，而且 margin 點分要喺 pitch 之前講好，唔係贏咗先講。`,
     },
     weak: {
       en: `For large enterprise deals I would always bring a GSI because customers trust the big brands and they have the scale. Boutiques are good for smaller customers and proofs of concept. Regional SIs sit somewhere in the middle. Ultimately I'd pick whichever partner has the best relationship with us and is most motivated to win.`,
       why: {
         en: `It sorts partners by customer size, not by what the deal needs, and it chooses by the vendor's convenience ("best relationship with us"). No mention of contracts, mobilisation time, neutrality or combining partners. The interviewer hears someone who has not watched a GSI staff a mid-sized deal with a junior team.`,
-        zh: `按客嘅大細分 partner，而唔係按單 deal 需要乜；又用 vendor 自己方便（「同我哋關係最好」）嚟揀。完全冇提合約、動員時間、中立性或者組合 partner。面試官會覺得呢個人未見過 GSI 派一隊 junior 去做中型 deal。`,
+        zh: `按客嘅大細分 partner，而唔係按單 deal 需要乜；又用 vendor 自己方便（「同我哋關係最好」）嚟揀。完全冇提 contract、動員時間、中立性或者組合 partner。面試官會覺得呢個人未見過 GSI 派一隊 junior 去做中型 deal。`,
       },
     },
     followups: [
@@ -126,7 +126,7 @@ So quite often the real answer is a pairing: the boutique builds the first use c
     },
     assessing: {
       en: `Partner unit economics, which the job description names directly. The interviewer checks that you can do the arithmetic (resale margin, services margin, utilisation) and then draw a management consequence from it, instead of treating partners as a free sales channel.`,
-      zh: `Partner 單位經濟學，JD 直接點名。面試官要睇你識唔識計數（resale margin、services margin、utilisation），再由條數推出管理上嘅結論，而唔係當 partner 係免費銷售渠道。`,
+      zh: `Partner 單位 economics，JD 直接點名。面試官要睇你識唔識計數（resale margin、services margin、utilisation），再由條數推出管理上嘅結論，而唔係當 partner 係免費 sales 渠道。`,
     },
     framework: {
       en: `1. List the revenue lines: resale, project services, managed services, own IP, vendor funding and rebates.
@@ -146,24 +146,24 @@ So quite often the real answer is a pairing: the boutique builds the first use c
 That means the number that decides whether a partner makes money is utilisation. The SPI benchmark published this year put average billable utilisation at about 66 percent for 2025, the lowest it has recorded, with average EBITDA just under 10 percent. So a typical services firm has very little room for people sitting idle. Google quotes a 2025 Canalys study of up to seven dollars of partner revenue per dollar of cloud spend. I'd treat that as a ceiling: Google commissioned it, and it covers a partner doing the full lifecycle over three years.
 
 What it means for how I manage them: when I ask a partner for a free workshop or a pilot team, I'm asking them to spend bench. So I owe them three things: pipeline they can plan staffing against, a short path from interest to signed SOW, and a view of the follow-on work. One more detail: Google's Marketplace documentation excludes professional services from commit drawdown, so the partner's fee usually comes from a different customer budget than the cloud commit. I'd rather know that in week one than in procurement.`,
-      zh: `主要靠人，唔係靠張 cloud 單。Resell 個平台好薄：扣咗客嘅折扣之後通常係單位數至十零個百分點，單越大越薄。值得做係因為 partner 攞到 billing 關係。利潤喺 services，做得好嘅項目 delivery margin 通常有三成至四成半，之後仲有 managed services。
+      zh: `主要靠人，唔係靠張 cloud 單。Resell 個 platform 好薄：扣咗客嘅 discount 之後通常係單位數至十零個百分點，單越大越薄。值得做係因為 partner 攞到 billing 關係。利潤喺 services，做得好嘅項目 delivery margin 通常有三成至四成半，之後仲有 managed services。
 
 即係話，決定 partner 賺唔賺錢嘅數字係 utilisation。今年出嘅 SPI benchmark 話 2025 年平均 billable utilisation 大約 66%，係有紀錄以來最低，平均 EBITDA 唔夠 10%。所以一般 services 公司好難容得下人坐喺度冇嘢做。Google 引用過 Canalys 2025 年一份研究，話每一蚊 cloud 消費最多帶嚟七蚊 partner 收入。我會當佢係上限：份研究係 Google 委託做嘅，而且講緊做足成個 lifecycle、為期三年嘅 partner。
 
-對管理嘅啟示：我叫 partner 免費做 workshop 或者擺隊人做 pilot，其實係叫佢燒 bench。所以我欠佢三樣嘢：可以用嚟排人手嘅 pipeline、由有興趣到簽 SOW 嘅短路徑，同埋後續工作嘅能見度。仲有一個細節：Google 嘅 Marketplace 文件講明 professional services 唔計入 commit drawdown，所以 partner 嘅收費通常嚟自客嘅另一個 budget，唔係 cloud commit。呢樣嘢我寧願第一個星期知，好過去到採購先知。`,
+對管理嘅啟示：我叫 partner 免費做 workshop 或者擺隊人做 pilot，其實係叫佢燒 bench。所以我欠佢三樣嘢：可以用嚟排人手嘅 pipeline、由有興趣到簽 SOW 嘅短路徑，同埋後續工作嘅能見度。仲有一個細節：Google 嘅 Marketplace 文件講明 professional services 唔計入 commit drawdown，所以 partner 嘅收費通常嚟自客嘅另一個 budget，唔係 cloud commit。呢樣嘢我寧願第一個星期知，好過去到 procurement 先知。`,
     },
     weak: {
       en: `Partners make money by reselling Google Cloud and getting a margin on the consumption, plus they get incentives and rebates from Google. So the more the customer consumes, the more the partner earns, which means our interests are fully aligned. My job is to help them sell more cloud so that we both grow.`,
       why: {
         en: `It gets the economics backwards: resale is the thin line and services is where profit sits, so interests are not automatically aligned. Nothing on utilisation or bench. The interviewer concludes the candidate has not seen a partner P&L, which is fatal for a role defined by partner unit economics.`,
-        zh: `成盤數倒轉咗：resale 係最薄嗰條線，利潤喺 services，所以雙方利益唔係自動一致。完全冇提 utilisation 或者 bench。面試官會斷定呢個人未睇過 partner 嘅 P&L，對一個以 partner 單位經濟學為核心嘅職位係致命傷。`,
+        zh: `成盤數倒轉咗：resale 係最薄嗰條線，利潤喺 services，所以雙方利益唔係自動一致。完全冇提 utilisation 或者 bench。面試官會斷定呢個人未睇過 partner 嘅 P&L，對一個以 partner 單位 economics 為核心嘅職位係致命傷。`,
       },
     },
     followups: [
       { en: `If utilisation is the key number, why would a partner ever agree to do an unfunded proof of concept?`, zh: `如果 utilisation 係關鍵數字，partner 點解仲肯做冇 funding 嘅 POC？` },
       { en: `How does the picture change for a partner that only does services and never resells?`, zh: `如果 partner 淨係做 services、完全唔 resell，成幅圖有咩唔同？` },
       { en: `You quoted a seven-to-one multiplier. Would you use that number with a partner's CFO?`, zh: `你提到七比一個 multiplier。你會唔會喺 partner 個 CFO 面前用呢個數？` },
-      { en: `Where does a partner's own IP, such as a packaged agent on the Marketplace, fit in this model?`, zh: `Partner 自家 IP，例如上咗 Marketplace 嘅 agent，喺呢個模型邊度？` },
+      { en: `Where does a partner's own IP, such as a packaged agent on the Marketplace, fit in this model?`, zh: `Partner 自家 IP，例如上咗 Marketplace 嘅 agent，喺呢個 model 邊度？` },
     ],
   },
   {
@@ -175,7 +175,7 @@ What it means for how I manage them: when I ask a partner for a free workshop or
     },
     assessing: {
       en: `"Billable vs fixed-price outcome margins" is a phrase from the job description. The interviewer checks that you understand who carries delivery risk under each model, why AI breaks hours-based pricing, and what a platform vendor should do when its partners take on more risk.`,
-      zh: `「Billable vs fixed-price outcome margins」係 JD 原文。面試官要睇你明唔明每種模式邊個揹交付風險、點解 AI 會打爛按鐘收費，同埋 partner 揹多咗風險嗰陣平台 vendor 應該做乜。`,
+      zh: `「Billable vs fixed-price outcome margins」係 JD 原文。面試官要睇你明唔明每種模式邊個揹 delivery 風險、點解 AI 會打爛按鐘收費，同埋 partner 揹多咗風險嗰陣 platform vendor 應該做乜。`,
     },
     framework: {
       en: `1. Define each model by **who carries the risk**: time and materials (customer), fixed price (partner on effort), outcome (partner on result).
@@ -195,11 +195,11 @@ What it means for how I manage them: when I ask a partner for a free workshop or
 AI is shifting the mix because it attacks the unit. If an agent-assisted team does the job in sixty percent of the hours, a partner billing by the hour has just cut its own revenue. Under a fixed price it keeps that gain. You can see the direction publicly: Globant reported about 20 million dollars of annual recurring revenue from subscription AI pods for 2025, and Bain has written that it expects renewal pricing to compress by more than the usual 20 to 30 percent.
 
 From pricing fixed work as an SI, I know the engineering is rarely what hurts. It's the customer's data not being ready and nobody having agreed the baseline. [Use your own example of a fixed-price project here.] So with partners moving to fixed and outcome pricing, my job is to take platform uncertainty off the table before they sign: a scoped use case, a data-readiness check, and a clear estimate of run cost.`,
-      zh: `分別在於邊個揹風險。Time and materials 係 partner 按鐘收錢、客揹超支，margin 穩定，但封頂喺收費減成本。Fixed price 就係 partner 揹超支；按行規，估得準可以多五至十五個百分點 margin，估錯就可以變負數。Outcome pricing 再行前一步：partner 按結果收錢，而個結果有部分要睇客嘅數據同採用情況。
+      zh: `分別在於邊個揹風險。Time and materials 係 partner 按鐘收錢、客揹超支，margin 穩定，但封頂喺收費減成本。Fixed price 就係 partner 揹超支；按行規，估得準可以多五至十五個百分點 margin，估錯就可以變負數。Outcome pricing 再行前一步：partner 按結果收錢，而個結果有部分要睇客嘅 data 同採用情況。
 
-AI 改變個比例，係因為佢打中咗計價單位。如果一隊用 agent 輔助嘅人用六成工時就做完，按鐘收費嘅 partner 即係自己削自己收入；用 fixed price 就可以留低呢個得益。公開資料都見到方向：Globant 報 2025 年訂閱式 AI pod 有大約二千萬美元 ARR；Bain 寫過預期續約價格壓縮會超過慣常嘅 20 至 30%。
+AI 改變個比例，係因為佢打中咗 pricing 單位。如果一隊用 agent 輔助嘅人用六成工時就做完，按鐘收費嘅 partner 即係自己削自己收入；用 fixed price 就可以留低呢個得益。公開資料都見到方向：Globant 報 2025 年 subscription 式 AI pod 有大約二千萬美元 ARR；Bain 寫過預期 renewal 價格 compression 會超過慣常嘅 20 至 30%。
 
-我做 SI 報過 fixed price，知道真正傷人嘅好少係工程，而係客嘅數據未 ready，同埋冇人講好 baseline。［呢度用你自己一個 fixed-price 項目嘅例子。］所以 partner 轉向 fixed 同 outcome 定價，我嘅工作係喺佢哋簽約之前攞走平台方面嘅不確定性：一個 scope 清楚嘅 use case、一次 data-readiness 檢查，同一個清楚嘅 run cost 估算。`,
+我做 SI 報過 fixed price，知道真正傷人嘅好少係工程，而係客嘅 data 未 ready，同埋冇人講好 baseline。［呢度用你自己一個 fixed-price 項目嘅例子。］所以 partner 轉向 fixed 同 outcome pricing，我嘅工作係喺佢哋簽約之前攞走 platform 方面嘅不確定性：一個 scope 清楚嘅 use case、一次 data-readiness 檢查，同一個清楚嘅 run cost 估算。`,
     },
     weak: {
       en: `Billable work is lower margin because you're just selling hours, while outcome-based work is higher margin because you're selling value. With AI everyone is moving to outcome-based pricing because customers want to pay for outcomes, not effort. I'd encourage all our partners to move to outcome-based models as quickly as possible since that's where the industry is going.`,
@@ -209,8 +209,8 @@ AI 改變個比例，係因為佢打中咗計價單位。如果一隊用 agent �
       },
     },
     followups: [
-      { en: `A partner wants to price an agent deployment on outcome. The customer's data quality is unknown. How do you advise them?`, zh: `有 partner 想用 outcome 方式為一個 agent 部署定價，但客嘅數據質素未知。你點建議？` },
-      { en: `If AI cuts delivery hours by forty percent, what happens to the base of a GSI's staffing pyramid?`, zh: `如果 AI 令交付工時減四成，GSI 人手金字塔個底會點？` },
+      { en: `A partner wants to price an agent deployment on outcome. The customer's data quality is unknown. How do you advise them?`, zh: `有 partner 想用 outcome 方式為一個 agent deployment pricing，但客嘅 data quality 未知。你點建議？` },
+      { en: `If AI cuts delivery hours by forty percent, what happens to the base of a GSI's staffing pyramid?`, zh: `如果 AI 令 delivery 工時減四成，GSI 人手金字塔個底會點？` },
       { en: `Does a partner on fixed price have an incentive to under-build the solution, and why should Google care?`, zh: `做 fixed price 嘅 partner 會唔會有誘因起少啲？Google 點解要理？` },
     ],
   },
@@ -243,9 +243,9 @@ AI 改變個比例，係因為佢打中咗計價單位。如果一隊用 agent �
 Nobody does that on enthusiasm. They do it when the risk looks manageable, so my job is to make it manageable. First, real pipeline: three named opportunities with stages and dates, not a market-size slide. Second, a first engagement where the new team is at least partly paid while it learns, which is what pilot and workshop funding is for. Third, training and access to Google's engineers so the first delivery doesn't fail.
 
 In return I ask for specifics: a named practice lead who owns a number, and hiring in stages. Six people now, the next six when two projects are signed. I'd rather have a partner with six people at eighty percent utilisation than fifty people with certificates and no work, because the second one quietly redeploys them to another cloud within two quarters. [Use your own example: how you decided to staff a new practice at your firm, and what made you commit.]`,
-      zh: `Bench 係 partner 手上受過訓練、隨時用得、但而家冇 bill 緊嘅人。Practice 就係圍住佢哋嘅生意：一個揹 P&L 嘅主管、定義好嘅 offering、reference。我當 bench 係存貨。假設一個六人工程師 pod，每人每月全包成本一萬美元。呢個係示意數字，但即係話未出第一張 invoice 之前每月要流走六萬。所以我叫 partner「起 bench」，其實係叫佢個 CEO 揹呢筆數。
+      zh: `Bench 係 partner 手上受過 training、隨時用得、但而家冇 bill 緊嘅人。Practice 就係圍住佢哋嘅生意：一個揹 P&L 嘅主管、定義好嘅 offering、reference。我當 bench 係存貨。假設一個六人工程師 pod，每人每月全包成本一萬美元。呢個係示意數字，但即係話未出第一張 invoice 之前每月要流走六萬。所以我叫 partner「起 bench」，其實係叫佢個 CEO 揹呢筆數。
 
-冇人會靠熱情去做呢件事。風險睇落管得住先會做，所以我嘅工作就係令佢管得住。第一，真 pipeline：三個有名、有階段、有日期嘅機會，唔係一張 market size slide。第二，第一個項目令新團隊邊學邊至少有部分收入，pilot 同 workshop funding 就係為咗呢樣。第三，培訓同接觸到 Google 工程師，等第一次交付唔好衰。
+冇人會靠熱情去做呢件事。風險睇落管得住先會做，所以我嘅工作就係令佢管得住。第一，真 pipeline：三個有名、有階段、有日期嘅機會，唔係一張 market size slide。第二，第一個項目令新團隊邊學邊至少有部分收入，pilot 同 workshop funding 就係為咗呢樣。第三，培訓同接觸到 Google 工程師，等第一次 delivery 唔好衰。
 
 交換條件我會要具體嘢：一個有名有姓、揹數嘅 practice lead，同埋分階段請人。而家六個，簽到兩個項目再加六個。我寧願 partner 有六個人、utilisation 八成，好過五十個有證書但冇嘢做嘅人，因為後者兩季之內就會靜靜雞俾人調去做第二朵雲。［用你自己嘅例子：你喺自己公司點決定為新 practice 配人，係乜令你落決定。］`,
     },
@@ -291,11 +291,11 @@ In return I ask for specifics: a named practice lead who owns a number, and hiri
 What Google has said publicly is that it doesn't want to become a services company. In April this year it announced a 750 million dollar partner fund and said its FDEs are embedded with seven large integrators. Accenture then announced a thousand-person FDE group in September. I don't know how Google allocates its FDEs internally, so I'll tell you how I read "production sprint": a small pod, time-boxed, typically eight to sixteen weeks in my experience, with one job, which is getting one use case into production.
 
 On fit: FDEs are the scarcest thing in the system, so I'd spend them only where the pattern is new and repeatable, and always with partner engineers in the same pod. The FDE is there to get the first one live and transfer the method. The partner does the next ten and runs them. The tension is that a partner can see a vendor engineer as taking its revenue, so I'd agree roles and the handover date before the sprint starts. My measure of success is whether the partner delivered the second use case without us.`,
-      zh: `Forward deployed engineer 係成交之後坐喺客度、喺 vendor 平台上面寫 production code、再將學到嘅嘢帶返俾產品團隊嘅工程師。呢個角色係 Palantir 發明嘅。佢同 customer engineer 或者 solutions architect 嘅分別係：FDE 要 ship、要負責交付；pre-sales 去到 technical win 就停。
+      zh: `Forward deployed engineer 係成交之後坐喺客度、喺 vendor platform 上面寫 production code、再將學到嘅嘢帶返俾產品團隊嘅工程師。呢個角色係 Palantir 發明嘅。佢同 customer engineer 或者 solutions architect 嘅分別係：FDE 要 ship、要負責 delivery；pre-sales 去到 technical win 就停。
 
 Google 公開講過嘅係佢唔想變成 services 公司。今年四月佢宣布咗七億五千萬美元嘅 partner 基金，話佢嘅 FDE 已經進駐七間大型 integrator。九月 Accenture 再宣布成立一千人嘅 FDE 團隊。Google 內部點分配 FDE 我唔知，所以我講我點理解「production sprint」：一個細 pod、有時限，以我經驗通常八至十六個星期，得一個任務，就係將一個 use case 推上 production。
 
-配合方面：FDE 係成個系統入面最稀缺嘅嘢，所以我只會用喺模式新而且可以重複嘅地方，而且同一個 pod 一定要有 partner 工程師。FDE 嘅作用係令第一個 go-live，再將方法轉移；跟住嗰十個由 partner 做同營運。張力在於 partner 可能覺得 vendor 工程師搶佢收入，所以 sprint 開始之前我會同佢講好角色同交接日期。我量度成功嘅標準係：第二個 use case，partner 冇我哋都交付到。`,
+配合方面：FDE 係成個系統入面最稀缺嘅嘢，所以我只會用喺模式新而且可以重複嘅地方，而且同一個 pod 一定要有 partner 工程師。FDE 嘅作用係令第一個 go-live，再將方法轉移；跟住嗰十個由 partner 做同營運。張力在於 partner 可能覺得 vendor 工程師搶佢收入，所以 sprint 開始之前我會同佢講好角色同交接日期。我量度成功嘅標準係：第二個 use case，partner 冇我哋都 delivery 到。`,
     },
     weak: {
       en: `FDEs are Google's elite engineers who go on site to help customers deploy AI. At Google the FDE sprints run for six weeks and are allocated by the regional leadership to the top strategic accounts. I'd make sure my partners' biggest deals get FDE support, because having Google engineers in the room always helps close and deliver.`,
@@ -305,7 +305,7 @@ Google 公開講過嘅係佢唔想變成 services 公司。今年四月佢宣布
       },
     },
     followups: [
-      { en: `A partner's delivery head says your FDEs are taking billable work from his team. How do you respond?`, zh: `Partner 個交付主管話你啲 FDE 搶咗佢團隊嘅 billable 工作。你點回應？` },
+      { en: `A partner's delivery head says your FDEs are taking billable work from his team. How do you respond?`, zh: `Partner 個 delivery 主管話你啲 FDE 搶咗佢團隊嘅 billable 工作。你點回應？` },
       { en: `You have one FDE pod for the quarter and three partners asking for it. How do you choose?`, zh: `呢季你得一個 FDE pod，但有三間 partner 爭。你點揀？` },
       { en: `How is this different from the professional-services teams vendors have always had?`, zh: `呢樣嘢同 vendor 一向都有嘅 professional services 團隊有咩分別？` },
       { en: `Why are Accenture and others building their own FDE units instead of relying on the vendor's?`, zh: `點解 Accenture 等公司要自己起 FDE 團隊，而唔係靠 vendor 嗰隊？` },
@@ -329,7 +329,7 @@ Google 公開講過嘅係佢唔想變成 services 公司。今年四月佢宣布
 4. Offer something that improves their economics there (a way to win, pipeline, funding certainty, speed).
 5. Say where you will not compete and how you measure progress.`,
       zh: `1. 用數字接受起點；唔好拗間公司「應該」偏向你。
-2. 問個預設點解存在：installed base、技能、誘因、客現有嘅合約。
+2. 問個預設點解存在：installed base、技能、誘因、客現有嘅 contract。
 3. 搵出可以改變預設嘅單位：一個 practice lead、一個特定 account、一類 workload。
 4. 喺嗰度俾啲改善佢哋盤數嘅嘢（贏單方法、pipeline、funding 確定性、速度）。
 5. 講明邊度你唔會爭，同點量度進展。`,
@@ -344,9 +344,9 @@ So I look for where Google improves their economics. Three places, usually. Data
 Then I'd pick three accounts with them and write joint plans. And I'd be honest about where not to fight. In an account standardised on Microsoft 365 with an enterprise agreement, their team will lead with Azure, and I'd put my effort elsewhere unless there's a specific data workload to carve out.`,
       zh: `我唔會試圖改變成間公司嘅預設，我會逐個 practice、逐個 account 去改。
 
-起點係事實。按 Synergy 今年第三季嘅數字，Google 佔雲基建大約 16%，AWS 26%，Microsoft 19%。GSI 嘅技能同 installed base 就係咁嘅比例。佢哋啲人好理性：推薦自己配得到人、客又已經有合約嘅嘢。就算同 Google 最親嘅公司，都同其他 vendor 玩同一套。Accenture 同 Google 搞 FDE 嘅同一年，亦同 Microsoft、ServiceNow 同 SAP 宣布咗 FDE 計劃。
+起點係事實。按 Synergy 今年第三季嘅數字，Google 佔雲基建大約 16%，AWS 26%，Microsoft 19%。GSI 嘅技能同 installed base 就係咁嘅比例。佢哋啲人好理性：推薦自己配得到人、客又已經有 contract 嘅嘢。就算同 Google 最親嘅公司，都同其他 vendor 玩同一套。Accenture 同 Google 搞 FDE 嘅同一年，亦同 Microsoft、ServiceNow 同 SAP 宣布咗 FDE 計劃。
 
-所以我會搵 Google 可以改善佢哋盤數嘅地方，通常有三個。第一係 data 同 AI workload，個平台俾到佢哋一個贏另一間 integrator 嘅方法。第二係佢哋唔係 Azure 或 AWS incumbent 嘅 account，用 Google 主導嘅方案先入到去。第三係嗰個自己條數靠 Google 收入嘅 practice lead。呢個人先係我真正嘅 partner，我要令佢喺自己公司入面成功：有 pipeline 可以俾老闆睇、答覆快、funding 冇驚嚇。
+所以我會搵 Google 可以改善佢哋盤數嘅地方，通常有三個。第一係 data 同 AI workload，個 platform 俾到佢哋一個贏另一間 integrator 嘅方法。第二係佢哋唔係 Azure 或 AWS incumbent 嘅 account，用 Google 主導嘅方案先入到去。第三係嗰個自己條數靠 Google 收入嘅 practice lead。呢個人先係我真正嘅 partner，我要令佢喺自己公司入面成功：有 pipeline 可以俾老闆睇、答覆快、funding 冇驚嚇。
 
 之後同佢哋揀三個 account 寫 joint plan。我亦會老實講邊度唔打。一個用 Microsoft 365、簽咗 enterprise agreement 嘅 account，佢哋隊人會先推 Azure；除非有個特定 data workload 可以切出嚟，否則我會將力放喺第二度。`,
     },
@@ -354,12 +354,12 @@ Then I'd pick three accounts with them and write joint plans. And I'd be honest 
       en: `I'd meet their global alliance lead and make the case that Google Cloud has the best AI and data platform, so they should be leading with us. I'd share our roadmap, offer more funding than AWS and Microsoft, and ask for a commitment to make Google their preferred cloud for AI. With the right executive alignment the field will follow.`,
       why: {
         en: `It tries to win at the level where the decision cannot be moved, and with product superiority and funding it cannot promise. A GSI's field follows staffing and installed base, not a global memo. The interviewer concludes the candidate has not seen how GSIs actually choose a platform on a deal.`,
-        zh: `喺一個郁唔到決定嘅層面去爭，仲要靠產品優越感同一啲應承唔到嘅 funding。GSI 前線跟嘅係人手同 installed base，唔係一份全球備忘。面試官會覺得呢個人未見過 GSI 喺一單 deal 入面實際點揀平台。`,
+        zh: `喺一個郁唔到決定嘅層面去爭，仲要靠產品優越感同一啲應承唔到嘅 funding。GSI 前線跟嘅係人手同 installed base，唔係一份全球備忘。面試官會覺得呢個人未見過 GSI 喺一單 deal 入面實際點揀 platform。`,
       },
     },
     followups: [
-      { en: `The GSI's Google practice lead you invested in leaves for a competitor. What have you actually built?`, zh: `你落咗重本嗰個 GSI Google practice lead 跳咗去對手度。你實際上起到乜？` },
-      { en: `The same GSI is delivering an Azure migration in an account where you are pitching BigQuery. Friend or competitor?`, zh: `同一間 GSI 喺你 pitch 緊 BigQuery 嘅 account 做緊 Azure 遷移。係朋友定對手？` },
+      { en: `The GSI's Google practice lead you invested in leaves for a competitor. What have you actually built?`, zh: `你落咗重本嗰個 GSI Google practice lead 跳咗去 competitor 度。你實際上起到乜？` },
+      { en: `The same GSI is delivering an Azure migration in an account where you are pitching BigQuery. Friend or competitor?`, zh: `同一間 GSI 喺你 pitch 緊 BigQuery 嘅 account 做緊 Azure migration。係朋友定 competitor？` },
       { en: `Would you ever prefer a Google-only partner over a GSI? When?`, zh: `你會唔會寧願揀淨做 Google 嘅 partner 而唔揀 GSI？幾時？` },
     ],
   },
@@ -383,7 +383,7 @@ Then I'd pick three accounts with them and write joint plans. And I'd be honest 
       zh: `1. 簡單定義兩個詞，講明實際計功規則每間公司唔同。
 2. 講呢個分別用嚟做咩決定（誘因同 coverage 嘅錢去邊）。
 3. 列出兩個方向嘅玩數方法。
-4. 俾啲平嘅控制：當時嘅證據、對方加簽、抽查、下游嘅成果指標。
+4. 俾啲平嘅控制：當時嘅證據、對方加簽、抽查、downstream 嘅成果 metric。
 5. 盡量量度難造假嘅嘢。`,
     },
     strong: {
@@ -411,7 +411,7 @@ The controls I'd use are simple. Evidence at the time of registration, like a da
     },
     followups: [
       { en: `A seller and a partner both claim they found the same deal, and both have emails to prove it. How do you rule?`, zh: `Seller 同 partner 都話單 deal 係自己搵，兩邊都有 email 證明。你點判？` },
-      { en: `If you had to drop one of the two metrics from your scorecard, which would it be?`, zh: `如果 scorecard 要刪走兩個指標其中一個，你刪邊個？` },
+      { en: `If you had to drop one of the two metrics from your scorecard, which would it be?`, zh: `如果 scorecard 要刪走兩個 metric 其中一個，你刪邊個？` },
       { en: `Your region's partner-influenced number is ninety percent. Is that good news?`, zh: `你個區嘅 partner-influenced 數字係九成。係咪好消息？` },
     ],
   },
@@ -420,11 +420,11 @@ The controls I'd use are simple. Evidence at the time of registration, like a da
     cat: 'partner',
     q: {
       en: `One partner already has a master services agreement in place with the customer. Another is clearly better skilled but has no contract. Who do you back? And what do you understand by a "confirmed MSA fast lane"?`,
-      zh: `一間 partner 同客已經有 master services agreement，另一間明顯技術好啲但冇合約。你撐邊間？同埋你點理解「confirmed MSA fast lane」？`,
+      zh: `一間 partner 同客已經有 master services agreement，另一間明顯技術好啲但冇 contract。你撐邊間？同埋你點理解「confirmed MSA fast lane」？`,
     },
     assessing: {
       en: `Two things: whether you handle unfamiliar internal jargon honestly (state an interpretation, ask) instead of bluffing, and whether you weigh speed to contract against delivery risk with numbers and a structure such as prime and subcontractor.`,
-      zh: `兩樣嘢：遇到唔熟嘅內部術語，你係老實處理（講出理解、再問）定係吹水；同埋你會唔會用數字同結構（例如 prime 加 subcontractor）去衡量簽約速度同交付風險。`,
+      zh: `兩樣嘢：遇到唔熟嘅內部術語，你係老實處理（講出理解、再問）定係吹水；同埋你會唔會用數字同結構（例如 prime 加 subcontractor）去衡量簽約速度同 delivery 風險。`,
     },
     framework: {
       en: `1. When a term is unfamiliar, give your reading, label it as a reading, and ask [!assume].
@@ -433,8 +433,8 @@ The controls I'd use are simple. Evidence at the time of registration, like a da
 4. Look for the structure that gets both: prime plus specialist subcontractor; state its cost.
 5. Let the deciding factor be what is critical on this deal: the date or the difficulty.`,
       zh: `1. 遇到唔熟嘅術語，講出你嘅理解、標明係理解、再問 [!assume]。
-2. 用數字講份合約慳到乜（幾多星期或者幾多個月 onboarding），同交付失敗嘅代價。
-3. 查清份合約係咪真係包呢個範圍（cloud、data、AI、責任、資料保護）。
+2. 用數字講份 contract 慳到乜（幾多星期或者幾多個月 onboarding），同 delivery 失敗嘅代價。
+3. 查清份 contract 係咪真係包呢個範圍（cloud、data、AI、責任、資料保護）。
 4. 搵兩樣都攞到嘅結構：prime 加專門 subcontractor；講明代價。
 5. 由呢單 deal 嘅關鍵決定：係日期定係難度。`,
     },
@@ -448,23 +448,23 @@ So I ask what's critical on this deal. If the work is fairly standard and the cu
 One check before any of this: read whether the agreement actually covers cloud and AI work and its data terms. Often it was written for staff augmentation.`,
       zh: `我先講個術語，因為佢唔係公開用語，我唔想扮識。我嘅理解係：partner 同客已經有一份簽咗、確認有效嘅 master agreement，新工作只需要一份 statement of work，所以可以跳過法律談判同 vendor onboarding。如果你哋嘅意思唔同，例如係客同 Google 之間預先講好嘅條款，請糾正我。
 
-講返點揀：喺呢個區嘅銀行，一間新 vendor 過採購、保安同法務，以我經驗通常要三至六個月。所以現成合約係真資產，唔止係方便。但 pilot 交付失敗嘅代價大過三個月。
+講返點揀：喺呢個區嘅銀行，一間新 vendor 過 procurement、保安同法務，以我經驗通常要三至六個月。所以現成 contract 係真資產，唔止係方便。但 pilot delivery 失敗嘅代價大過三個月。
 
-所以我會問呢單 deal 乜嘢最關鍵。如果工作算標準、客又有 budget 死線，我撐有合約嗰間。如果好難，譬如喺亂嘅數據上面做第一個 production agent，就係技術贏。呢種情況我會試兩樣都要：有合約嗰間做 prime，專門嗰間以具名 subcontractor 身份交付。做過 SI 嘅人都熟呢個結構。代價係 margin 疊 margin，通常一成至兩成，同埋責任變模糊，所以我要白紙黑字寫明邊個向客負責。
+所以我會問呢單 deal 乜嘢最關鍵。如果工作算標準、客又有 budget 死線，我撐有 contract 嗰間。如果好難，譬如喺亂嘅 data 上面做第一個 production agent，就係技術贏。呢種情況我會試兩樣都要：有 contract 嗰間做 prime，專門嗰間以具名 subcontractor identity delivery。做過 SI 嘅人都熟呢個結構。代價係 margin 疊 margin，通常一成至兩成，同埋責任變模糊，所以我要白紙黑字寫明邊個向客負責。
 
-做呢啲之前仲有一樣要查：睇清楚份合約係咪真係包 cloud 同 AI 工作，同佢嘅資料條款。好多時份合約當初係為 staff augmentation 而寫。`,
+做呢啲之前仲有一樣要查：睇清楚份 contract 係咪真係包 cloud 同 AI 工作，同佢嘅資料條款。好多時份 contract 當初係為 staff augmentation 而寫。`,
     },
     weak: {
       en: `The confirmed MSA fast lane is Google's process for accelerating deals where the paperwork is already done, so I would always use the partner with the MSA because speed is everything in sales. The other partner can be brought in later for a different project. Time kills deals, so I'd take the fastest route to signature.`,
       why: {
         en: `It bluffs a definition of an internal term as if it were known fact, and then applies a slogan ("time kills deals") with no weighing of delivery risk. The interviewer sees two red flags: comfort with inventing knowledge, and optimising for the signature over production.`,
-        zh: `將一個內部術語嘅定義當成已知事實咁吹，之後套句口號（「time kills deals」），完全冇衡量交付風險。面試官見到兩個紅旗：好自在咁作知識，同埋只求簽約唔理 production。`,
+        zh: `將一個內部術語嘅定義當成已知事實咁吹，之後套句口號（「time kills deals」），完全冇衡量 delivery 風險。面試官見到兩個紅旗：好自在咁作知識，同埋只求簽約唔理 production。`,
       },
     },
     followups: [
-      { en: `The contract holder refuses to subcontract to the specialist. Now what?`, zh: `有合約嗰間拒絕判俾專門嗰間。咁點？` },
-      { en: `How would you find out, across forty target accounts, which partners hold valid agreements?`, zh: `四十個目標 account，你點查出邊啲 partner 持有有效合約？` },
-      { en: `Would you ever help the better-skilled partner get its own agreement in place? At what point is that worth the months?`, zh: `你會唔會幫技術好嗰間自己簽返份合約？幾時先值得花嗰幾個月？` },
+      { en: `The contract holder refuses to subcontract to the specialist. Now what?`, zh: `有 contract 嗰間拒絕判俾專門嗰間。咁點？` },
+      { en: `How would you find out, across forty target accounts, which partners hold valid agreements?`, zh: `四十個目標 account，你點查出邊啲 partner 持有有效 contract？` },
+      { en: `Would you ever help the better-skilled partner get its own agreement in place? At what point is that worth the months?`, zh: `你會唔會幫技術好嗰間自己簽返份 contract？幾時先值得花嗰幾個月？` },
     ],
   },
   {
@@ -485,7 +485,7 @@ One check before any of this: read whether the agreement actually covers cloud a
 4. Choose two or three things to do, and say what you will not touch yet.
 5. State your own learning gaps and how you will close them.`,
       zh: `1. 分成學習／診斷／行動，每個階段有一樣具體產出。
-2. 講明你會搵邊啲人傾、攞咩數據。
+2. 講明你會搵邊啲人傾、攞咩 data。
 3. 承諾大約第 45 日交一份書面診斷，等管理層可以唔同意。
 4. 揀兩三樣嘢做，亦講明暫時唔掂乜。
 5. 講出自己嘅學習缺口同點補。`,
@@ -502,24 +502,24 @@ By day ninety I'd want two or three joint account plans being executed with name
 And I'd be learning hard on two fronts. Internal process, which I can't know from outside. And depth on the data platform, where I'm stronger on AI and applications than on warehouse internals. I'd book time with the customer engineers for that every week.`,
       zh: `頭三十日帶住清單去聽，第四十五日交書面診斷，第九十日有兩三個 play 行緊。
 
-第一個月我會同每個市場嘅前線 seller 同佢哋經理傾，同最重要嗰十間 partner 嘅領導傾，再搵最少五個做過 pilot 嘅客，包括卡住咗嘅。同時攞晒現有數據：按 partner 分嘅 pipeline、有 funding 嘅項目，同佢哋之後點。我想答嘅問題係個漏斗喺邊度漏：pilot 之前、pilot 同 production 之間，定係 go-live 之後 consumption 升唔上。
+第一個月我會同每個市場嘅前線 seller 同佢哋經理傾，同最重要嗰十間 partner 嘅領導傾，再搵最少五個做過 pilot 嘅客，包括卡住咗嘅。同時攞晒現有 data：按 partner 分嘅 pipeline、有 funding 嘅項目，同佢哋之後點。我想答嘅問題係個 funnel 喺邊度漏：pilot 之前、pilot 同 production 之間，定係 go-live 之後 consumption 升唔上。
 
 大約第四十五日，我會擺一頁紙喺上司面前：我認為發生緊乜、背後三個數字、我建議點做。我預咗有啲會錯，早啲寫出嚟就係為咗呢樣。
 
 去到第九十日，我想有兩三個 joint account plan 同具名 partner 執行緊、有一個睇得見嘅成果，同埋同前線有固定節奏。睇得見嘅成果亦可以係我哋叫停咗一個 pilot。呢段時間我唔會做嘅，係重新設計 partner 分層或者 coverage 模式。
 
-同時我會喺兩方面搏命學。一係內部流程，外面嘅人冇可能知。二係 data 平台嘅深度：我喺 AI 同應用方面強過 warehouse 內部原理。呢樣我會每個星期約 customer engineer 補。`,
+同時我會喺兩方面搏命學。一係內部流程，外面嘅人冇可能知。二係 data platform 嘅深度：我喺 AI 同應用方面強過 warehouse 內部原理。呢樣我會每個星期約 customer engineer 補。`,
     },
     weak: {
       en: `In the first thirty days I would meet all the stakeholders and build relationships. In the next thirty I would develop a comprehensive regional partner strategy, and in the final thirty I'd start executing it and driving results. I'm a fast learner and I'd bring my CEO experience to quickly make an impact and transform how the team works with partners.`,
       why: {
         en: `A template with no content: no named people, no data, no question being answered, no output. "Transform how the team works" before knowing how it works is the month-one arrogance interviewers screen for. No acknowledgement of anything to learn.`,
-        zh: `得個範本冇內容：冇講搵邊個、冇數據、冇要答嘅問題、冇產出。未知團隊點運作就話要「transform」，正係面試官要篩走嘅第一個月自大。亦冇承認自己有嘢要學。`,
+        zh: `得個範本冇內容：冇講搵邊個、冇 data、冇要答嘅問題、冇產出。未知團隊點運作就話要「transform」，正係面試官要篩走嘅第一個月自大。亦冇承認自己有嘢要學。`,
       },
     },
     followups: [
       { en: `What would you want from me, as your manager, in the first two weeks?`, zh: `頭兩個星期，你想我呢個上司俾你乜？` },
-      { en: `On day forty-five your diagnosis contradicts the regional sales leader's view. How do you handle it?`, zh: `第四十五日你個診斷同區域銷售主管嘅睇法相反。你點處理？` },
+      { en: `On day forty-five your diagnosis contradicts the regional sales leader's view. How do you handle it?`, zh: `第四十五日你個診斷同 region sales 主管嘅睇法相反。你點處理？` },
       { en: `Which of your instincts as a founder would you deliberately hold back in the first quarter?`, zh: `你作為創辦人嘅邊啲本能，頭一季會刻意收起？` },
     ],
   },
@@ -544,7 +544,7 @@ const commercial: InterviewQ[] = [
 4. Apply a return test and say it is your own rule of thumb [!illus].
 5. Define the exit before you start: what result stops the spend.`,
       zh: `1. 當個要求係一宗投資個案：買乜、回報幾多、幾時見到。
-2. 要可以預測轉化嘅證據：有業務負責人同指標、有 budget 同日期嘅 production 路徑、ready 嘅數據。
+2. 要可以預測 conversion 嘅證據：有業務負責人同 metric、有 budget 同日期嘅 production 路徑、ready 嘅 data。
 3. 睇其他人有冇落注（客同 partner）。
 4. 套一個回報測試，講明係你自己嘅經驗法則 [!illus]。
 5. 開始之前定好退場：乜嘢結果會停止使錢。`,
@@ -559,9 +559,9 @@ Then a rough return test. My personal rule of thumb, and it isn't any vendor's p
 I'd also agree the stop conditions upfront. The evidence on pilots is contested but it points one way. The MIT study from August 2025 that everyone quotes claimed about 95 percent of generative AI pilots show no measurable P&L impact. The method has been criticised, but Gartner and McKinsey point in the same direction. So I assume most requests shouldn't be funded as submitted. When I say no, I say what's missing, because usually it's fixable, and usually it's the business owner.`,
       zh: `五樣嘢，一頁紙。好嘅 partner 唔使我問都會帶齊大部分。
 
-第一，客嗰邊有名有姓嘅業務負責人，唔可以淨係 IT，仲要有指標同今日嘅 baseline。第二，production 路徑：pilot 成功嘅話邊個簽、用邊個 budget、幾時。答唔到嘅話，嗰個係 demo，唔係 pilot。第三，data readiness：數據攞唔攞到、保安批咗未。以我經驗，pilot 遲就係遲喺呢度。第四，其他人落咗乜：partner 具名嘅團隊，最好客都有俾錢或者派專人。第五，預期 production consumption 幾多、幾時開始。
+第一，客嗰邊有名有姓嘅業務負責人，唔可以淨係 IT，仲要有 metric 同今日嘅 baseline。第二，production 路徑：pilot 成功嘅話邊個簽、用邊個 budget、幾時。答唔到嘅話，嗰個係 demo，唔係 pilot。第三，data readiness：data 攞唔攞到、保安批咗未。以我經驗，pilot 遲就係遲喺呢度。第四，其他人落咗乜：partner 具名嘅團隊，最好客都有俾錢或者派專人。第五，預期 production consumption 幾多、幾時開始。
 
-之後做個粗略回報測試。我自己嘅經驗法則，唔係任何 vendor 嘅政策，係預期第一年 production consumption 應該有 funding 嘅五至十倍左右。低過呢個數我會問點解要做。
+之後做個粗略回報測試。我自己嘅經驗法則，唔係任何 vendor 嘅 policy，係預期第一年 production consumption 應該有 funding 嘅五至十倍左右。低過呢個數我會問點解要做。
 
 停止條件我亦會事先講好。關於 pilot 嘅證據有爭議，但方向一致。人人引用嗰份 2025 年八月嘅 MIT 研究聲稱大約 95% 嘅 generative AI pilot 冇可量度嘅 P&L 影響。方法受過批評，但 Gartner 同 McKinsey 都指向同一方向。所以我假設大部分申請照原樣都唔應該批。我講「唔得」嗰陣會講明缺乜，因為通常補得返，而通常缺嘅係業務負責人。`,
     },
@@ -569,12 +569,12 @@ I'd also agree the stop conditions upfront. The evidence on pilots is contested 
       en: `I'd look at how strategic the account is and how strong our relationship with the partner is. If it's a key logo and a trusted partner, I would approve it, because pilots are how we get our foot in the door. Google has DAF and PSF funds for exactly this, which cover fifty percent of the pilot, so the risk to us is limited.`,
       why: {
         en: `It funds on logo and friendship, which is how budgets get spent on pilots that never convert. It also quotes a funding percentage as fact; the fund names are public but the rates are not. The interviewer concludes: no criteria, no exit, and willing to invent internal detail.`,
-        zh: `靠 logo 同交情批錢，預算就係咁樣花喺永遠唔會轉化嘅 pilot 上面。仲將一個 funding 百分比當事實講；基金名係公開嘅，但比率冇公開。面試官嘅結論：冇準則、冇退場，仲肯作內部細節。`,
+        zh: `靠 logo 同交情批錢，預算就係咁樣花喺永遠唔會 conversion 嘅 pilot 上面。仲將一個 funding 百分比當事實講；基金名係公開嘅，但比率冇公開。面試官嘅結論：冇準則、冇退場，仲肯作內部細節。`,
       },
     },
     followups: [
       { en: `The customer will not put in any money of its own. Do you still fund it?`, zh: `客自己一蚊都唔肯出。你仲 fund 唔 fund？` },
-      { en: `Your seller says the pilot is needed to keep a competitor out, even though there is no business owner. What do you do?`, zh: `你個 seller 話做 pilot 係為咗擋住對手，雖然冇業務負責人。你點做？` },
+      { en: `Your seller says the pilot is needed to keep a competitor out, even though there is no business owner. What do you do?`, zh: `你個 seller 話做 pilot 係為咗擋住 competitor，雖然冇業務負責人。你點做？` },
       { en: `How did you arrive at five to ten times, and when would you go below it?`, zh: `五至十倍點嚟？幾時你會接受低過呢個數？` },
       { en: `Would you rather fund ten small pilots or two large ones with the same budget?`, zh: `同一個 budget，你寧願 fund 十個細 pilot 定兩個大嘅？` },
     ],
@@ -598,7 +598,7 @@ I'd also agree the stop conditions upfront. The evidence on pilots is contested 
 5. Whatever you choose, communicate it yourself and record what was learned.`,
       zh: `1. 唔好理已經使咗幾多；問下一蚊買到乜。
 2. 搵出延誤原因：客方依賴、scope、partner 技術，定係冇咗 sponsor。
-3. 重新測試原先嘅條件：sponsor、數據、production 路徑。
+3. 重新測試原先嘅條件：sponsor、data、production 路徑。
 4. 喺「短期、有關卡、有合格標準嘅延期」同「乾淨叫停」之間揀。
 5. 無論揀邊樣，都要親自溝通，同記低學到乜。`,
     },
@@ -616,7 +616,7 @@ If no, I'd stop it, and I'd tell the partner and the customer myself. Seen from 
 
 如果係客俾唔到 data access 或者環境，咁補得返，亦唔算 partner 錯。如果 scope 大咗，個 pilot 已經變成項目，要重新切。如果 partner 隊人唔夠好，加錢只會買到更多同樣嘅嘢。如果業務 sponsor 冇晒聲氣，咁其實已經死咗，只係冇人講。
 
-所以我會打兩個電話，一個俾 partner 嘅交付主管，一個俾客嘅業務負責人。測試好簡單：負責人仲有冇追住要？背後仲有冇一個有日期、有 budget 嘅 production 決定？
+所以我會打兩個電話，一個俾 partner 嘅 delivery 主管，一個俾客嘅業務負責人。測試好簡單：負責人仲有冇追住要？背後仲有冇一個有日期、有 budget 嘅 production 決定？
 
 有嘅話我會延，但係一道關卡，唔係空白支票。四個星期、收窄 scope、寫低一條合格或者唔合格嘅標準，同埋我會要求 partner 分擔部分額外成本。做 fixed price 嘅話佢哋每個星期都蝕緊，想做完嘅心同我一樣。
 
@@ -630,7 +630,7 @@ If no, I'd stop it, and I'd tell the partner and the customer myself. Seen from 
       },
     },
     followups: [
-      { en: `The account seller wants it kept alive because the renewal is next quarter. Does that change your decision?`, zh: `Account seller 想保住佢，因為下季要續約。會唔會改變你嘅決定？` },
+      { en: `The account seller wants it kept alive because the renewal is next quarter. Does that change your decision?`, zh: `Account seller 想保住佢，因為下季要 renewal。會唔會改變你嘅決定？` },
       { en: `How do you tell the customer's sponsor you are stopping without making the partner look bad?`, zh: `你點同客個 sponsor 講要叫停，而又唔令 partner 冇面？` },
       { en: `What would you change in how the next pilot is set up so you are not here again?`, zh: `下一個 pilot 嘅設定你會改乜，等唔使再嚟到呢一步？` },
     ],
@@ -644,7 +644,7 @@ If no, I'd stop it, and I'd tell the partner and the customer myself. Seen from 
     },
     assessing: {
       en: `Delivery rigour and hands-on AI credibility. The interviewer checks that your criteria are measurable, agreed before the start by the person who owns the budget, and linked to a decision. For AI work they also listen for evaluation sets and run cost, which is where this candidate's builder background should show.`,
-      zh: `交付紀律同落手做 AI 嘅可信度。面試官要睇你啲準則係咪可量度、開始前已經同揸 budget 嗰個人講好、同一個決定掛鈎。AI 工作仲會聽你有冇講 evaluation set 同 run cost，呢位候選人嘅 builder 背景應該喺呢度顯出嚟。`,
+      zh: `Delivery 紀律同落手做 AI 嘅可信度。面試官要睇你啲準則係咪可量度、開始前已經同揸 budget 嗰個人講好、同一個決定掛鈎。AI 工作仲會聽你有冇講 evaluation set 同 run cost，呢位候選人嘅 builder 背景應該喺呢度顯出嚟。`,
     },
     framework: {
       en: `1. Start from the decision: what will the customer do if it passes, and who decides.
@@ -653,8 +653,8 @@ If no, I'd stop it, and I'd tell the partner and the customer myself. Seen from 
 4. Time-box it and keep the scope to one workflow.
 5. Check the criteria are neither trivially easy nor impossible.`,
       zh: `1. 由決定開始：過咗關客會做乜，邊個話事。
-2. 寫三類準則：業務（指標對 baseline）、技術（喺留起嘅測試集上面嘅質素、latency、每單位成本）、就緒程度（保安、整合、歸屬）。
-3. 起嘢之前定好門檻同測試數據。
+2. 寫三類準則：業務（metric 對 baseline）、技術（喺留起嘅測試集上面嘅 quality、latency、每單位成本）、就緒程度（保安、整合、歸屬）。
+3. 起嘢之前定好門檻同測試 data。
 4. 設時限，scope 只限一個流程。
 5. 檢查準則唔係易到冇意義，亦唔係冇可能達到。`,
     },
@@ -672,23 +672,23 @@ I'd time-box it to six or eight weeks on one workflow. The trade-off is calibrat
 
 之後係三類準則：一條對 baseline 嘅業務準則、一條技術準則、一條就緒準則。
 
-我用一個虛構例子講具體啲：貿易融資嘅文件處理。業務：每宗個案處理時間由兩日減到四個鐘。技術：喺五百份團隊未見過、開始之前已經留起嘅文件上面，欄位層面準確度最少 95%，同埋每份文件嘅 run cost 低過講好嘅數。就緒：過咗保安審查，同埋有一個接入真正流程系統嘅整合，唔係一個獨立畫面。
+我用一個虛構例子講具體啲：貿易融資嘅文件處理。業務：每宗個案處理時間由兩日減到四個鐘。技術：喺五百份團隊未見過、開始之前已經留起嘅文件上面，column 層面準確度最少 95%，同埋每份文件嘅 run cost 低過講好嘅數。就緒：過咗保安審查，同埋有一個接入真正流程系統嘅整合，唔係一個獨立畫面。
 
-留起測試集呢步最多人跳過。我自己有做 AI 產品，冇一個固定嘅 evaluation set，人人都係憑感覺判斷個 demo，而感覺會跟住房入面有邊個而變。Run cost 我都會加，原因一樣：pilot 行得通，但每宗交易成本業務接受唔到，就唔算過關。
+留起測試集呢步最多人跳過。我自己有做 AI 產品，冇一個固定嘅 evaluation set，人人都係憑感覺判斷個 demo，而感覺會跟住房入面有邊個而變。Run cost 我都會加，原因一樣：pilot 行得通，但每宗 deal 成本業務接受唔到，就唔算過關。
 
-時限我會定六至八個星期，只做一個流程。取捨在於校準。準則太易，喺 CFO 面前證明唔到乜；要求完美，又會殺死一啲九成準確加人手覆核已經值得部署嘅嘢。`,
+時限我會定六至八個星期，只做一個流程。trade-off 在於校準。準則太易，喺 CFO 面前證明唔到乜；要求完美，又會殺死一啲九成準確加人手覆核已經值得 deployment 嘅嘢。`,
     },
     weak: {
       en: `The success criteria should be agreed with the customer at the kickoff. Typically we would show that the solution works technically, that the users like it, and that it demonstrates clear business value. After the POC we'd present the results to the stakeholders and discuss next steps towards a production rollout.`,
       why: {
         en: `"Works", "users like it" and "clear value" cannot be failed, so they cannot be passed either. Nothing ties the result to a decision, and "discuss next steps" is where pilots go to die. The interviewer concludes the candidate has run demos, not gated pilots.`,
-        zh: `「行得通」、「用戶鍾意」、「有清晰價值」呢啲準則冇可能唔合格，所以亦冇可能算合格。結果同任何決定都冇掛鈎，而「傾下一步」正係 pilot 死嘅地方。面試官會覺得呢個人做過 demo，冇做過有關卡嘅 pilot。`,
+        zh: `「行得通」、「user 鍾意」、「有清晰價值」呢啲準則冇可能唔合格，所以亦冇可能算合格。結果同任何決定都冇掛鈎，而「傾下一步」正係 pilot 死嘅地方。面試官會覺得呢個人做過 demo，冇做過有關卡嘅 pilot。`,
       },
     },
     followups: [
       { en: `The pilot hits 91 percent against a 95 percent threshold. The sponsor still wants to go ahead. What do you advise?`, zh: `Pilot 做到 91%，門檻係 95%，但 sponsor 仍然想做。你點建議？` },
       { en: `Who should own the evaluation set: the customer, the partner or Google?`, zh: `Evaluation set 應該由邊個擁有：客、partner 定 Google？` },
-      { en: `How do you set criteria for an agent whose output is a judgement, not a field you can mark right or wrong?`, zh: `如果 agent 嘅輸出係判斷，唔係可以打剔打交嘅欄位，你點定準則？` },
+      { en: `How do you set criteria for an agent whose output is a judgement, not a field you can mark right or wrong?`, zh: `如果 agent 嘅輸出係判斷，唔係可以打剔打交嘅 column，你點定準則？` },
     ],
   },
   {
@@ -700,7 +700,7 @@ I'd time-box it to six or eight weeks on one workflow. The trade-off is calibrat
     },
     assessing: {
       en: `"SOW pricing" is in the job description. The interviewer checks whether you can read a services estimate critically (effort, rates, assumptions, acceptance, change control) and whether you know the limit of your standing: it is the partner's contract with the customer.`,
-      zh: `「SOW pricing」喺 JD 入面。面試官要睇你識唔識批判咁讀一份 services 報價（工作量、rate、假設、驗收、change control），同埋你知唔知自己身份嘅界線：嗰份係 partner 同客之間嘅合約。`,
+      zh: `「SOW pricing」喺 JD 入面。面試官要睇你識唔識批判咁讀一份 services 報價（工作量、rate、假設、acceptance、change control），同埋你知唔知自己 identity 嘅界線：嗰份係 partner 同客之間嘅 contract。`,
     },
     framework: {
       en: `1. Be clear about your standing: you review because your money is in it, not because you set the partner's price.
@@ -708,7 +708,7 @@ I'd time-box it to six or eight weeks on one workflow. The trade-off is calibrat
 3. Read the assumptions and dependencies; that is where overruns hide.
 4. Check acceptance criteria and change control exist and are objective.
 5. Sanity-check services against the consumption it should produce, and look for both failure modes: padded and under-priced.`,
-      zh: `1. 搞清楚自己身份：你審係因為你有錢喺入面，唔係因為你幫 partner 定價。
+      zh: `1. 搞清楚自己 identity：你審係因為你有錢喺入面，唔係因為你幫 partner pricing。
 2. 重組個價：角色、日數、rate，同市場範圍比 [!conv]。
 3. 讀假設同依賴；超支就係匿喺嗰度。
 4. 睇有冇客觀嘅 acceptance criteria 同 change control。
@@ -724,11 +724,11 @@ Cheap worries me more. An under-priced fixed-price SOW usually means the partner
 Third, acceptance criteria. Are they objective, and is there a change-control clause? Fourth, what's missing: is there anything for run and handover, or does it end at go-live?
 
 Last, a ratio check. If the services cost four hundred thousand and the workload will consume fifty thousand a year, I want to understand why Google is co-funding it at all. If something looks off, I ask the partner to walk me through it.`,
-      zh: `我會用以前自己寫 SOW 嘅方法去讀。先講一樣：呢份係 partner 嘅合約，價錢由佢哋定。我審係因為 Google 有錢喺單 deal 入面，所以我問嘅係呢份 SOW 交唔交到一個 production workload，唔係我自己會唔會收同一個價。
+      zh: `我會用以前自己寫 SOW 嘅方法去讀。先講一樣：呢份係 partner 嘅 contract，價錢由佢哋定。我審係因為 Google 有錢喺單 deal 入面，所以我問嘅係呢份 SOW 交唔交到一個 production workload，唔係我自己會唔會收同一個價。
 
-我第一步係重組個數：邊啲角色、幾多日、咩 rate。粗略嘅市場參考係：香港或新加坡 onshore integrator 顧問通常每日八百至千八美元，offshore 就幾百。呢啲係行規，但好快話到我知個價係塞咗資深人日，定係平得可疑。
+我第一步係重組個數：邊啲角色、幾多日、咩 rate。粗略嘅市場參考係：香港或新加坡 onshore integrator consultant 通常每日八百至千八美元，offshore 就幾百。呢啲係行規，但好快話到我知個價係塞咗資深人日，定係平得可疑。
 
-平我反而更擔心。Fixed-price SOW 報得太低，通常代表 partner 打算靠 change request 賺返啲 margin，或者未明啲 data 工作。所以第二樣我讀假設嗰頁：邊個提供 data access、幾時、咩質素、俾唔到又點。
+平我反而更擔心。Fixed-price SOW 報得太低，通常代表 partner 打算靠 change request 賺返啲 margin，或者未明啲 data 工作。所以第二樣我讀假設嗰頁：邊個提供 data access、幾時、咩 quality、俾唔到又點。
 
 第三係 acceptance criteria：客唔客觀、有冇 change control 條款。第四係睇缺咗乜：有冇包營運同交接，定係去到 go-live 就完。
 
@@ -752,11 +752,11 @@ Last, a ratio check. If the services cost four hundred thousand and the workload
     cat: 'commercial',
     q: {
       en: `What does a healthy partner funnel look like, and how do you diagnose where it is stuck?`,
-      zh: `一個健康嘅 partner 漏斗係點？你點診斷佢卡喺邊度？`,
+      zh: `一個健康嘅 partner funnel 係點？你點診斷佢卡喺邊度？`,
     },
     assessing: {
       en: `Analytical method. The interviewer wants a staged funnel that runs past the signature into production and consumption, the two measures per stage (conversion and time), and a diagnostic habit of segmenting and then reading real deals. Invented benchmark percentages presented as fact count against you.`,
-      zh: `分析方法。面試官想聽一個有階段、一路行過簽約去到 production 同 consumption 嘅漏斗，每個階段兩個量度（轉化率同時間），同埋先分組、再睇真實 deal 嘅診斷習慣。將自己作嘅 benchmark 百分比當事實講會扣分。`,
+      zh: `分析方法。面試官想聽一個有階段、一路行過簽約去到 production 同 consumption 嘅 funnel，每個階段兩個量度（conversion rate 同時間），同埋先分組、再睇真實 deal 嘅診斷習慣。將自己作嘅 benchmark 百分比當事實講會扣分。`,
     },
     framework: {
       en: `1. Draw the stages end to end, past closed-won to production and consumption ramp.
@@ -765,7 +765,7 @@ Last, a ratio check. If the services cost four hundred thousand and the workload
 4. Segment the weak stage (partner, country, industry, deal size) to see whether the problem is general or local.
 5. Read five real deals at that stage to find the cause before prescribing a fix.`,
       zh: `1. 由頭到尾畫出各階段，行過 closed-won 去到 production 同 consumption 爬升。
-2. 每個階段量兩樣：轉化率同停留時間。
+2. 每個階段量兩樣：conversion rate 同停留時間。
 3. 同自己嘅歷史或者最好嗰組比，唔係同一個作出嚟嘅 benchmark 比。
 4. 將弱嗰個階段分組（partner、國家、行業、deal 大細），睇問題係普遍定局部。
 5. 讀嗰個階段五單真 deal 搵原因，先好開藥。`,
@@ -778,23 +778,23 @@ Diagnosis is finding the step where one of those two breaks. Let me use made-up 
 Then I segment that step. Is it every partner or two of them? One country? One type of use case? And then I read five actual stalled deals, because the cause is never in the dashboard. In my experience there's a short list of patterns. Lots of workshops and few pilots means weak qualification. Pilots that don't convert usually have no business owner or the data isn't ready. Signed but slow to go live points to partner delivery capacity or the customer's procurement. Live but flat consumption is an adoption problem.
 
 Each of those has a different fix and a different owner, which is why I'd resist a general "improve the funnel" initiative. I'd also be careful with benchmarks. I'd compare each segment with our own best segment, because I don't have a reliable external number for what conversion "should" be.`,
-      zh: `健康嘅意思係個漏斗一路去到 consumption 都保持到形狀，唔止去到簽約。我會咁排：qualified opportunity、workshop 或 assessment、pilot、production 決定、go-live，同六個月同十二個月嘅 consumption 對計劃。每一步我睇兩個數：轉化率，同 deal 喺嗰度停幾耐。
+      zh: `健康嘅意思係個 funnel 一路去到 consumption 都保持到形狀，唔止去到簽約。我會咁排：qualified opportunity、workshop 或 assessment、pilot、production 決定、go-live，同六個月同十二個月嘅 consumption 對計劃。每一步我睇兩個數：conversion rate，同 deal 喺嗰度停幾耐。
 
 診斷就係搵出邊一步其中一個數斷咗。我用虛構數字講：一百個 workshop、三十個 pilot、六個上 production。團隊嘅本能係做多啲 workshop。但數字講相反：頂部冇問題，五個 pilot 死四個。
 
-之後我將嗰一步分組。係個個 partner 都係，定係其中兩間？一個國家？一類 use case？然後我會讀五單真係卡住嘅 deal，因為原因永遠唔喺 dashboard 入面。以我經驗，模式得幾種。Workshop 多、pilot 少，即係 qualification 弱。Pilot 轉化唔到，通常係冇業務負責人或者數據未 ready。簽咗但遲遲未 go-live，指向 partner 交付 capacity 或者客嘅採購。Live 咗但 consumption 平，係採用問題。
+之後我將嗰一步分組。係個個 partner 都係，定係其中兩間？一個國家？一類 use case？然後我會讀五單真係卡住嘅 deal，因為原因永遠唔喺 dashboard 入面。以我經驗，模式得幾種。Workshop 多、pilot 少，即係 qualification 弱。Pilot conversion 唔到，通常係冇業務負責人或者 data 未 ready。簽咗但遲遲未 go-live，指向 partner delivery capacity 或者客嘅 procurement。Live 咗但 consumption 平，係採用問題。
 
-每一種嘅解法同負責人都唔同，所以我會抗拒一個籠統嘅「改善漏斗」計劃。Benchmark 我亦會小心用。我會將每一組同我哋自己最好嗰組比，因為我冇一個可靠嘅外部數字話轉化率「應該」係幾多。`,
+每一種嘅解法同負責人都唔同，所以我會抗拒一個籠統嘅「改善 funnel」計劃。Benchmark 我亦會小心用。我會將每一組同我哋自己最好嗰組比，因為我冇一個可靠嘅外部數字話 conversion rate「應該」係幾多。`,
     },
     weak: {
       en: `A healthy funnel has three times pipeline coverage and a steady flow of deal registrations from partners. Industry best practice is a thirty percent conversion from pilot to production. If the funnel is stuck I'd work with the partners to generate more pipeline through joint marketing events and enablement, because more at the top always means more at the bottom.`,
       why: {
         en: `It stops at signature, quotes a "best practice" percentage with no source, and prescribes more top-of-funnel activity without finding where the loss is. The interviewer concludes the candidate manages activity, not conversion, and is comfortable asserting numbers he cannot support.`,
-        zh: `去到簽約就停、引用一個冇出處嘅「best practice」百分比、未搵到邊度漏就開藥叫做多啲漏斗頂部活動。面試官會覺得呢個人管理嘅係活動量唔係轉化，仲好自在咁講一啲撐唔住嘅數字。`,
+        zh: `去到簽約就停、引用一個冇出處嘅「best practice」百分比、未搵到邊度漏就開藥叫做多啲 funnel 頂部活動。面試官會覺得呢個人管理嘅係活動量唔係 conversion，仲好自在咁講一啲撐唔住嘅數字。`,
       },
     },
     followups: [
-      { en: `Your data shows pilots convert at twice the rate with one partner than with the rest. What do you do with that?`, zh: `數據顯示其中一間 partner 嘅 pilot 轉化率係其他嘅兩倍。你會點用呢個發現？` },
+      { en: `Your data shows pilots convert at twice the rate with one partner than with the rest. What do you do with that?`, zh: `Data 顯示其中一間 partner 嘅 pilot conversion rate 係其他嘅兩倍。你會點用呢個發現？` },
       { en: `Time in stage is fine but deal size is shrinking every quarter. What might be happening?`, zh: `停留時間正常，但 deal 大細每季都縮。可能發生緊乜？` },
       { en: `Which of these stages would you trust an AI agent to monitor for you, and what would you ask it to flag?`, zh: `邊啲階段你會放心交俾 AI agent 幫你監察？你會叫佢 flag 乜？` },
       { en: `How do you handle the fact that stage definitions differ between countries?`, zh: `各國對階段嘅定義唔同，你點處理？` },
@@ -818,7 +818,7 @@ Each of those has a different fix and a different owner, which is why I'd resist
 4. Balance back-loading against the partner's cash flow and bench cost.
 5. Decide in advance what happens when the customer, not the partner, causes the miss.`,
       zh: `1. 講明你想買乜：一個上咗 production 而且持續有人用嘅 workload。
-2. 將付款沿住條路分期（開始、go-live、之後某日嘅使用量）。
+2. 將付款沿住條路分期（開始、go-live、之後某日嘅使 usage）。
 3. 揀 partner 影響到、你又可以客觀量度嘅 milestone。
 4. 喺「押後付款」同 partner 嘅現金流、bench 成本之間取平衡。
 5. 事先決定如果未達標係客而唔係 partner 造成，點處理。`,
@@ -839,7 +839,7 @@ I'd watch one side effect too. A partner paid on consumption has no incentive to
 
 假設分三期。細啲嗰期喺簽 SOW 同 kickoff 俾，因為 partner 要配人，第一日就要現金。第二期喺 go-live，以 workload 喺 production 行緊為證。第三期喺 consumption 去到講好嘅水平，譬如第九十日同第一百八十日。
 
-有兩個取捨要緊。第一係現金。如果我將七成推到最後，一間廿人嘅 boutique 根本玩唔起，我就淨返大 partner。所以比例應該按 partner 規模而唔同。第二係控制權。Consumption 取決於客嘅採用，partner 影響到但話唔到事。所以我會將金額 milestone 同啲貼近 partner 工作嘅 milestone 撈埋，例如載入咗幾多數據、活躍用戶、第二個 use case 上線。如果客凍結成個計劃點算，我亦會事先講好。
+有兩個 trade-off 要緊。第一係現金。如果我將七成推到最後，一間廿人嘅 boutique 根本玩唔起，我就淨返大 partner。所以比例應該按 partner 規模而唔同。第二係控制權。Consumption 取決於客嘅採用，partner 影響到但話唔到事。所以我會將金額 milestone 同啲貼近 partner 工作嘅 milestone 撈埋，例如載入咗幾多 data、活躍 user、第二個 use case go-live。如果客凍結成個計劃點算，我亦會事先講好。
 
 仲有一個副作用我會留意。按 consumption 收錢嘅 partner 冇誘因幫客優化張單，所以我會將成本效益留喺 acceptance criteria 入面。`,
     },
@@ -853,7 +853,7 @@ I'd watch one side effect too. A partner paid on consumption has no incentive to
     followups: [
       { en: `The workload went live but consumption is at forty percent of plan after six months. Does the partner get the last tranche?`, zh: `Workload go-live 咗，但六個月後 consumption 只係計劃嘅四成。Partner 攞唔攞到最後一期？` },
       { en: `How would you stop a partner from inflating consumption to hit a milestone, for example with inefficient queries?`, zh: `你點防止 partner 為咗達標而谷大 consumption，例如用低效嘅 query？` },
-      { en: `What milestone would you use for an agent deployment where usage is priced per seat, not per query?`, zh: `如果 agent 部署係按 seat 而唔係按 query 收費，你會用咩 milestone？` },
+      { en: `What milestone would you use for an agent deployment where usage is priced per seat, not per query?`, zh: `如果 agent deployment 係按 seat 而唔係按 query 收費，你會用咩 milestone？` },
     ],
   },
   {
@@ -893,11 +893,11 @@ The one thing I would check is what kind of "optimisation" it was. Removing wast
 
 計下條數。一年一百萬美元嘅賬單，三成即係三十萬 consumption 冇咗。如果 account seller 係按 consumption 計數，呢個係真窿，所以我會喺優化開始之前搵嗰位 seller 傾，唔係之後。Google 嘅計劃點處理我唔知，但呢個張力每間雲 vendor 都有。
 
-點解仍然係好事。客為浪費俾錢，遲早會發現，通常係對手或者自己財務部話佢知，到時傾嘅就係信任問題。見過單位成本跌嘅 CFO，先會批下一個 workload。喺 data 平台，慳到嘅錢大部分只係基本衛生，例如將 table 做 partition 令 query 掃少啲，或者將穩定嘅 workload 由 on-demand 轉去 committed capacity。呢啲本來就係合格 partner 應該做嘅。
+點解仍然係好事。客為浪費俾錢，遲早會發現，通常係 competitor 或者自己財務部話佢知，到時傾嘅就係信任問題。見過單位成本跌嘅 CFO，先會批下一個 workload。喺 data platform，慳到嘅錢大部分只係基本衛生，例如將 table 做 partition 令 query 掃少啲，或者將穩定嘅 workload 由 on-demand 轉去 committed capacity。呢啲本來就係合格 partner 應該做嘅。
 
 所以我嘅工作係將慳到嘅錢變成下一場對話嘅開頭。嗰三十萬變成第二個 use case 嘅 budget，我會要 partner 喺交節省報告嘅同一個會議就帶埋呢份提案嚟。對 partner 嚟講，優化亦係有錢收、可以重複做嘅工作。
 
-我會查一樣嘢：嗰次係邊一種「優化」。除走浪費係健康。如果賬單跌係因為 workload 搬咗去第二個平台，就係另一場對話。`,
+我會查一樣嘢：嗰次係邊一種「優化」。除走浪費係健康。如果賬單跌係因為 workload 搬咗去第二個 platform，就係另一場對話。`,
     },
     weak: {
       en: `It's bad in the short term because we lose consumption revenue and it makes it harder for the team to hit the number. I'd have a conversation with the partner about aligning on growth priorities, since they are supposed to help us grow the account, not shrink it. Maybe the optimisation could be phased so it doesn't hit this quarter.`,
@@ -932,7 +932,7 @@ The one thing I would check is what kind of "optimisation" it was. Removing wast
       zh: `1. 講出你對術語嘅理解，標明係理解 [!assume]。
 2. 整理一條有日期嘅時間線：邊個同客做過乜。
 3. 問客想點；客嘅取向大過你嘅流程。
-4. 一致咁套用成文規則，快啲決定，因為拖延只會幫對手。
+4. 一致咁套用成文規則，快啲決定，因為拖延只會幫 competitor。
 5. 親自將決定連原因話俾輸嗰方知，再補返造成爭議嘅含糊位。`,
     },
     strong: {
@@ -947,7 +947,7 @@ I'd make the call inside a week and phone the losing partner myself, with the re
 Afterwards I'd fix whatever in the rule allowed two valid registrations to exist.`,
       zh: `快、按事實，而且客嘅睇法最重。
 
-先講個詞：我理解「deal registration SLA」係一個承諾嘅回覆時間，即係 partner 登記咗機會之後，喺指定日數內會收到得或者唔得。實際規則我唔知，所以呢個係我嘅理解。佢重要嘅原因，同呢單爭議點解急係同一個：一日冇人知單 deal 屬於邊個，兩間 partner 都唔會落本，而對手就會用呢幾個星期。
+先講個詞：我理解「deal registration SLA」係一個承諾嘅回覆時間，即係 partner 登記咗機會之後，喺指定日數內會收到得或者唔得。實際規則我唔知，所以呢個係我嘅理解。佢重要嘅原因，同呢單爭議點解急係同一個：一日冇人知單 deal 屬於邊個，兩間 partner 都唔會落本，而 competitor 就會用呢幾個星期。
 
 所以我會喺幾日內做三樣嘢。整理一條有日期嘅時間線：邊個幾時登記、各自攞得出乜證明同客做過實事，例如會議、提案或者有名有姓嘅 sponsor。登記背後乜都冇嘅，就係霸位。之後問 account seller，適合嘅話直接問客，佢哋當邊間係呢件事嘅 partner。客決定同邊個買，唔理我個流程點寫。再之後套用成文規則，對邊個都一樣咁套。
 
@@ -964,7 +964,7 @@ Afterwards I'd fix whatever in the rule allowed two valid registrations to exist
     },
     followups: [
       { en: `The partner that registered first is your largest; the one doing the real work is small. Does that affect your ruling?`, zh: `先登記嗰間係你最大嘅 partner，真係做嘢嗰間好細。會唔會影響你嘅裁決？` },
-      { en: `The losing partner's CEO threatens to take the deal to a competing cloud. How do you respond?`, zh: `輸嗰間 partner 個 CEO 威脅將單 deal 帶去對手嘅雲。你點回應？` },
+      { en: `The losing partner's CEO threatens to take the deal to a competing cloud. How do you respond?`, zh: `輸嗰間 partner 個 CEO 威脅將單 deal 帶去 competitor 嘅雲。你點回應？` },
       { en: `What turnaround time would you want for registration decisions, and what would it cost to deliver it?`, zh: `登記決定你想要幾快嘅回覆時間？做到嘅代價係乜？` },
     ],
   },
@@ -1002,9 +1002,9 @@ Then I'd make the partner's value concrete in the seller's terms, or admit there
 If it brings none, the seller is right, and I'd tell the partner's executive that myself and bring them a different opportunity where they do fit. I've sat in that executive's chair. What a partner resents is rarely the "no". It's finding out from the customer. [Use your own example if you have one.]
 
 If they do work together, I'd get thirty minutes with both and leave with a single page: who owns which relationship, who presents what, and a weekly fifteen-minute call until close. Most of this conflict comes from ambiguity. Very little of it comes from bad intent.`,
-      zh: `我會先單獨搵 seller，問一條問題：你上次同 partner 合作發生咗乜事？「我直接做」背後通常有個具體故事：有 partner 拖慢單 deal、帶咗對手嘅產品入嚟，或者將 services 減價再賴個平台。Seller 點出糧我評論唔到，因為我唔知 Google 嘅計劃。但任何揹數嘅 seller 都想要速度同控制權，好合理。
+      zh: `我會先單獨搵 seller，問一條問題：你上次同 partner 合作發生咗乜事？「我直接做」背後通常有個具體故事：有 partner 拖慢單 deal、帶咗 competitor 嘅產品入嚟，或者將 services 減價再賴個 platform。Seller 點出糧我評論唔到，因為我唔知 Google 嘅計劃。但任何揹數嘅 seller 都想要速度同控制權，好合理。
 
-之後我會用 seller 嘅語言講清楚 partner 嘅價值，或者承認冇。對 seller 有價值嘅嘢有三樣：一份現成合約，慳返幾個月採購；交付人手，將簽咗嘅 commitment 變成實際使用量；行業知識，贏到業務 sponsor。如果 partner 喺呢單 deal 帶到其中一樣，我會用 seller 自己個 forecast 計條數俾佢睇。
+之後我會用 seller 嘅語言講清楚 partner 嘅價值，或者承認冇。對 seller 有價值嘅嘢有三樣：一份現成 contract，慳返幾個月 procurement；delivery 人手，將簽咗嘅 commitment 變成實際使 usage；行業知識，贏到業務 sponsor。如果 partner 喺呢單 deal 帶到其中一樣，我會用 seller 自己個 forecast 計條數俾佢睇。
 
 如果一樣都帶唔到，咁 seller 啱，我會親自同 partner 個高層講，再帶另一個啱佢哋嘅機會俾佢哋。嗰位高層個位我坐過。Partner 唔忿嘅好少係個「唔得」，而係要由客口中先知道。［有嘅話用你自己嘅例子。］
 
@@ -1014,7 +1014,7 @@ If they do work together, I'd get thirty minutes with both and leave with a sing
       en: `I'd remind the seller that Google is a partner-first company and that working with partners is the expected way of doing business here. Then I'd set up a meeting between the seller and the partner executive to build the relationship and find a win-win. If the seller still refuses, I'd escalate to the sales manager to make sure the partner is included.`,
       why: {
         en: `It answers with policy and escalation instead of the seller's incentive, and never considers that the partner may add nothing on this deal. Forcing a partner onto a seller creates a silent enemy in the field. The interviewer concludes the candidate would lose the sellers' trust within a quarter.`,
-        zh: `用政策同 escalation 去答，冇理 seller 嘅誘因，亦冇諗過 partner 喺呢單 deal 可能真係冇貢獻。夾硬塞個 partner 俾 seller，只會喺前線多個唔出聲嘅敵人。面試官會覺得呢個人一季之內就失去 seller 嘅信任。`,
+        zh: `用 policy 同 escalation 去答，冇理 seller 嘅誘因，亦冇諗過 partner 喺呢單 deal 可能真係冇貢獻。夾硬塞個 partner 俾 seller，只會喺前線多個唔出聲嘅敵人。面試官會覺得呢個人一季之內就失去 seller 嘅信任。`,
       },
     },
     followups: [
@@ -1041,7 +1041,7 @@ If they do work together, I'd get thirty minutes with both and leave with a sing
 4. Deliver something for them before you need something from them; credit them in public.
 5. When you disagree, escalate together and openly, with both positions written down.`,
       zh: `1. 搞清楚每個部門按乜嘢計數；呢個係佢哋肯幫你嘅唯一原因。
-2. 將你嘅要求包裝成佢哋指標上嘅進展，連證據。
+2. 將你嘅要求包裝成佢哋 metric 上嘅進展，連證據。
 3. 第一個要求要細、具體、有期限。
 4. 未要人幫之前先幫人做啲嘢；公開歸功於佢哋。
 5. 意見不合就一齊、公開咁 escalate，兩邊立場都寫低。`,
@@ -1054,9 +1054,9 @@ The mechanics I use are fairly plain. A specific, small first ask: "can your tea
 I'd add that I've done this from a weaker position than the one you're describing. Running an SI, I had no authority over any vendor's sellers, and the business depended on them choosing to bring us in. [Use your own example: a time you got a vendor team to back your firm on a deal, and what you offered them.]
 
 When there's a real disagreement, I escalate with the other person and not around them: one page, both views, a decision requested. I'd do that rarely, because each escalation spends trust.`,
-      zh: `靠搞清楚每個組按乜嘢計數，再用嗰套語言提出要求。銷售主管關心今季條數。Product manager 關心 adoption，同由真實部署攞到乾淨嘅 feedback。國家主管關心本地條數同唔好有驚嚇。冇一個係按我個 partner 計劃計數，所以如果我走去話「請支持 partner 策略」，只會得到禮貌嘅同意，然後乜都冇。
+      zh: `靠搞清楚每個組按乜嘢計數，再用嗰套語言提出要求。sales 主管關心今季條數。Product manager 關心 adoption，同由真實 deployment 攞到乾淨嘅 feedback。國家主管關心本地條數同唔好有驚嚇。冇一個係按我個 partner 計劃計數，所以如果我走去話「請支持 partner 策略」，只會得到禮貌嘅同意，然後乜都冇。
 
-我用嘅做法好平實。第一個要求要具體同細：「你隊人今個月可唔可以帶呢間 partner 入呢兩個 account」，唔係一個 programme。用證據唔用意見：當我攞得出數據，顯示喺佢哋自己地盤，有準備嘅 partner 參與嘅 deal 成交快啲，我就唔需要權力。先俾後攞：partner 嘅前線 feedback 對 product 團隊好有價值，整理成用得嘅形式帶俾佢哋，就賺到下一次對話。仲有白紙黑字歸功於幫過手嘅人。
+我用嘅做法好平實。第一個要求要具體同細：「你隊人今個月可唔可以帶呢間 partner 入呢兩個 account」，唔係一個 programme。用證據唔用意見：當我攞得出 data，顯示喺佢哋自己地盤，有準備嘅 partner 參與嘅 deal 成交快啲，我就唔需要權力。先俾後攞：partner 嘅前線 feedback 對 product 團隊好有價值，整理成用得嘅形式帶俾佢哋，就賺到下一次對話。仲有白紙黑字歸功於幫過手嘅人。
 
 我想補充，我試過喺一個比你描述更弱嘅位置做呢件事。做 SI 嗰陣，我對任何 vendor 嘅 seller 都冇權力，但盤生意就係靠佢哋自願帶我哋入場。［用你自己嘅例子：有一次你令 vendor 團隊喺一單 deal 撐你間公司，你俾咗佢哋乜。］
 
@@ -1066,7 +1066,7 @@ When there's a real disagreement, I escalate with the other person and not aroun
       en: `I'm a strong relationship builder and I've always been able to get people on board with my vision. I would invest time in building trust with all the key stakeholders, communicate the strategy clearly and make sure everyone understands the importance of the partner ecosystem. If someone isn't cooperating, I would escalate to leadership to get alignment.`,
       why: {
         en: `Self-description in place of method. "My vision" and "the importance of partners" are about the candidate's agenda, not the other functions' measures, and escalation appears as the first tool for non-cooperation. The interviewer hears a CEO used to being obeyed.`,
-        zh: `用自我形容代替方法。「我嘅 vision」同「partner 嘅重要性」講嘅係候選人自己嘅議程，唔係其他部門嘅指標；人哋唔合作，第一招就係 escalate。面試官聽到嘅係一個慣咗人哋聽佢話嘅 CEO。`,
+        zh: `用自我形容代替方法。「我嘅 vision」同「partner 嘅重要性」講嘅係候選人自己嘅議程，唔係其他部門嘅 metric；人哋唔合作，第一招就係 escalate。面試官聽到嘅係一個慣咗人哋聽佢話嘅 CEO。`,
       },
     },
     followups: [
@@ -1122,7 +1122,7 @@ Then a short written note the same day, so the no doesn't get softened into a ma
       en: `I would be very diplomatic and make sure to preserve the relationship. I'd explain that unfortunately our internal policies don't allow it at this time, but that we really value the partnership and will keep exploring options. I'd probably send a carefully worded email first so they have time to digest it, and then follow up with a call.`,
       why: {
         en: `Email first, blame policy, and leave the door ambiguously open: three ways of avoiding the conversation. A partner CEO reads "keep exploring options" as "maybe", and the issue returns bigger. The interviewer concludes the candidate lacks the presence the role names as a requirement.`,
-        zh: `先出 email、賴政策、再留個含糊嘅尾巴：三種逃避對話嘅方法。Partner 個 CEO 會將「繼續探討」讀成「可能得」，個問題下次返嚟只會更大。面試官會覺得呢個人冇 JD 點名要求嘅高層氣場。`,
+        zh: `先出 email、賴 policy、再留個含糊嘅尾巴：三種逃避對話嘅方法。Partner 個 CEO 會將「繼續探討」讀成「可能得」，個問題下次返嚟只會更大。面試官會覺得呢個人冇 JD 點名要求嘅高層氣場。`,
       },
     },
     followups: [
@@ -1136,7 +1136,7 @@ Then a short written note the same day, so the no doesn't get softened into a ma
     cat: 'leadership',
     q: {
       en: `It is week eight of the quarter and you can see the regional number will be missed. How do you tell your VP?`,
-      zh: `一季嘅第八個星期，你睇到區域條數會達唔到。你點同你個 VP 講？`,
+      zh: `一季嘅第八個星期，你睇到 region 條數會達唔到。你點同你個 VP 講？`,
     },
     assessing: {
       en: `Clarity and accountability with bad news, which the job description calls "distilling telemetry into action-oriented decisions". The interviewer checks for a headline number with a range, a cause that is analysed and not blamed, recovery actions with owners, and a specific ask.`,
@@ -1166,7 +1166,7 @@ A few things I'd take care over. I wouldn't give a single-point forecast I can't
 Running my own company taught me that people forgive a miss explained early far more easily than one explained well but late.`,
       zh: `當日講，五句講完，而且要趕喺 forecast 會議之前，唔好等佢喺會上先發現。
 
-用虛構數字，聽落會係咁：「我哋會落喺區域目標嘅 85 至 90%，差距大約四百萬。三分之二係三單滑咗去下季嘅 deal，兩單卡喺客嘅採購，一單係我哋冇咗 sponsor。另外三分之一係結構性：有個市場嘅 production go-live 慢咗六個星期，因為當地 partner 唔夠工程師。今季我可以靠提前兩個 expansion 追返大約一百萬，另外有一樣嘢需要你幫手。」
+用虛構數字，聽落會係咁：「我哋會落喺 region 目標嘅 85 至 90%，差距大約四百萬。三分之二係三單滑咗去下季嘅 deal，兩單卡喺客嘅 procurement，一單係我哋冇咗 sponsor。另外三分之一係結構性：有個市場嘅 production go-live 慢咗六個星期，因為當地 partner 唔夠工程師。今季我可以靠提前兩個 expansion 追返大約一百萬，另外有一樣嘢需要你幫手。」
 
 我會保留五個元素：落點嘅範圍、差距幾大、原因分開邊啲係時間問題邊啲係真問題、有個我自己信嘅數字嘅補救，同一個要求。
 
@@ -1192,11 +1192,11 @@ Running my own company taught me that people forgive a miss explained early far 
     cat: 'leadership',
     q: {
       en: `You are handed a regional dashboard: eight countries, forty metrics, thirty partners. You have ten minutes with a VP tomorrow. What do you do with it?`,
-      zh: `有人交個區域 dashboard 俾你：八個國家、四十個指標、三十間 partner。聽日你同 VP 有十分鐘。你會點處理？`,
+      zh: `有人交個 region dashboard 俾你：八個國家、四十個 metric、三十間 partner。聽日你同 VP 有十分鐘。你會點處理？`,
     },
     assessing: {
       en: `The core executive skill in the job description: turning complex regional data into one clear decision. The interviewer watches whether you start from the decision instead of the data, check definitions before trusting numbers, and are prepared to leave most of it out.`,
-      zh: `JD 入面最核心嘅高層技能：將複雜嘅區域數據變成一個清晰決定。面試官會睇你係咪由決定而唔係由數據出發、信數字之前有冇查定義，同埋捨唔捨得刪走大部分內容。`,
+      zh: `JD 入面最核心嘅高層技能：將複雜嘅 region data 變成一個清晰決定。面試官會睇你係咪由決定而唔係由 data 出發、信數字之前有冇查定義，同埋捨唔捨得刪走大部分內容。`,
     },
     framework: {
       en: `1. Ask what decision this VP can make this month; work backwards from it.
@@ -1220,13 +1220,13 @@ The ten minutes then run like this. One sentence of recommendation: "Move two pa
 I'd use an AI agent to do the first pass across the forty metrics and flag outliers. It's fast and good at that. But I'd verify the two or three numbers I'm going to say aloud against the source system myself.
 
 The discipline is leaving things out. If I show a VP eight interesting findings, I've handed my job back to them.`,
-      zh: `頭半個鐘我會擺低個 dashboard，先寫低呢位 VP 今個月實際做得到咩決定。通常得三類：調人、調錢，或者改優先次序。四十個指標有幾有用，只在乎佢哋話唔話到我知應該建議邊一樣。
+      zh: `頭半個鐘我會擺低個 dashboard，先寫低呢位 VP 今個月實際做得到咩決定。通常得三類：調人、調錢，或者改優先次序。四十個 metric 有幾有用，只在乎佢哋話唔話到我知應該建議邊一樣。
 
-之後我先入數據搵最大而又解釋唔到嘅差異。舉個示意例子：假設兩個市場數量相若，但其中一個嘅 pilot 上 production 比率係另一個嘅三倍。呢個就係主線。信佢之前我要查兩樣。兩個國家計「production」嘅方法一唔一樣？以我經驗，定義喺唔同團隊之間會走樣。同埋講緊三十單定三單？
+之後我先入 data 搵最大而又解釋唔到嘅差異。舉個示意例子：假設兩個市場數量相若，但其中一個嘅 pilot 上 production 比率係另一個嘅三倍。呢個就係主線。信佢之前我要查兩樣。兩個國家計「production」嘅方法一唔一樣？以我經驗，定義喺唔同團隊之間會走樣。同埋講緊三十單定三單？
 
 嗰十分鐘會係咁：一句建議：「將兩個 partner manager 同大約三分一 pilot budget 由 A 市場調去 B 市場，為期兩季。」三個支持嘅數字。我考慮過但否決咗嘅選項同原因。主要風險。同埋我需要 VP 做乜。其餘全部係附錄，有人問先打開。
 
-第一輪掃四十個指標、標出異常值，我會交俾 AI agent 做，佢又快又擅長。但我準備開口講嗰兩三個數字，我會親自對返 source system。
+第一輪掃四十個 metric、標出異常值，我會交俾 AI agent 做，佢又快又擅長。但我準備開口講嗰兩三個數字，我會親自對返 source system。
 
 真正嘅紀律係捨得刪。如果我俾 VP 睇八個有趣發現，即係將我份工交返俾佢。`,
     },
@@ -1234,14 +1234,14 @@ The discipline is leaving things out. If I show a VP eight interesting findings,
       en: `I'd go through the dashboard carefully and prepare a summary of the key highlights and lowlights for each country, so the VP gets a complete picture of the region. I'd use colour coding to show which metrics are on track and which are behind, and I'd be ready to answer any detailed questions on the data. VPs like to see that you know your numbers.`,
       why: {
         en: `It compresses the dashboard into a smaller dashboard. There is no decision, no recommendation and no ask, so the VP must do the synthesis in the meeting. The interviewer concludes the candidate reports information instead of driving decisions.`,
-        zh: `將個 dashboard 壓縮成一個細啲嘅 dashboard。冇決定、冇建議、冇要求，個 VP 要喺會議入面自己做綜合。面試官會覺得呢個人係報告資訊，唔係推動決定。`,
+        zh: `將個 dashboard compression 成一個細啲嘅 dashboard。冇決定、冇建議、冇要求，個 VP 要喺會議入面自己做綜合。面試官會覺得呢個人係報告資訊，唔係推動決定。`,
       },
     },
     followups: [
       { en: `The VP disagrees with your recommendation in the first minute. What do you do with the remaining nine?`, zh: `VP 第一分鐘就唔同意你嘅建議。剩返九分鐘你點用？` },
       { en: `How do you know the difference between the two markets is not just noise?`, zh: `你點知兩個市場嘅差異唔係純粹雜訊？` },
       { en: `What makes a scorecard "governed", and why does that matter for what you just described?`, zh: `乜嘢令一個 scorecard 算係「governed」？對你啱啱講嘅嘢有咩重要？` },
-      { en: `Which metric on a typical partner dashboard would you delete first?`, zh: `一般 partner dashboard 上面，你第一個會刪邊個指標？` },
+      { en: `Which metric on a typical partner dashboard would you delete first?`, zh: `一般 partner dashboard 上面，你第一個會刪邊個 metric？` },
     ],
   },
   {
@@ -1253,7 +1253,7 @@ The discipline is leaving things out. If I show a VP eight interesting findings,
     },
     assessing: {
       en: `The job description asks for "daily use of governed scorecards and AI agents". The interviewer wants specific, real workflows, a validation method that goes beyond "I check it", and awareness of data confidentiality. This is where a hands-on builder should be clearly above other candidates.`,
-      zh: `JD 要求「日常使用 governed scorecard 同 AI agent」。面試官想聽具體、真實嘅工作流程，一套唔止「我會 check」嘅驗證方法，同埋對數據保密嘅意識。落手做嘢嘅 builder 應該喺呢題明顯拋離其他候選人。`,
+      zh: `JD 要求「日常使用 governed scorecard 同 AI agent」。面試官想聽具體、真實嘅工作流程，一套唔止「我會 check」嘅驗證方法，同埋對 data 保密嘅意識。落手做嘢嘅 builder 應該喺呢題明顯拋離其他候選人。`,
     },
     framework: {
       en: `1. Name two or three real, recurring tasks, not "productivity".
@@ -1264,8 +1264,8 @@ The discipline is leaving things out. If I show a VP eight interesting findings,
       zh: `1. 講兩三個真實、重複做嘅工作，唔係一句「提升生產力」。
 2. 每一個講明 agent 做乜、你自己仲做乜。
 3. 按風險解釋驗證：邊啲次次查、邊啲抽查、邊啲用固定測試集試。
-4. 講數據規則：咩資料入咩工具。
-5. 對應返呢份工嘅工作（whitespace、partner pitch、漏斗診斷），但唔好扮識內部工具。`,
+4. 講 data 規則：咩資料入咩工具。
+5. 對應返呢份工嘅工作（whitespace、partner pitch、funnel 診斷），但唔好扮識內部工具。`,
     },
     strong: {
       en: `Every day, and I build some of them myself, so I'll be specific.
@@ -1285,20 +1285,20 @@ In this role I'd expect to apply the same habits to whitespace segmentation, tai
 
 上面仲有兩條規則。Agent 提議，人決定：agent 唔會自己對外發嘢或者改 forecast。同埋客或 partner 嘅機密資料，只可以放入公司批准咗嘅工具。
 
-喺呢個職位，我預計會將同一套習慣用喺 whitespace 分層、度身訂造 partner pitch 同搵漏斗問題。你哋內部有咩工具我唔知，但呢套紀律搬得過嚟：數字要有一個 governed 嘅來源，上面再放一個我審計得到嘅 agent。`,
+喺呢個職位，我預計會將同一套習慣用喺 whitespace 分層、度身訂造 partner pitch 同搵 funnel 問題。你哋內部有咩工具我唔知，但呢套紀律搬得過嚟：數字要有一個 governed 嘅來源，上面再放一個我 audit 得到嘅 agent。`,
     },
     weak: {
       en: `I use AI all the time. I use ChatGPT and Gemini to write emails, summarise documents and prepare presentations, and it has made me at least fifty percent more productive. I always review the output before sending it. I think everyone on the team should be using AI, and I'd make it a priority to drive AI adoption across the partner organisation.`,
       why: {
         en: `Consumer-level use described in general terms, an unsupported productivity figure, and "I review it" as the whole validation method. Nothing on evaluation, sources or data handling. For a candidate who actually builds AI products this undersells him badly; the interviewer would rank him as an ordinary user.`,
-        zh: `用籠統說話形容消費者級別嘅用法、一個冇根據嘅生產力數字，成套驗證方法就得「我會睇一次」。冇提 evaluation、來源或者數據處理。對一個真係有做 AI 產品嘅候選人嚟講，咁答係嚴重賣平自己；面試官只會當佢係普通用戶。`,
+        zh: `用籠統說話形容消費者級別嘅用法、一個冇根據嘅生產力數字，成套驗證方法就得「我會睇一次」。冇提 evaluation、來源或者 data 處理。對一個真係有做 AI 產品嘅候選人嚟講，咁答係嚴重賣平自己；面試官只會當佢係普通 user。`,
       },
     },
     followups: [
       { en: `Tell me about a time an agent gave you something wrong that looked right. How did you catch it?`, zh: `講一次 agent 俾咗啲睇落啱但其實錯嘅嘢你。你點發現？` },
       { en: `How would you get a team of partner managers, some of them sceptical, to work this way?`, zh: `你點令一隊 partner manager（有啲仲好懷疑）都咁樣做嘢？` },
       { en: `What would you never delegate to an agent in this role?`, zh: `喺呢個職位，邊啲嘢你永遠唔會交俾 agent？` },
-      { en: `Describe how you would build a whitespace-segmentation agent: what data, what output, what check?`, zh: `講下你會點起一個 whitespace 分層 agent：用咩數據、出咩結果、點檢查？` },
+      { en: `Describe how you would build a whitespace-segmentation agent: what data, what output, what check?`, zh: `講下你會點起一個 whitespace 分層 agent：用咩 data、出咩結果、點檢查？` },
     ],
   },
   {
@@ -1338,13 +1338,13 @@ What I changed: [a concrete habit. For example, I now ask every sponsor who else
 I'd rather tell you this one than a neat one, because the same misjudgement, believing a partner's stated capacity, is the most expensive error available in the job we're discussing.`,
       zh: `［呢題一定要用你自己嘅真故事。以下係行得通嘅骨架，大約九十秒。每個括號都要填返真係發生過嘅嘢。］
 
-我學到最多嘅一次係［嗰單 deal 或者嗰間 partner，一句講完，連規模］。我當時好確信［你信咗乜，例如個 sponsor 有權簽，或者某間 partner 真係有佢哋講嗰隊交付團隊］。我有理由：［一句］。但我錯咗。
+我學到最多嘅一次係［嗰單 deal 或者嗰間 partner，一句講完，連規模］。我當時好確信［你信咗乜，例如個 sponsor 有權簽，或者某間 partner 真係有佢哋講嗰隊 delivery 團隊］。我有理由：［一句］。但我錯咗。
 
 實際發生嘅係［結果］。代價係［一個數字：收入、幾多個月、同事嘅時間］。
 
 回頭睇，個訊號一早喺度。［你見到但自己解釋咗去嘅具體嘢。例如個 sponsor 從來冇帶過財務入房，或者間 partner 次次都係派同一兩個人嚟。］我低估咗佢，因為我想單 deal 係真嘅。錯就錯喺呢度。對方嘅行為係睇得見嘅，係我揀咗唔去衡量。
 
-我改咗乜：［一個具體習慣。例如我而家會問每個 sponsor 仲有邊個要簽，未見過嗰個人之前唔會 forecast 單 deal。又或者我會叫新 partner 講明團隊係邊幾個，再同其中一個交付主管傾。］呢樣嘢令我少咗啲舒服嘅 forecast。佢亦都［之後有一次個習慣及早捉到問題］。
+我改咗乜：［一個具體習慣。例如我而家會問每個 sponsor 仲有邊個要簽，未見過嗰個人之前唔會 forecast 單 deal。又或者我會叫新 partner 講明團隊係邊幾個，再同其中一個 delivery 主管傾。］呢樣嘢令我少咗啲舒服嘅 forecast。佢亦都［之後有一次個習慣及早捉到問題］。
 
 我寧願講呢個故事多過講個靚仔嘅，因為同一種誤判，即係信晒 partner 自己報嘅 capacity，正係我哋傾緊呢份工入面最貴嘅錯。`,
     },
@@ -1400,9 +1400,9 @@ I'm choosing this. I'm not here because the company needs me to leave it.`,
 
 我放棄嘅係速度同最後話事權。喺自己公司，星期一見到問題，星期三已經改咗。喺呢度，一個好主意要四個團隊同意，而我有啲主意會輸。
 
-我得到嘅係槓桿。做一間顧問公司嘅 CEO，我影響到嘅就係自己隊人同自己啲客。喺呢個職位，一個關於 partner 投資去邊嘅好決定，可以透過幾千個唔係幫我打工嘅人，帶動成個區嘅結果。
+我得到嘅係槓桿。做一間 consultant 公司嘅 CEO，我影響到嘅就係自己隊人同自己啲客。喺呢個職位，一個關於 partner 投資去邊嘅好決定，可以透過幾千個唔係幫我打工嘅人，帶動成個區嘅結果。
 
-冇最終話事權咁做嘢，對我亦唔係新事。我早年喺金融服務業做企業銷售同區域管理，嗰陣一樣唔係我話事。［按你嘅真實經歷調整，再加一個你處理得好嘅 matrix 情況。］而經營一間 SI，實際上就係喺其他公司嘅規則入面過日子。每個 vendor programme、每個客嘅採購流程都係人哋嘅系統，我一直要透過指揮唔到嘅人去攞結果。
+冇最終話事權咁做嘢，對我亦唔係新事。我早年喺金融服務業做企業 sales 同 region 管理，嗰陣一樣唔係我話事。［按你嘅真實經歷調整，再加一個你處理得好嘅 matrix 情況。］而經營一間 SI，實際上就係喺其他公司嘅規則入面過日子。每個 vendor programme、每個客嘅 procurement 流程都係人哋嘅系統，我一直要透過指揮唔到嘅人去攞結果。
 
 我知自己嘅風險係冇耐性：自己決定咗先通知人。所以頭幾個星期我會學清楚呢度實際點做決定，會將提案寫低等人可以改，亦會請你喺我行快過個組織嗰陣早啲話我知。
 
@@ -1412,7 +1412,7 @@ I'm choosing this. I'm not here because the company needs me to leave it.`,
       en: `I don't see it as a big change. As a CEO I already deal with many stakeholders, like clients, staff and investors, so I'm very used to managing complexity. I'm adaptable and a team player. In fact, my entrepreneurial mindset will bring fresh energy and help the team move faster and cut through bureaucracy.`,
       why: {
         en: `Denying the change confirms the fear. Managing stakeholders as the boss is not the same as losing an argument and carrying out the decision anyway. "Cut through bureaucracy" tells a large-company interviewer that he sees their operating model as the problem.`,
-        zh: `否認有改變，正好印證個擔心。以老闆身份管理 stakeholder，同拗輸咗仍然要執行個決定，係兩回事。「打破官僚」呢句會令大公司嘅面試官覺得，佢當人哋嘅運作模式係問題。`,
+        zh: `否認有改變，正好印證個擔心。以老闆 identity 管理 stakeholder，同拗輸咗仍然要執行個決定，係兩回事。「打破官僚」呢句會令大公司嘅面試官覺得，佢當人哋嘅運作模式係問題。`,
       },
     },
     followups: [
@@ -1457,11 +1457,11 @@ Third, and this is the honest part: Google is still number three. It often enter
 Why now, for me: [your own true reason. For example, what you have built or learned in the last two years that makes this the moment.]`,
       zh: `三個理由，第三個先係關於呢份工。
 
-第一，勢頭。今年第三季 Google Cloud 報咗大約 307 億美元收入，差唔多係上年嘅兩倍。呢個數我會小心讀，因為入面包括 AI 基建同晶片系統銷售，唔係同口徑比較。但 Synergy 嘅市佔數據指向同一方向：大約 16%，一年前係 13%。
+第一，勢頭。今年第三季 Google Cloud 報咗大約 307 億美元收入，差唔多係上年嘅兩倍。呢個數我會小心讀，因為入面包括 AI 基建同晶片系統 sales，唔係同口徑比較。但 Synergy 嘅市佔 data 指向同一方向：大約 16%，一年前係 13%。
 
-第二，成個 stack。Google 一間公司有自己嘅晶片、自己嘅 model、data 平台同生產力套件。對一個想 agent 喺有治理嘅企業數據上面做嘢嘅客，data 層同 AI 層一齊設計係真優勢。
+第二，成個 stack。Google 一間公司有自己嘅晶片、自己嘅 model、data platform 同生產力套件。對一個想 agent 喺有治理嘅企業 data 上面做嘢嘅客，data 層同 AI 層一齊設計係真優勢。
 
-第三，亦係老實嗰部分：Google 仍然係第三。佢入一個 account 嗰陣通常係第二或第三朵雲，冇 Microsoft 嗰種長年企業關係。而佢嘅管理層公開講過唔會起大型 services 部門，會靠 partner。所以增長變唔變到 production，取決於 partner 生態。呢個正正係我由另一邊親身經歷過嘅問題：經營 SI，同埋為一間 AI model 供應商經營 partner 業務。我知乜嘢令 partner 落本，乜嘢令佢靜靜雞收手。
+第三，亦係老實嗰部分：Google 仍然係第三。佢入一個 account 嗰陣通常係第二或第三朵雲，冇 Microsoft 嗰種長年企業關係。而佢嘅管理層公開講過唔會起大型 services 部門，會靠 partner。所以增長變唔變到 production，取決於 partner ecosystem。呢個正正係我由另一邊親身經歷過嘅問題：經營 SI，同埋為一間 AI model vendor 經營 partner 業務。我知乜嘢令 partner 落本，乜嘢令佢靜靜雞收手。
 
 至於點解係而家，對我嚟講：［你自己真實嘅理由。例如過去兩年你起咗乜、學咗乜，令而家成為時機。］`,
     },
@@ -1483,11 +1483,11 @@ Why now, for me: [your own true reason. For example, what you have built or lear
     cat: 'leadership',
     q: {
       en: `You have a direct enterprise sales background. Why partner management instead of a sales leadership role?`,
-      zh: `你有直接企業銷售嘅背景。點解揀 partner management，而唔係銷售領導職位？`,
+      zh: `你有直接企業 sales 嘅背景。點解揀 partner management，而唔係 sales 領導職位？`,
     },
     assessing: {
       en: `Whether you understand what the partner role is (results through other companies, slower feedback, less control) and are choosing it for a reason, not treating it as a softer version of sales. The interviewer also checks you respect the sales function.`,
-      zh: `睇你明唔明 partner 呢個角色係乜（透過其他公司攞結果、回饋慢、控制權少），同埋你係有理由咁揀，唔係當佢係輕鬆版嘅銷售。面試官亦會睇你尊唔尊重銷售部門。`,
+      zh: `睇你明唔明 partner 呢個角色係乜（透過其他公司攞結果、回饋慢、控制權少），同埋你係有理由咁揀，唔係當佢係輕鬆版嘅 sales。面試官亦會睇你尊唔尊重 sales 部門。`,
     },
     framework: {
       en: `1. State the reason in terms of where the constraint is in the market.
@@ -1495,7 +1495,7 @@ Why now, for me: [your own true reason. For example, what you have built or lear
 3. Say what you bring that a career vendor employee does not.
 4. Admit what is harder about this role.
 5. Show respect for what direct sales does and where it is the right motion.`,
-      zh: `1. 用「市場樽頸喺邊」去講理由。
+      zh: `1. 用「市場 bottleneck 喺邊」去講理由。
 2. 解釋 partner 對比直接 coverage 嘅槓桿數。
 3. 講你有乜係一直喺 vendor 打工嘅人冇嘅。
 4. 承認呢個角色難喺邊。
@@ -1511,21 +1511,21 @@ And it's where I have an unfair advantage. I've carried a quota, so I know what 
 The honest downside is that the feedback loop is longer and the credit is shared. In direct sales you know on the last day of the quarter how you did. Here the result shows up two or three quarters later, through other people. I'm comfortable with that now. Ten years ago I might not have been.
 
 I'd add that I'm not choosing against sales. Some deals should go direct, and I'd say so.`,
-      zh: `因為喺 data 同 AI，而家嘅樽頸唔係需求，係交付。客想買，稀缺嘅係可以喺銀行嘅管控之內將 pilot 推上 production 嘅人。冇一間 vendor 請得夠，呢班人喺 partner 公司入面。所以一個人可以帶動最多成果嘅位置，就係決定邊啲 partner 起呢種 capacity，同將佢指向邊度。
+      zh: `因為喺 data 同 AI，而家嘅 bottleneck 唔係需求，係 delivery。客想買，稀缺嘅係可以喺銀行嘅管控之內將 pilot 推上 production 嘅人。冇一間 vendor 請得夠，呢班人喺 partner 公司入面。所以一個人可以帶動最多成果嘅位置，就係決定邊啲 partner 起呢種 capacity，同將佢指向邊度。
 
-背後有條簡單數。一個直銷 seller 覆蓋固定數目嘅 account。一個 partner manager 如果令五間公司每間起一隊二十人嘅團隊，就係為市場加咗一百個交付人手。呢種槓桿，我自己揹住個 bag 係攞唔到嘅。
+背後有條簡單數。一個直銷 seller 覆蓋固定數目嘅 account。一個 partner manager 如果令五間公司每間起一隊二十人嘅團隊，就係為市場加咗一百個 delivery 人手。呢種槓桿，我自己揹住個 bag 係攞唔到嘅。
 
 而且呢度我有唔公平嘅優勢。我揹過 quota，知對面個 seller 要乜。但我亦都管過 partner 嘅 P&L。當 partner 個 CEO 同我講佢哋「全力投入」，我知問邊三條問題就睇得出係咪真。淨係喺 vendor 嗰邊做過嘅人只能靠信。
 
 老實講，缺點係回饋週期長，功勞要分。做直銷，季尾最後一日就知自己做成點。呢度個結果要兩三季之後、透過其他人先見到。而家嘅我接受到，十年前未必。
 
-補充一句，我唔係揀咗企喺銷售對面。有啲 deal 係應該直接做嘅，我會照講。`,
+補充一句，我唔係揀咗企喺 sales 對面。有啲 deal 係應該直接做嘅，我會照講。`,
     },
     weak: {
       en: `I've done direct sales for many years and I'm ready for something more strategic. Partner management is about relationships and long-term thinking instead of chasing a quarterly number, which suits where I am in my career. I enjoy working with partners, and I think my network in the region would be very valuable to Google.`,
       why: {
         en: `It frames partner work as an escape from quota and implies sales is not strategic, which insults the sellers he would depend on. "Relationships" and "my network" are assets, not a reason. The interviewer concludes he wants a quieter job and does not see that this one carries a number too.`,
-        zh: `將 partner 工作講成逃離 quota，仲暗示銷售唔夠 strategic，即係得罪咗佢將來要靠嘅 seller。「關係」同「我嘅人脈」係資產，唔係理由。面試官會覺得佢想搵份靜啲嘅工，亦睇唔到呢份工一樣要揹數。`,
+        zh: `將 partner 工作講成逃離 quota，仲暗示 sales 唔夠 strategic，即係得罪咗佢將來要靠嘅 seller。「關係」同「我嘅人脈」係資產，唔係理由。面試官會覺得佢想搵份靜啲嘅工，亦睇唔到呢份工一樣要揹數。`,
       },
     },
     followups: [
@@ -1543,7 +1543,7 @@ I'd add that I'm not choosing against sales. Some deals should go direct, and I'
     },
     assessing: {
       en: `Line-of-business fluency from the first qualification in the job description. The interviewer checks that you lead with the executive's own measure and fear, keep product names to a minimum, size a first step, and can re-aim the same structure at a different executive without starting again.`,
-      zh: `JD 第一項要求嘅業務線流利度。面試官要睇你係咪由嗰位高層自己嘅指標同恐懼開始、產品名用到最少、提出一個有大細嘅第一步，同埋可唔可以將同一個結構轉向另一位高層而唔使由頭嚟過。`,
+      zh: `JD 第一項要求嘅業務線流利度。面試官要睇你係咪由嗰位高層自己嘅 metric 同恐懼開始、產品名用到最少、提出一個有大細嘅第一步，同埋可唔可以將同一個結構轉向另一位高層而唔使由頭嚟過。`,
     },
     framework: {
       en: `1. Open with a question or a fact about their measure, not about technology.
@@ -1552,12 +1552,12 @@ I'd add that I'm not choosing against sales. Some deals should go direct, and I'
 4. Give one proof point and its limits.
 5. Propose a first step small enough to approve: one process, weeks not years, with their team and a named partner.
 6. For another executive keep the structure and swap the measure, the fear and the proof.`,
-      zh: `1. 用關於佢哋指標嘅一條問題或者一個事實開場，唔係講技術。
-2. 點出今日佢哋做得唔夠快或者唔夠安全嘅決定。
+      zh: `1. 用關於佢哋 metric 嘅一條問題或者一個事實開場，唔係講技術。
+2. 點出今日佢哋做得唔夠快或者唔夠 security 嘅決定。
 3. 用佢哋嘅單位講成果（日數、損失率、獲客成本、存貨日數）。
 4. 俾一個佐證同佢嘅局限。
 5. 提出一個細到批得落嘅第一步：一個流程、以星期計唔係以年計、有佢哋團隊同一間具名 partner。
-6. 換另一位高層，結構保留，換指標、恐懼同佐證。`,
+6. 換另一位高層，結構保留，換 metric、恐懼同佐證。`,
     },
     strong: {
       en: `To the Chief Risk Officer I'd say this.
@@ -1571,11 +1571,11 @@ For a supply chain officer the measure is forecast accuracy and inventory days. 
 In each case the product names come last, if at all.`,
       zh: `對住 Chief Risk Officer 我會咁講。
 
-「當監管機構問你，跨晒所有 entity，你對某一個交易對手集團嘅總風險敞口係幾多，你要幾耐先答到？要幾多人對 spreadsheet 先得出個數？好多銀行要以日計，而且第一個數冇人完全信。我建議嘅係將嗰幾個系統嘅風險數據放喺一個有治理嘅地方，每個數字都追得返源頭，咁嗰條問題就係幾分鐘嘅事。做完呢步，我先會喺上面加一個 assistant，等你啲分析員可以用日常語言問，每個答案都顯示出處。次序係咁，因為對你嚟講，一個解釋唔到嘅答案比一個慢嘅答案更差。我會由一份報告開始，大約八個星期，你嘅團隊加一間喺受監管銀行做過呢樣嘢嘅 partner。你用兩樣嘢去判斷：答問題要幾耐，同你自己嘅審計接唔接受條追溯紀錄。」
+「當 regulator 問你，跨晒所有 entity，你對某一個 deal competitor 集團嘅總風險敞口係幾多，你要幾耐先答到？要幾多人對 spreadsheet 先得出個數？好多銀行要以日計，而且第一個數冇人完全信。我建議嘅係將嗰幾個系統嘅風險 data 放喺一個有治理嘅地方，每個數字都追得返源頭，咁嗰條問題就係幾分鐘嘅事。做完呢步，我先會喺上面加一個 assistant，等你啲分析員可以用日常語言問，每個答案都顯示出處。次序係咁，因為對你嚟講，一個解釋唔到嘅答案比一個慢嘅答案更差。我會由一份報告開始，大約八個星期，你嘅團隊加一間喺受監管銀行做過呢樣嘢嘅 partner。你用兩樣嘢去判斷：答問題要幾耐，同你自己嘅 audit 接唔接受條追溯紀錄。」
 
-對住 CMO，骨架不變，換指標同恐懼。指標係獲客成本同轉化率。恐懼係嘥咗嘅開支同誤用客戶數據。第一步係一個有對照組嘅 campaign。
+對住 CMO，骨架不變，換 metric 同恐懼。metric 係獲客成本同 conversion rate。恐懼係嘥咗嘅開支同誤用客戶 data。第一步係一個有對照組嘅 campaign。
 
-對住供應鏈主管，指標係預測準確度同存貨日數。恐懼係斷貨，或者太遲先見到供應商出事。第一步係一個產品類別。
+對住供應鏈主管，metric 係預測準確度同存貨日數。恐懼係斷貨，或者太遲先見到 vendor 出事。第一步係一個產品類別。
 
 每個情況產品名都係最後先出現，甚至唔出現。`,
     },
@@ -1583,14 +1583,14 @@ In each case the product names come last, if at all.`,
       en: `I'd tell the CRO that with BigQuery, Knowledge Catalog and Gemini we can build a unified data platform with AI agents that transform risk management. Gemini is the most advanced model and can analyse all your data in real time to detect risks before they happen. For the CMO and the supply chain officer I'd show the same platform but with marketing and supply chain use cases.`,
       why: {
         en: `It leads with three product names and a claim no risk officer will believe ("detect risks before they happen"). There is no measure, no fear addressed, no first step, and the other two pitches are the same slide with a different label. The interviewer concludes he can describe the platform but cannot sell an outcome.`,
-        zh: `一開口就係三個產品名，再加一句冇風險主管會信嘅說話（「喺風險發生之前偵測到」）。冇指標、冇回應恐懼、冇第一步，另外兩個 pitch 只係同一張 slide 換個標籤。面試官會覺得佢識形容個平台，但唔識賣成果。`,
+        zh: `一開口就係三個產品名，再加一句冇風險主管會信嘅說話（「喺風險發生之前偵測到」）。冇 metric、冇回應恐懼、冇第一步，另外兩個 pitch 只係同一張 slide 換個標籤。面試官會覺得佢識形容個 platform，但唔識賣成果。`,
       },
     },
     followups: [
-      { en: `As the CRO: "Our data cannot leave Hong Kong and our model risk team has not approved any generative AI." Respond.`, zh: `我以 CRO 身份講：「我哋啲數據唔可以離開香港，model risk 團隊亦未批過任何 generative AI。」請回應。` },
+      { en: `As the CRO: "Our data cannot leave Hong Kong and our model risk team has not approved any generative AI." Respond.`, zh: `我以 CRO identity 講：「我哋啲 data 唔可以離開香港，model risk 團隊亦未批過任何 generative AI。」請回應。` },
       { en: `Now do the CFO in thirty seconds.`, zh: `而家用三十秒 pitch 俾 CFO。` },
       { en: `Which partner type would you bring to the CRO meeting, and what would you want them to say?`, zh: `見 CRO 你會帶邊類 partner？你想佢哋講乜？` },
-      { en: `Where in that pitch would a competitor with an existing Microsoft agreement attack you?`, zh: `一個已經同客有 Microsoft 協議嘅對手，會喺你個 pitch 邊度攻擊你？` },
+      { en: `Where in that pitch would a competitor with an existing Microsoft agreement attack you?`, zh: `一個已經同客有 Microsoft 協議嘅 competitor，會喺你個 pitch 邊度攻擊你？` },
     ],
   },
   {
@@ -1602,7 +1602,7 @@ In each case the product names come last, if at all.`,
     },
     assessing: {
       en: `Integrity without hesitation, and procedural maturity. The interviewer wants an immediate refusal, reporting through the proper channel, and no private handling. A good answer also separates corruption from a rule you merely think is wrong, which you challenge openly while complying.`,
-      zh: `毫不猶豫嘅誠信，同程序上嘅成熟。面試官想聽即時拒絕、經正式渠道舉報、唔私下處理。好嘅答案仲會分清楚貪污同一條你只係覺得唔啱嘅規則；後者你會公開提出，同時照守。`,
+      zh: `毫不猶豫嘅誠信，同程序上嘅成熟。面試官想聽 real-time 拒絕、經正式渠道舉報、唔私下處理。好嘅答案仲會分清楚貪污同一條你只係覺得唔啱嘅規則；後者你會公開提出，同時照守。`,
     },
     framework: {
       en: `1. Refuse at once and plainly; leave no room for a second attempt.
@@ -1610,7 +1610,7 @@ In each case the product names come last, if at all.`,
 3. Record what happened, factually.
 4. Keep working with the partner firm professionally unless told otherwise; the firm is not the individual.
 5. For a rule that seems wrong but is not an integrity matter: comply, and argue for changing it in the open.`,
-      zh: `1. 即時、直接拒絕；唔好留空間俾人再試。
+      zh: `1. real-time、直接拒絕；唔好留空間俾人再試。
 2. 盡快經公司正式渠道舉報；唔好自己調查或者私下了結。
 3. 如實記錄發生咗乜。
 4. 除非另有指示，繼續專業咁同嗰間 partner 公司合作；公司唔等於嗰個人。
@@ -1628,7 +1628,7 @@ That's the distinction I'd draw in general. If I think a rule is wrong, I follow
 I come from financial services in Hong Kong, where this is drilled into you early. And my view is that the first refusal is the only hard one. People rarely ask twice.`,
       zh: `我會喺同一場對話就講唔得，用字要冇可能俾人誤解。之後舉報。
 
-如果係唔恰當嘅好處，我會講類似：「呢樣嘢我唔可以收，同埋我要你明白，我有責任報告有人提出過。」然後同日經呢度嘅正式渠道舉報，即係合規或者法務，趁記得清楚寫低講過乜。我唔會自己調查，亦唔會為咗保住關係而靜靜雞處理。靜靜雞處理，就係一場唔妥嘅對話變成共同秘密嘅開始。除非另有指示，我會照常同嗰間 partner 公司合作。一個人嘅行為唔等於間公司，而客仍然要有人交付。
+如果係唔恰當嘅好處，我會講類似：「呢樣嘢我唔可以收，同埋我要你明白，我有責任報告有人提出過。」然後同日經呢度嘅正式渠道舉報，即係 compliance 或者法務，趁記得清楚寫低講過乜。我唔會自己調查，亦唔會為咗保住關係而靜靜雞處理。靜靜雞處理，就係一場唔妥嘅對話變成共同秘密嘅開始。除非另有指示，我會照常同嗰間 partner 公司合作。一個人嘅行為唔等於間公司，而客仍然要有人 delivery。
 
 改登記日期嘅要求，答案一樣，只係冇咁戲劇化。登記日期係一項紀錄。為咗改變邊個攞功勞而改佢，就係偽造紀錄，個故事幾值得同情都好。我會講唔得。如果 partner 真係先做咗嘢，有條正路：攞證據嚟，我公開幫佢爭取。
 

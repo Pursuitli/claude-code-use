@@ -32,7 +32,7 @@ export function IncentiveMap() {
     <div className="rounded-xl border border-rule bg-canvas">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule2 px-4 py-3">
         <div className="text-[14.5px] font-semibold text-fg">{z('四方誘因地圖', 'The four-party incentive map')}</div>
-        <SimBadge>{z('示意模型 · 行業慣例，唔係 Google 內部流程', 'Illustrative model · industry convention, not a Google process')}</SimBadge>
+        <SimBadge>{z('示意 model · 行業慣例，唔係 Google 內部流程', 'Illustrative model · industry convention, not a Google process')}</SimBadge>
       </div>
       <div className="space-y-4 p-4">
         <div>

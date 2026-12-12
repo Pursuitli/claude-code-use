@@ -54,7 +54,7 @@ export function Scorecard() {
       <div className="mt-4 grid gap-5 lg:grid-cols-[1fr_300px]">
         {/* criteria */}
         <div className="min-w-0 space-y-1.5">
-          <Eyebrow>{zh ? '採購準則同權重（0 = 唔關事，5 = 決定性）' : 'Buying criteria and weights (0 = irrelevant, 5 = decisive)'}</Eyebrow>
+          <Eyebrow>{zh ? 'Procurement 準則同權重（0 = 唔關事，5 = 決定性）' : 'Buying criteria and weights (0 = irrelevant, 5 = decisive)'}</Eyebrow>
           {CRITERIA.map((c) => {
             const isOpen = open === c.id;
             return (
@@ -124,7 +124,7 @@ export function Scorecard() {
             </p>
           )}
           <p className="mt-2.5 text-[11.5px] leading-[1.6] text-fg3">
-            {zh ? '公式：平台得分 = Σ(權重 × 分數) ÷ Σ權重。分數 1–5 係作者嘅示意判斷，每一個都可以撳開準則去改。真實交易入面，邊條準則有份、權重幾多，係客人講，唔係你講。' : 'Formula: platform score = Σ(weight × score) ÷ Σ weights. The 1–5 scores are the author’s illustrative judgement; open a criterion to change any of them. In a real deal the customer, not you, decides which criteria count and how much.'}
+            {zh ? '公式：platform 得分 = Σ(權重 × 分數) ÷ Σ權重。分數 1–5 係作者嘅示意判斷，每一個都可以撳開準則去改。真實 deal 入面，邊條準則有份、權重幾多，係客人講，唔係你講。' : 'Formula: platform score = Σ(weight × score) ÷ Σ weights. The 1–5 scores are the author’s illustrative judgement; open a criterion to change any of them. In a real deal the customer, not you, decides which criteria count and how much.'}
           </p>
         </div>
       </div>

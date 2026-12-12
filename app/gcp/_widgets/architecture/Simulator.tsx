@@ -12,13 +12,13 @@ import { LensSummary, ModeLegend, NodeDetail, Story } from './SimPanels';
 
 const LENSES: { value: Lens; label: B; note: B; conf?: 'illus' | 'conv' }[] = [
   { value: 'products', label: { zh: '產品', en: 'Products' },
-    note: { zh: '每格係一個儲存或處理數據嘅系統；顏色係佢所屬嘅階段；箭嘴係數據移動，款式代表延遲。', en: 'Each box is a system that holds or processes data; colour is its stage; arrows are data movement and their style shows latency.' } },
-  { value: 'cons', label: { zh: '消耗收入', en: 'Consumption revenue' }, conf: 'illus',
+    note: { zh: '每格係一個 storage 或處理 data 嘅系統；顏色係佢所屬嘅階段；箭嘴係 data 移動，款式代表 latency。', en: 'Each box is a system that holds or processes data; colour is its stage; arrows are data movement and their style shows latency.' } },
+  { value: 'cons', label: { zh: 'Consumption 收入', en: 'Consumption revenue' }, conf: 'illus',
     note: { zh: '邊啲組件令 Google Cloud 有收入、按咩單位計。橫條同百分比係示意，用嚟睇相對大細。變暗嘅格唔係 Google 收費，或者免費。', en: 'Which components earn Google Cloud revenue and on what meter. Bars and percentages are illustrative, for relative size only. Dimmed boxes are not billed by Google, or are free.' } },
   { value: 'si', label: { zh: 'SI／GSI 價值', en: 'SI / GSI value' }, conf: 'conv',
     note: { zh: '實施 partner 通常喺邊度賺錢。數字係項目嘅先後次序（1 評估 → 7 managed service）。呢個係行業慣例，唔係 Google 嘅官方方法。', en: 'Where an implementation partner typically earns. Numbers give the usual order of engagement (1 assessment → 7 managed service). This is industry convention, not an official Google method.' } },
-  { value: 'gov', label: { zh: '管治', en: 'Governance' },
-    note: { zh: '每格下面列出喺嗰度生效嘅控制：目錄、lineage、行／欄權限、key、駐留、perimeter。管治唔係一格，係橫跨成幅圖嘅一層。', en: 'Each box lists the controls in force there: catalog, lineage, row/column security, keys, residency, perimeter. Governance is not a box but a layer under the whole diagram.' } },
+  { value: 'gov', label: { zh: 'Governance', en: 'Governance' },
+    note: { zh: '每格下面列出喺嗰度生效嘅控制：catalog、lineage、行／欄 permission、key、駐留、perimeter。governance 唔係一格，係橫跨成幅圖嘅一層。', en: 'Each box lists the controls in force there: catalog, lineage, row/column security, keys, residency, perimeter. Governance is not a box but a layer under the whole diagram.' } },
 ];
 
 function useReducedMotion() {
@@ -66,8 +66,8 @@ export function Simulator({ scenario }: { scenario?: string }) {
     <Panel pad={false} className="overflow-hidden">
       <div className="border-b border-rule2 px-4 py-3.5 sm:px-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="text-[15px] font-semibold text-fg">{zh ? '企業數據架構模擬器' : 'Enterprise data architecture simulator'}</div>
-          <SimBadge>{zh ? '虛構公司 · 示意架構同數字' : 'Fictional companies · illustrative architecture and numbers'}</SimBadge>
+          <div className="text-[15px] font-semibold text-fg">{zh ? '企業 data architecture simulator' : 'Enterprise data architecture simulator'}</div>
+          <SimBadge>{zh ? '虛構公司 · 示意 architecture 同數字' : 'Fictional companies · illustrative architecture and numbers'}</SimBadge>
         </div>
         <Segmented className="mt-3" size="sm" value={sid} onChange={pickScenario} options={SCENARIOS.map((s) => ({ value: s.id, label: s.name[lang] }))} />
         <p className="mt-2.5 text-[13.5px] leading-[1.7] text-fg2"><span className="font-semibold text-fg">{sc.company[lang]}</span> · {sc.blurb[lang]}</p>
@@ -79,10 +79,10 @@ export function Simulator({ scenario }: { scenario?: string }) {
           <Segmented size="sm" value={lens} onChange={setLens} options={LENSES.map((l) => ({ value: l.value, label: l.label[lang] }))} />
         </div>
         {reduced ? (
-          <span className="text-[11.5px] text-fg3">{zh ? '系統設定咗減少動態效果：用靜態箭嘴顯示數據方向。' : 'Reduced motion is on: static arrows show the direction of data.'}</span>
+          <span className="text-[11.5px] text-fg3">{zh ? '系統設定咗減少動態效果：用靜態箭嘴顯示 data 方向。' : 'Reduced motion is on: static arrows show the direction of data.'}</span>
         ) : (
           <div className="flex items-center gap-2">
-            <Button size="sm" onClick={() => setPlaying((p) => !p)} title={playing ? (zh ? '暫停數據流動' : 'Pause data flow') : (zh ? '播放數據流動' : 'Play data flow')}>
+            <Button size="sm" onClick={() => setPlaying((p) => !p)} title={playing ? (zh ? '暫停 data 流動' : 'Pause data flow') : (zh ? '播放 data 流動' : 'Play data flow')}>
               {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}{playing ? (zh ? '暫停' : 'Pause') : (zh ? '播放' : 'Play')}
             </Button>
             <Segmented size="sm" value={speed} onChange={setSpeed} options={[{ value: '0.5', label: '0.5×' }, { value: '1', label: '1×' }, { value: '2', label: '2×' }]} />
@@ -99,7 +99,7 @@ export function Simulator({ scenario }: { scenario?: string }) {
         <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2"><KindLegend /><ModeLegend /></div>
         <p className="text-[12.5px] leading-[1.65] text-fg3">
           <span className="font-semibold text-fg2">{lensInfo.label[lang]}</span>{lensInfo.conf && <ConfChip kind={lensInfo.conf} />} · {lensInfo.note[lang]}
-          {!reduced && (zh ? ' 動畫入面粒子嘅速度只係示意延遲級別，唔係真實比例。' : ' Packet speed in the animation only signals the latency class; it is not to scale.')}
+          {!reduced && (zh ? ' 動畫入面粒子嘅速度只係示意 latency 級別，唔係真實比例。' : ' Packet speed in the animation only signals the latency class; it is not to scale.')}
         </p>
       </div>
 

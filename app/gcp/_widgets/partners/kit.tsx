@@ -69,4 +69,4 @@ export function ChartBox({ title, children, note }: { title: string; children: R
 }
 
 export const months = (v: number, z: (zh: string, en: string) => string) =>
-  Number.isFinite(v) ? `${v.toFixed(1)} ${z('個月', 'mo')}` : z('唔回本', 'never');
+  Number.isFinite(v) ? `${v.toFixed(1)} ${z('個月', 'mo')}` : z('唔 payback', 'never');

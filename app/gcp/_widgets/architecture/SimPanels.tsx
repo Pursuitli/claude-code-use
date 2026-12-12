@@ -11,8 +11,8 @@ import { P } from './lib';
 import type { Lens } from './SimDiagram';
 
 const MODE: Record<SimEdge['mode'], B> = {
-  stream: { zh: '串流 · 秒級', en: 'stream · seconds' },
-  batch: { zh: 'Batch · 按排程', en: 'batch · scheduled' },
+  stream: { zh: 'Streaming · 秒級', en: 'stream · seconds' },
+  batch: { zh: 'Batch · 按 scheduling', en: 'batch · scheduled' },
   req: { zh: '按需 · 毫秒至秒', en: 'on request · ms to s' },
 };
 
@@ -68,14 +68,14 @@ export function NodeDetail({ sc, node, lens, onSelect }: { sc: SimScenario; node
         <div className="text-[13px] text-fg3">{node.sub[lang]}</div>
       </div>
 
-      <Section title={zh ? '呢度有咩數據' : 'What data it holds or produces'} hot={lens === 'products'}><RT text={node.holds} /></Section>
-      <Section title={zh ? (prod ? '點解用呢個產品' : '佢喺架構入面嘅角色') : (prod ? 'Why this product' : 'Its role in the architecture')} hot={lens === 'products'}>
+      <Section title={zh ? '呢度有咩 data' : 'What data it holds or produces'} hot={lens === 'products'}><RT text={node.holds} /></Section>
+      <Section title={zh ? (prod ? '點解用呢個產品' : '佢喺 architecture 入面嘅角色') : (prod ? 'Why this product' : 'Its role in the architecture')} hot={lens === 'products'}>
         <RT text={node.why} />
         {prod && <div className="mt-1.5 text-fg3"><RT text={prod.why} /></div>}
       </Section>
       {alt && <Section title={zh ? '老實講嘅替代方案' : 'The honest alternative'}><RT text={alt} /></Section>}
 
-      <Section title={zh ? '管治同權限喺呢度點運作' : 'How governance and access control apply here'} hot={lens === 'gov'}>
+      <Section title={zh ? 'Governance 同 permission 喺呢度點運作' : 'How governance and access control apply here'} hot={lens === 'gov'}>
         {node.gov && <RT text={node.gov} />}
         {prod && <div className={cx(node.gov && 'mt-1.5 text-fg3')}><RT text={prod.gov} /></div>}
         {tags.length > 0 && (
@@ -85,16 +85,16 @@ export function NodeDetail({ sc, node, lens, onSelect }: { sc: SimScenario; node
         )}
       </Section>
 
-      <Section title={zh ? 'Google Cloud 消耗' : 'Google Cloud consumption'} hot={lens === 'cons'}>
+      <Section title={zh ? 'Google Cloud consumption' : 'Google Cloud consumption'} hot={lens === 'cons'}>
         {prod ? (
           <>
             <div className="mb-1 flex flex-wrap items-center gap-1.5">
               {prod.units.map((u) => <span key={u} className="gc-mono rounded bg-well px-1.5 py-px text-[11px] text-fg">{UNIT_NAME[u][lang]}</span>)}
-              {node.share ? <span className="gc-num text-[12.5px] font-semibold text-fg">≈ {Math.round((node.share / total) * 100)}% {zh ? '嘅每月帳單' : 'of the monthly bill'}<ConfChip kind="illus" /></span> : null}
+              {node.share ? <span className="gc-num text-[12.5px] font-semibold text-fg">≈ {Math.round((node.share / total) * 100)}% {zh ? '嘅每月 bill' : 'of the monthly bill'}<ConfChip kind="illus" /></span> : null}
             </div>
             <RT text={prod.meter} />
           </>
-        ) : <p>{zh ? '呢個系統唔係 Google 收費（自家機房、其他雲或第三方軟件）。但佢決定咗有幾多數據流入後面收費嘅組件。' : 'Google does not bill for this system (own data centre, another cloud or third-party software). It does determine how much data flows into the billed components behind it.'}</p>}
+        ) : <p>{zh ? '呢個系統唔係 Google 收費（自家機房、其他雲或第三方軟件）。但佢決定咗有幾多 data 流入後面收費嘅組件。' : 'Google does not bill for this system (own data centre, another cloud or third-party software). It does determine how much data flows into the billed components behind it.'}</p>}
       </Section>
 
       {node.si && (
@@ -106,7 +106,7 @@ export function NodeDetail({ sc, node, lens, onSelect }: { sc: SimScenario; node
 
       {(ins.length > 0 || outs.length > 0) && (
         <div>
-          <Eyebrow>{zh ? '數據流入同流出（箭嘴）' : 'Data in and out (the arrows)'}</Eyebrow>
+          <Eyebrow>{zh ? 'Data 流入同流出（箭嘴）' : 'Data in and out (the arrows)'}</Eyebrow>
           <ul className="mt-1.5 space-y-1 text-[12.5px] leading-[1.55]">
             {[...ins.map((e) => ({ e, dir: 'in' as const })), ...outs.map((e) => ({ e, dir: 'out' as const }))].map(({ e, dir }, i) => {
               const other = byId[dir === 'in' ? e.from : e.to];
@@ -143,7 +143,7 @@ export function LensSummary({ sc, lens, onSelect }: { sc: SimScenario; lens: Len
     const max = rows[0]?.share ?? 1;
     return (
       <div>
-        <Eyebrow>{zh ? '每月 Google Cloud 帳單嘅大概分佈' : 'Rough split of the monthly Google Cloud bill'}<ConfChip kind="illus" /></Eyebrow>
+        <Eyebrow>{zh ? '每月 Google Cloud bill 嘅大概分佈' : 'Rough split of the monthly Google Cloud bill'}<ConfChip kind="illus" /></Eyebrow>
         <ul className="mt-2 space-y-1.5">
           {rows.map((n) => (
             <li key={n.id}>
@@ -161,7 +161,7 @@ export function LensSummary({ sc, lens, onSelect }: { sc: SimScenario; lens: Len
           ))}
         </ul>
         <p className="mt-2.5 text-[12px] leading-[1.6] text-fg3">
-          {zh ? '佔比 = 組件嘅示意權重 ÷ 全部權重總和。數字係砌出嚟講解用，唔係任何公司嘅帳單。真正要記嘅係規律：長開嘅組件（數據庫 node、streaming job）同查詢 compute 佔大頭，儲存好少係主角。'
+          {zh ? '佔比 = 組件嘅示意權重 ÷ 全部權重總和。數字係砌出嚟講解用，唔係任何公司嘅 bill。真正要記嘅係規律：長開嘅組件（database node、streaming job）同 query compute 佔大頭，storage 好少係主角。'
             : 'Share = a component\'s illustrative weight ÷ the sum of all weights. The numbers are constructed for teaching, not taken from any bill. The pattern is what to remember: always-on components (database nodes, streaming jobs) and query compute dominate; storage is rarely the headline.'}
         </p>
       </div>
@@ -205,7 +205,7 @@ export function LensSummary({ sc, lens, onSelect }: { sc: SimScenario; lens: Len
             );
           })}
         </ul>
-        <p className="mt-2.5 text-[12px] leading-[1.6] text-fg3">{zh ? '留意邊啲組件控制最少：通常係數據源同業務應用兩端，亦即係最易出事嘅位。' : 'Notice which components carry the fewest controls: usually the two ends, sources and applications, which is where incidents tend to start.'}</p>
+        <p className="mt-2.5 text-[12px] leading-[1.6] text-fg3">{zh ? '留意邊啲組件控制最少：通常係 data source 同業務應用兩端，亦即係最易出事嘅位。' : 'Notice which components carry the fewest controls: usually the two ends, sources and applications, which is where incidents tend to start.'}</p>
       </div>
     );
   }
@@ -215,7 +215,7 @@ export function LensSummary({ sc, lens, onSelect }: { sc: SimScenario; lens: Len
       <p className="mt-1.5 text-[13.5px] leading-[1.75] text-fg2">{sc.hard[lang]}</p>
       <Eyebrow className="mt-4">{zh ? '由 system of record 開始睇' : 'Start from the systems of record'}</Eyebrow>
       <div className="mt-1.5 flex flex-wrap gap-1.5">{sc.nodes.filter((n) => n.stage === 'source').map((n) => pick(n))}</div>
-      <p className="mt-3 text-[12.5px] leading-[1.6] text-fg3">{zh ? '撳圖上任何一格：睇佢有咩數據、點解用呢個產品、替代方案、管治、消耗同 partner 角色。' : 'Click any box in the diagram for its data, why this product, the alternative, governance, consumption and the partner role.'}</p>
+      <p className="mt-3 text-[12.5px] leading-[1.6] text-fg3">{zh ? '撳圖上任何一格：睇佢有咩 data、點解用呢個產品、替代方案、governance、consumption 同 partner 角色。' : 'Click any box in the diagram for its data, why this product, the alternative, governance, consumption and the partner role.'}</p>
     </div>
   );
 }

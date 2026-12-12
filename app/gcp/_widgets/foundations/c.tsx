@@ -124,7 +124,7 @@ function rKill(mode: RMode, s0: RState): RState {
 function rPartition(mode: RMode, s0: RState): RState {
   const s = rClone(s0); const a = rAuth(s); if (!a) return s;
   s.isolated = a.id;
-  rSay(s, 'warn', `網絡斷開：${a.id} 自己一邊，其餘節點另一邊。兩邊都仲開住機。`, `Network partition: ${a.id} is alone on one side, the others on the other. Every machine is still running.`);
+  rSay(s, 'warn', `Network 斷開：${a.id} 自己一邊，其餘節點另一邊。兩邊都仲開住機。`, `Network partition: ${a.id} is alone on one side, the others on the other. Every machine is still running.`);
   if (mode === 'quorum') rElect(s);
   return s;
 }
@@ -141,7 +141,7 @@ function rPromote(s0: RState): RState {
 }
 function rHeal(mode: RMode, s0: RState): RState {
   const s = rClone(s0); s.isolated = null;
-  rSay(s, 'info', '網絡恢復。', 'Network healed.');
+  rSay(s, 'info', 'Network 恢復。', 'Network healed.');
   if (mode === 'quorum') {
     rElect(s); const a = rAuth(s);
     if (a) s.nodes.forEach((n) => { if (n.alive && n.id !== a.id) n.log = [...a.log]; });
@@ -154,7 +154,7 @@ function rHeal(mode: RMode, s0: RState): RState {
       const gone = n.log.filter((w) => !a.log.includes(w)).length;
       n.leader = false; n.log = [...a.log];
       if (!s.members.includes(n.id)) s.members.push(n.id);
-      rSay(s, gone ? 'bad' : 'ok', `${n.id} 以 replica 身份歸隊，跟返 ${a.id} 嘅歷史。${gone ? `佢獨自接受嘅 ${gone} 筆寫入被丟棄。` : ''}`,
+      rSay(s, gone ? 'bad' : 'ok', `${n.id} 以 replica identity 歸隊，跟返 ${a.id} 嘅歷史。${gone ? `佢獨自接受嘅 ${gone} 筆寫入被丟棄。` : ''}`,
         `${n.id} rejoins as a replica and adopts ${a.id}'s history.${gone ? ` The ${gone} write(s) it accepted alone are discarded.` : ''}`);
     }
   });
@@ -181,16 +181,16 @@ function Replication() {
   const pick = (m: RMode) => { setMode(m); setS(rInit()); };
 
   let verdict: { tone: Tone; t: string };
-  if (split) verdict = { tone: 'bad', t: L('Split brain：兩個節點都以為自己係 primary，各自接受寫入，歷史分叉。網絡恢復時其中一邊嘅寫入一定要丟棄。呢個就係 partition 之下揀 availability 嘅代價。', 'Split brain: two nodes both believe they are the primary and both accept writes, so history has forked. When the network heals, one side’s writes must be thrown away. This is the price of choosing availability during a partition.') };
+  if (split) verdict = { tone: 'bad', t: L('Split brain：兩個節點都以為自己係 primary，各自接受寫入，歷史分叉。network 恢復時其中一邊嘅寫入一定要丟棄。呢個就係 partition 之下揀 availability 嘅代價。', 'Split brain: two nodes both believe they are the primary and both accept writes, so history has forked. When the network heals, one side’s writes must be thrown away. This is the price of choosing availability during a partition.') };
   else if (s.isolated && mode === 'async') verdict = { tone: 'warn', t: L('Partition 之下 async 仲寫得（AP 取向）：但另一邊嘅 replica 會越嚟越舊。試下再寫幾筆，然後升一個 replica 做 primary。', 'Under partition, async keeps accepting writes (the AP choice), while replicas on the other side grow stale. Write a few more, then promote a replica.') };
-  else if (s.isolated && mode === 'sync') verdict = { tone: 'warn', t: L('Partition 之下 sync 寫唔到（CP 取向）：冇可能出現兩個版本，但要等網絡恢復或者人手 failover。', 'Under partition, sync cannot write (the CP choice): two versions can never exist, but you wait for the network or a manual failover.') };
+  else if (s.isolated && mode === 'sync') verdict = { tone: 'warn', t: L('Partition 之下 sync 寫唔到（CP 取向）：冇可能出現兩個版本，但要等 network 恢復或者人手 failover。', 'Under partition, sync cannot write (the CP choice): two versions can never exist, but you wait for the network or a manual failover.') };
   else if (s.isolated) verdict = { tone: 'ok', t: L('Quorum 係 CP 但有彈性：有多數派嗰邊繼續服務，少數派嗰邊拒絕寫入。冇資料損失，冇 split brain，亦唔使人手。', 'Quorum is CP with a cushion: the majority side keeps serving, the minority side refuses writes. No data loss, no split brain, no operator.') };
   else if (!writable) verdict = { tone: 'bad', t: L('而家冇節點可以接受寫入。Sync／async 要人手升一個 replica（呢段時間就係 RTO）；quorum 要有 2/3 節點在線。', 'No node can accept writes right now. Sync and async need an operator to promote a replica (that wait is the RTO); quorum needs 2 of 3 nodes up.') };
   else verdict = { tone: 'info', t: L('一切正常嗰陣，分別只係快慢（PACELC 嘅 "Else"）：async 最快，sync 要等最慢嗰個 replica，quorum 只等最快嗰個。先寫幾筆，再整壞佢。', 'When nothing is broken the only difference is speed (the "Else" in PACELC): async is fastest, sync waits for the slowest replica, quorum only for the fastest. Issue a few writes, then break something.') };
 
   return (
     <Panel>
-      <Head title={L('複製模擬器：三個 replica，一個戶口結餘', 'Replication simulator: three replicas, one account balance')}
+      <Head title={L('Replication simulator：三個 replica，一個戶口結餘', 'Replication simulator: three replicas, one account balance')}
         sub={L('每筆寫入係「+$10」。每個節點顯示 client 喺嗰度讀到嘅結餘。', 'Each write is “+$10”. Each node shows the balance a client would read there.')} />
       <Segmented value={mode} onChange={pick} options={[
         { value: 'async', label: L('Async（唔等 replica）', 'Async (no waiting)') },
@@ -204,8 +204,8 @@ function Replication() {
         {mode === 'async' && <Button size="sm" onClick={() => setS(rShip(s))}>{L('送 log 去 replica（追 lag）', 'Ship log to replicas (clear lag)')}</Button>}
         <Button size="sm" disabled={!auth || split} onClick={() => setS(rKill(mode, s))}>{L('殺死 primary', 'Kill the primary')}</Button>
         {s.isolated
-          ? <Button size="sm" onClick={() => setS(rHeal(mode, s))}>{L('修復網絡', 'Heal the network')}</Button>
-          : <Button size="sm" disabled={!auth} onClick={() => setS(rPartition(mode, s))}>{L('切斷網絡（孤立 primary）', 'Partition (isolate primary)')}</Button>}
+          ? <Button size="sm" onClick={() => setS(rHeal(mode, s))}>{L('修復 network', 'Heal the network')}</Button>
+          : <Button size="sm" disabled={!auth} onClick={() => setS(rPartition(mode, s))}>{L('切斷 network （孤立 primary）', 'Partition (isolate primary)')}</Button>}
         {mode !== 'quorum' && <Button size="sm" disabled={!canPromote} onClick={() => setS(rPromote(s))}>{L('人手 failover：升 replica', 'Manual failover: promote')}</Button>}
         <Button size="sm" variant="ghost" onClick={() => setS(rInit())}>{L('重設', 'Reset')}</Button>
       </div>
@@ -239,7 +239,7 @@ function Replication() {
         <Stat label={L('已向 client 確認', 'Acknowledged to client')} value={s.acked.length} sub={L('筆寫入', 'writes')} />
         <Stat label={L('已確認但冇咗（RPO）', 'Acknowledged but lost (RPO)')} value={lost} tone={lost ? 'bad' : 'ok'} sub={L('存活歷史入面搵唔到', 'missing from the surviving history')} />
         <Stat label={L('而家寫唔寫得', 'Writes available now')} value={writable ? L('得', 'Yes') : L('唔得', 'No')} tone={writable ? 'ok' : 'bad'} />
-        <Stat label={L('正常時 commit 延遲', 'Commit latency when healthy')} value={`${R_LAT[mode].ms} ms`} sub={L(R_LAT[mode].f.zh, R_LAT[mode].f.en)} />
+        <Stat label={L('正常時 commit latency', 'Commit latency when healthy')} value={`${R_LAT[mode].ms} ms`} sub={L(R_LAT[mode].f.zh, R_LAT[mode].f.en)} />
       </div>
       <div className={cx('mt-3 rounded-lg px-3.5 py-2.5 text-[13px] leading-[1.65]', verdict.tone === 'info' ? 'bg-well text-fg2' : toneCls[verdict.tone])}>{verdict.t}</div>
       {s.events.length > 0 && (
@@ -253,7 +253,7 @@ function Replication() {
         </ol>
       )}
       <p className="mt-3 text-[11.5px] leading-[1.6] text-fg3">
-        {L('模擬咗咩：commit 規則同邊個節點收到 log。簡化咗：真實 quorum 系統有任期（term）同 leader lease；真實 sync 設定通常容許「至少 N 個」而唔係「全部」。延遲假設：本地 1 ms、同區 replica 2 ms、跨區 replica 35 ms。',
+        {L('模擬咗咩：commit 規則同邊個節點收到 log。簡化咗：真實 quorum 系統有任期（term）同 leader lease；真實 sync 設定通常容許「至少 N 個」而唔係「全部」。latency 假設：本地 1 ms、同區 replica 2 ms、跨區 replica 35 ms。',
           'What is simulated: the commit rule and which node holds which log entries. Simplified: real quorum systems add terms and leader leases; real sync setups usually require “at least N” rather than “all”. Latency assumptions: local 1 ms, same-region replica 2 ms, cross-region replica 35 ms.')}
       </p>
     </Panel>
@@ -275,22 +275,22 @@ function acidScn(p: AProp, on: boolean): AScn {
       { who: 'T1', a: 400, b: 300, zh: 'BEGIN；A 扣 $100（未 commit）', en: 'BEGIN; debit A by $100 (not committed)' },
       { who: '⚡', a: 400, b: 300, tone: 'warn', zh: '死機，B 未入帳', en: 'Crash before B is credited' },
       { who: 'DB', a: 500, b: 300, tone: 'ok', zh: '重啟：log 入面冇 COMMIT 記錄，所以還原扣款', en: 'Recovery: no COMMIT record in the log, so the debit is undone' },
-      { who: 'App', a: 400, b: 400, tone: 'ok', zh: '用同一條 idempotency key 重試，今次成個交易完成', en: 'The app retries with the same idempotency key; the whole transaction completes' },
+      { who: 'App', a: 400, b: 400, tone: 'ok', zh: '用同一條 idempotency key retry，今次成個 transaction 完成', en: 'The app retries with the same idempotency key; the whole transaction completes' },
     ], ok: true, verdict: { zh: '全部做晒，或者全部當冇做過。總數仍然係 $800。', en: 'All of it happened or none of it did. The total is still $800.' },
   } : {
-    setup: { zh: 'A 轉 $100 俾 B，但兩個 UPDATE 各自獨立，唔係一個交易。', en: 'A sends $100 to B, but the two UPDATEs are independent, not one transaction.' },
+    setup: { zh: 'A 轉 $100 俾 B，但兩個 UPDATE 各自獨立，唔係一個 transaction。', en: 'A sends $100 to B, but the two UPDATEs are independent, not one transaction.' },
     steps: [
       { who: 'T1', a: 400, b: 300, zh: 'A 扣 $100（即刻生效）', en: 'Debit A by $100 (takes effect immediately)' },
       { who: '⚡', a: 400, b: 300, tone: 'warn', zh: '死機，B 未入帳', en: 'Crash before B is credited' },
-      { who: 'DB', a: 400, b: 300, tone: 'bad', zh: '重啟：數據庫唔知呢兩步係一齊嘅，乜都唔還原', en: 'Recovery: the database has no idea the two steps belonged together; nothing is undone' },
+      { who: 'DB', a: 400, b: 300, tone: 'bad', zh: '重啟：database 唔知呢兩步係一齊嘅，乜都唔還原', en: 'Recovery: the database has no idea the two steps belonged together; nothing is undone' },
     ], ok: false, verdict: { zh: '$100 憑空消失：A 少咗，B 冇多到。總數 $700。', en: '$100 has vanished: A is down, B is not up. The total is $700.' },
   };
   if (p === 'C') return on ? {
     setup: { zh: 'A 得 $500，想轉 $600。規則：結餘唔可以係負數。', en: 'A holds $500 and tries to send $600. Rule: a balance may not go negative.' },
     steps: [
       { who: 'T1', a: 500, b: 300, zh: 'BEGIN；嘗試 A 扣 $600', en: 'BEGIN; try to debit A by $600' },
-      { who: 'DB', a: 500, b: 300, tone: 'ok', zh: 'CHECK (balance >= 0) 唔通過，成個交易 abort', en: 'CHECK (balance >= 0) fails; the whole transaction aborts' },
-    ], ok: true, verdict: { zh: '數據庫由一個合法狀態，只會去到另一個合法狀態。', en: 'The database only moves from one valid state to another valid state.' },
+      { who: 'DB', a: 500, b: 300, tone: 'ok', zh: 'CHECK (balance >= 0) 唔通過，成個 transaction abort', en: 'CHECK (balance >= 0) fails; the whole transaction aborts' },
+    ], ok: true, verdict: { zh: 'Database 由一個合法狀態，只會去到另一個合法狀態。', en: 'The database only moves from one valid state to another valid state.' },
   } : {
     setup: { zh: 'A 得 $500，想轉 $600。冇人聲明「結餘唔可以係負數」呢條規則。', en: 'A holds $500 and tries to send $600. Nobody declared the rule “balance may not go negative”.' },
     steps: [
@@ -302,7 +302,7 @@ function acidScn(p: AProp, on: boolean): AScn {
     setup: { zh: '兩筆轉帳同時發生：T1 轉 $100，T2 轉 $50，都係 A 去 B。', en: 'Two transfers run at once: T1 sends $100, T2 sends $50, both from A to B.' },
     steps: [
       { who: 'T1', a: 400, b: 400, zh: 'T1 鎖住 A 同 B，完成轉帳，COMMIT', en: 'T1 locks A and B, completes the transfer, COMMITs' },
-      { who: 'T2', a: 400, b: 400, zh: 'T2 等 T1 放鎖（或者被 abort 再重試）', en: 'T2 waits for T1’s locks (or is aborted and retried)' },
+      { who: 'T2', a: 400, b: 400, zh: 'T2 等 T1 放鎖（或者被 abort 再 retry）', en: 'T2 waits for T1’s locks (or is aborted and retried)' },
       { who: 'T2', a: 350, b: 450, tone: 'ok', zh: 'T2 讀到 A = $400，完成轉帳，COMMIT', en: 'T2 reads A = $400, completes the transfer, COMMITs' },
     ], ok: true, verdict: { zh: '結果同「一筆做完先做下一筆」一模一樣（serializable）。總數 $800。', en: 'The result is identical to running them one after the other (serializable). The total is $800.' },
   } : {
@@ -319,18 +319,18 @@ function acidScn(p: AProp, on: boolean): AScn {
   return on ? {
     setup: { zh: '轉帳成功，client 收到確認，跟住即刻停電。', en: 'The transfer succeeds, the client gets its confirmation, then the power fails.' },
     steps: [
-      { who: 'T1', a: 400, b: 400, zh: 'A 扣 $100，B 加 $100（喺記憶體）', en: 'Debit A, credit B (in memory)' },
+      { who: 'T1', a: 400, b: 400, zh: 'A 扣 $100，B 加 $100（喺 memory）', en: 'Debit A, credit B (in memory)' },
       { who: 'DB', a: 400, b: 400, zh: 'COMMIT：先將 log 記錄 fsync 落碟，之後先回覆成功', en: 'COMMIT: fsync the log record to disk first, only then acknowledge' },
-      { who: '⚡', a: 400, b: 400, tone: 'warn', zh: '停電，記憶體全部冇晒', en: 'Power loss; everything in memory is gone' },
-      { who: 'DB', a: 400, b: 400, tone: 'ok', zh: '重啟：由 log 重做（redo）呢筆交易', en: 'Recovery: the transaction is redone from the log' },
+      { who: '⚡', a: 400, b: 400, tone: 'warn', zh: '停電，memory 全部冇晒', en: 'Power loss; everything in memory is gone' },
+      { who: 'DB', a: 400, b: 400, tone: 'ok', zh: '重啟：由 log 重做（redo）呢筆 transaction', en: 'Recovery: the transaction is redone from the log' },
     ], ok: true, verdict: { zh: '講咗成功，就一定仲喺度。', en: 'Once it said “success”, it stays.' },
   } : {
-    setup: { zh: '轉帳成功，client 收到確認，跟住即刻停電。數據庫為咗快，未寫落碟就回覆。', en: 'The transfer succeeds, the client gets its confirmation, then the power fails. To be fast, the database acknowledged before writing to disk.' },
+    setup: { zh: '轉帳成功，client 收到確認，跟住即刻停電。database 為咗快，未寫落碟就回覆。', en: 'The transfer succeeds, the client gets its confirmation, then the power fails. To be fast, the database acknowledged before writing to disk.' },
     steps: [
-      { who: 'T1', a: 400, b: 400, zh: 'A 扣 $100，B 加 $100（喺記憶體）', en: 'Debit A, credit B (in memory)' },
+      { who: 'T1', a: 400, b: 400, zh: 'A 扣 $100，B 加 $100（喺 memory）', en: 'Debit A, credit B (in memory)' },
       { who: 'DB', a: 400, b: 400, zh: 'COMMIT：即刻回覆成功，log 仲未落碟', en: 'COMMIT: acknowledge immediately; the log is not on disk yet' },
-      { who: '⚡', a: 400, b: 400, tone: 'warn', zh: '停電，記憶體全部冇晒', en: 'Power loss; everything in memory is gone' },
-      { who: 'DB', a: 500, b: 300, tone: 'bad', zh: '重啟：碟上面只有舊數據', en: 'Recovery: the disk only has the old data' },
+      { who: '⚡', a: 400, b: 400, tone: 'warn', zh: '停電，memory 全部冇晒', en: 'Power loss; everything in memory is gone' },
+      { who: 'DB', a: 500, b: 300, tone: 'bad', zh: '重啟：碟上面只有舊 data', en: 'Recovery: the disk only has the old data' },
     ], ok: false, verdict: { zh: '總數冇錯，但客人手上有張「成功」收據，筆錢其實冇轉到。', en: 'The total is right, but the customer holds a “success” receipt for a transfer that never happened.' },
   };
 }
@@ -373,7 +373,7 @@ function Acid() {
         <Button size="sm" disabled={done} onClick={() => setI(scn.steps.length)}>{L('行到尾', 'Run to the end')}</Button>
         <Button size="sm" variant="ghost" onClick={() => setI(0)}>{L('重設', 'Reset')}</Button>
       </div>
-      <p className="mt-3 text-[11.5px] leading-[1.6] text-fg3">{L('每行右邊係嗰一步之後嘅 A / B 結餘。情境係寫死嘅示意，唔係真數據庫；真實引擎用 write-ahead log、鎖或者 MVCC 做到呢四樣。', 'The numbers on the right are the A / B balances after that step. The scenarios are scripted illustrations, not a real database; real engines deliver these four with a write-ahead log, locks or MVCC.')}</p>
+      <p className="mt-3 text-[11.5px] leading-[1.6] text-fg3">{L('每行右邊係嗰一步之後嘅 A / B 結餘。情境係寫死嘅示意，唔係真 database；真實 engine 用 write-ahead log、鎖或者 MVCC 做到呢四樣。', 'The numbers on the right are the A / B balances after that step. The scenarios are scripted illustrations, not a real database; real engines deliver these four with a write-ahead log, locks or MVCC.')}</p>
     </Panel>
   );
 }
@@ -414,8 +414,8 @@ function Scaling() {
     <Panel>
       <Head title={L('向上擴 vs 向外擴', 'Scale up vs scale out')} sub={L('一個越嚟越大嘅機，對比好多個細機（shard）。', 'One ever-bigger machine versus many small ones (shards).')} />
       <div className="grid gap-4 sm:grid-cols-2">
-        <Slider label={L('寫入負載（交易／秒）', 'Write load (transactions / second)')} value={load} onChange={setLoad} min={1000} max={60000} step={1000} format={(n) => fmt.num(n)} />
-        <Slider label={L('跨 shard 交易比例', 'Share of cross-shard transactions')} value={xs} onChange={setXs} min={0} max={60} step={5} format={(n) => `${n}%`}
+        <Slider label={L('寫入負載（transaction／秒）', 'Write load (transactions / second)')} value={load} onChange={setLoad} min={1000} max={60000} step={1000} format={(n) => fmt.num(n)} />
+        <Slider label={L('跨 shard transaction 比例', 'Share of cross-shard transactions')} value={xs} onChange={setXs} min={0} max={60} step={5} format={(n) => `${n}%`}
           hint={L('例如轉帳雙方喺唔同 shard。', 'For example a transfer whose two accounts sit on different shards.')} />
       </div>
       <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
@@ -437,7 +437,7 @@ function Scaling() {
           <div className="text-[13px] font-semibold text-fg">{L(`向外擴：${S_SHARD} vCPU 嘅 shard（各加 standby）`, `Scale out: ${S_SHARD}-vCPU shards (each with a standby)`)}</div>
           <div className="mt-2 grid grid-cols-2 gap-2">
             <Stat label={L('需要嘅 shard', 'Shards needed')} value={h.shards} sub={L(`每個實際 ${fmt.num(Math.round(h.eff))} TPS`, `${fmt.num(Math.round(h.eff))} effective TPS each`)} />
-            <Stat label={L('每小時成本', 'Cost per hour')} value={fmt.usd(h.cost, 2)} sub={L(`平均延遲 ${lat.toFixed(1)} ms`, `mean latency ${lat.toFixed(1)} ms`)} tone={v && h.cost > v.cost * 1.25 ? 'warn' : undefined} />
+            <Stat label={L('每小時成本', 'Cost per hour')} value={fmt.usd(h.cost, 2)} sub={L(`平均 latency ${lat.toFixed(1)} ms`, `mean latency ${lat.toFixed(1)} ms`)} tone={v && h.cost > v.cost * 1.25 ? 'warn' : undefined} />
           </div>
         </div>
       </div>
@@ -446,7 +446,7 @@ function Scaling() {
         <Lines data={data} x="load" height={210} fmt={(n) => `$${n}`} series={[{ key: 'v', label: L('向上擴', 'Scale up') }, { key: 'h', label: L('向外擴', 'Scale out') }]} />
       </div>
       <p className="mt-3 text-[11.5px] leading-[1.6] text-fg3">
-        {L(`公式（全部示意）：一部機嘅容量 = 400 × vCPU^0.8 TPS（越大越唔抵，因為鎖同單一 log 寫入位互相爭）；成本 = vCPU × $${S_RATE} × 2。Shard 實際容量 = ${fmt.num(sCap(S_SHARD))} ÷ (1 + 跨 shard 比例 × ${S_2PC - 1})，因為一筆跨 shard 交易要做 two-phase commit，當佢係 ${S_2PC} 倍工作量；延遲 = 單 shard 4 ms、跨 shard 12 ms 嘅加權平均。冇計入：自己做 sharding 嘅應用改寫同運維成本，通常先係最貴嗰樣。`,
+        {L(`公式（全部示意）：一部機嘅 capacity = 400 × vCPU^0.8 TPS（越大越唔抵，因為鎖同單一 log 寫入位互相爭）；成本 = vCPU × $${S_RATE} × 2。Shard 實際 capacity = ${fmt.num(sCap(S_SHARD))} ÷ (1 + 跨 shard 比例 × ${S_2PC - 1})，因為一筆跨 shard transaction 要做 two-phase commit，當佢係 ${S_2PC} 倍工作量；latency = 單 shard 4 ms、跨 shard 12 ms 嘅加權平均。冇計入：自己做 sharding 嘅應用改寫同運維成本，通常先係最貴嗰樣。`,
           `Formulas (all illustrative): one machine’s capacity = 400 × vCPU^0.8 TPS (bigger is less efficient because of lock and single-log contention); cost = vCPU × $${S_RATE} × 2. Effective shard capacity = ${fmt.num(sCap(S_SHARD))} ÷ (1 + cross-shard share × ${S_2PC - 1}), because a cross-shard transaction needs two-phase commit, counted as ${S_2PC}× the work; latency = weighted mean of 4 ms single-shard and 12 ms cross-shard. Not counted: the application rewrite and operations cost of do-it-yourself sharding, which is usually the largest item.`)}
       </p>
     </Panel>
@@ -471,7 +471,7 @@ function Sla() {
   const [a, setA] = useState('99.99');
   const [parts, setParts] = useState<{ zh: string; en: string; a: number }[]>([
     { zh: 'App 伺服器', en: 'App servers', a: 99.95 },
-    { zh: '數據庫', en: 'Database', a: 99.99 },
+    { zh: 'Database', en: 'Database', a: 99.99 },
     { zh: '支付網關', en: 'Payment gateway', a: 99.9 },
   ]);
   const av = Number(a);
@@ -482,16 +482,16 @@ function Sla() {
   const setPart = (i: number, v: number) => setParts(parts.map((c, k) => (k === i ? { ...c, a: v } : c)));
   return (
     <Panel>
-      <Head title={L('可用性計算機：幾多個 9 等於幾多分鐘', 'Availability calculator: nines into minutes')} sub={L('SLA 百分比其實係一個停機時間預算。', 'An SLA percentage is really a downtime budget.')} />
+      <Head title={L('Availability 計算機：幾多個 9 等於幾多分鐘', 'Availability calculator: nines into minutes')} sub={L('SLA 百分比其實係一個停機時間預算。', 'An SLA percentage is really a downtime budget.')} />
       <Segmented value={a} onChange={setA} options={NINES.map((n) => ({ value: String(n), label: `${n}%` }))} />
       <div className="mt-3 grid grid-cols-3 gap-2.5">
         <Stat label={L('每年可以停', 'Allowed per year')} value={dur(down, L)} />
         <Stat label={L('每月可以停', 'Allowed per month')} value={dur(down / 12, L)} />
         <Stat label={L('每日可以停', 'Allowed per day')} value={dur(down / 365, L)} />
       </div>
-      <p className="mt-2 text-[11.5px] leading-[1.6] text-fg3">{L('公式：停機時間 = (1 − 可用性) × 525,600 分鐘（365 日）；每月 = 每年 ÷ 12。', 'Formula: downtime = (1 − availability) × 525,600 minutes (365 days); per month = per year ÷ 12.')}</p>
+      <p className="mt-2 text-[11.5px] leading-[1.6] text-fg3">{L('公式：停機時間 = (1 − availability) × 525,600 分鐘（365 日）；每月 = 每年 ÷ 12。', 'Formula: downtime = (1 − availability) × 525,600 minutes (365 days); per month = per year ÷ 12.')}</p>
 
-      <div className="mt-5 text-[13.5px] font-semibold text-fg">{L('串聯：一個請求要經過以下每一樣', 'In series: one request needs every one of these')}</div>
+      <div className="mt-5 text-[13.5px] font-semibold text-fg">{L('串聯：一個 request 要經過以下每一樣', 'In series: one request needs every one of these')}</div>
       <div className="mt-2 space-y-2">
         {parts.map((c, i) => (
           <div key={i} className="flex flex-wrap items-center gap-2 rounded-lg border border-rule2 bg-panel px-3 py-2">
@@ -501,13 +501,13 @@ function Sla() {
           </div>
         ))}
       </div>
-      <Button size="sm" className="mt-2" disabled={parts.length >= 6} onClick={() => setParts([...parts, { zh: `下游服務 ${parts.length + 1}`, en: `Dependency ${parts.length + 1}`, a: 99.9 }])}>{L('加一個依賴', 'Add a dependency')}</Button>
+      <Button size="sm" className="mt-2" disabled={parts.length >= 6} onClick={() => setParts([...parts, { zh: `Downstream 服務 ${parts.length + 1}`, en: `Dependency ${parts.length + 1}`, a: 99.9 }])}>{L('加一個依賴', 'Add a dependency')}</Button>
       <div className="mt-3 grid grid-cols-2 gap-2.5">
-        <Stat label={L('整條鏈嘅可用性', 'End-to-end availability')} value={`${(comp * 100).toFixed(3)}%`} tone={comp * 100 < weakest - 0.0005 ? 'warn' : undefined} sub={L(`最弱一環係 ${weakest}%`, `weakest link is ${weakest}%`)} />
+        <Stat label={L('整條鏈嘅 availability', 'End-to-end availability')} value={`${(comp * 100).toFixed(3)}%`} tone={comp * 100 < weakest - 0.0005 ? 'warn' : undefined} sub={L(`最弱一環係 ${weakest}%`, `weakest link is ${weakest}%`)} />
         <Stat label={L('整條鏈每年可以停', 'End-to-end downtime per year')} value={dur(compDown, L)} />
       </div>
       <p className="mt-2 text-[11.5px] leading-[1.6] text-fg3">
-        {L(`公式：串聯可用性 = ${parts.map((c) => `${c.a}%`).join(' × ')} = ${(comp * 100).toFixed(3)}%。假設各組件獨立故障。結論：整條鏈一定差過最弱一環，所以單買一個 99.999% 嘅數據庫，唔會令成個 app 變成 99.999%。`,
+        {L(`公式：串聯 availability = ${parts.map((c) => `${c.a}%`).join(' × ')} = ${(comp * 100).toFixed(3)}%。假設各組件獨立故障。結論：整條鏈一定差過最弱一環，所以單買一個 99.999% 嘅 database，唔會令成個 app 變成 99.999%。`,
           `Formula: series availability = ${parts.map((c) => `${c.a}%`).join(' × ')} = ${(comp * 100).toFixed(3)}%. Assumes independent failures. The chain is always worse than its weakest link, so buying a 99.999% database does not make the application 99.999%.`)}
       </p>
     </Panel>
@@ -523,7 +523,7 @@ const L_STAGES: { zh: string; en: string; kind: string }[] = [
   { zh: '來源系統', en: 'Source systems', kind: 'source' },
   { zh: 'Staging', en: 'Staging', kind: 'transform' },
   { zh: 'Mart', en: 'Mart', kind: 'store' },
-  { zh: 'Dashboard 指標', en: 'Dashboard metrics', kind: 'analytics' },
+  { zh: 'Dashboard metric', en: 'Dashboard metrics', kind: 'analytics' },
   { zh: 'AI agent 答案', en: 'AI agent answers', kind: 'ai' },
 ];
 const L_TABLES: LTable[] = [
@@ -546,7 +546,7 @@ const L_EDGES: [string, string][] = [
 const L_NOTES: Record<string, Bi> = {
   'txn.currency': { zh: '例子：來源系統開始用 USDT 呢個新幣種，staging 嘅匯率換算冇呢個 code，amount_hkd 變 NULL，收入靜靜雞少咗。', en: 'Example: the source starts sending a new currency code (USDT); the FX conversion in staging has no rate for it, amount_hkd becomes NULL and revenue silently drops.' },
   'txn.status': { zh: '例子：來源將 SETTLED 改名做 COMPLETED，mart 嘅 filter 仲搵緊 SETTLED，net revenue 跌到零，但冇任何 job 失敗。', en: 'Example: the source renames SETTLED to COMPLETED; the mart filter still looks for SETTLED, net revenue falls to zero and no job fails.' },
-  'cust.hkid': { zh: '個人資料。Column-level 血緣證明佢只流到 id_hash，冇去到 mart、dashboard 或者 agent：呢個就係監管問「身份證號碼去咗邊」嘅答案。', en: 'Personal data. Column-level lineage proves it only reaches id_hash and never the mart, dashboard or agent: that is the answer when a regulator asks where the ID number goes.' },
+  'cust.hkid': { zh: '個人資料。Column-level lineage 證明佢只流到 id_hash，冇去到 mart、dashboard 或者 agent：呢個就係監管問「identity 證號碼去咗邊」嘅答案。', en: 'Personal data. Column-level lineage proves it only reaches id_hash and never the mart, dashboard or agent: that is the answer when a regulator asks where the ID number goes.' },
   'cust.segment': { zh: '例子：CRM 將 "SME" 拆成 "Small" 同 "Medium"，「Revenue by segment」同 agent 嘅答案即刻同上季唔可比。', en: 'Example: CRM splits “SME” into “Small” and “Medium”; “Revenue by segment” and the agent’s answer stop being comparable with last quarter.' },
 };
 const BW = 158; const GAP = 40; const RH = 19; const HH = 24; const TG = 14; const TOP = 26;
@@ -599,17 +599,17 @@ function Lineage() {
   const stateOf = (id: string) => (id === sel ? 'sel' : mode === 'table' && id.split('.')[0] === selTable ? 'sel' : down.has(id) ? 'down' : up.has(id) ? 'up' : 'none');
   return (
     <Panel>
-      <Head title={L('血緣圖：撳一個欄位', 'Lineage graph: click a column')} sub={L('由來源系統一路去到 AI agent 嘅答案。', 'From the source system all the way to an AI agent’s answer.')} />
+      <Head title={L('Lineage 圖：撳一個 column', 'Lineage graph: click a column')} sub={L('由來源系統一路去到 AI agent 嘅答案。', 'From the source system all the way to an AI agent’s answer.')} />
       <div className="flex flex-wrap items-center gap-2">
-        <Segmented size="sm" value={mode} onChange={setMode} options={[{ value: 'col', label: L('Column-level 血緣', 'Column-level lineage') }, { value: 'table', label: L('只有 table-level', 'Table-level only') }]} />
+        <Segmented size="sm" value={mode} onChange={setMode} options={[{ value: 'col', label: L('Column-level lineage', 'Column-level lineage') }, { value: 'table', label: L('只有 table-level', 'Table-level only') }]} />
         <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-fg3">
           <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm bg-brand" />{L('揀咗', 'Selected')}</span>
-          <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm border border-brand bg-brandsoft" />{L('上游（由邊度嚟）', 'Upstream (comes from)')}</span>
-          <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm border border-warn bg-warnsoft" />{L('下游（會受影響）', 'Downstream (affected)')}</span>
+          <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm border border-brand bg-brandsoft" />{L('Upstream （由邊度嚟）', 'Upstream (comes from)')}</span>
+          <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm border border-warn bg-warnsoft" />{L('Downstream （會受影響）', 'Downstream (affected)')}</span>
         </span>
       </div>
       <div className="mt-3 overflow-x-auto rounded-xl border border-rule bg-panel">
-        <svg viewBox={`0 0 ${layout.W} ${layout.H}`} style={{ minWidth: layout.W, width: '100%' }} role="img" aria-label={L('欄位級血緣圖', 'Column-level lineage graph')}>
+        <svg viewBox={`0 0 ${layout.W} ${layout.H}`} style={{ minWidth: layout.W, width: '100%' }} role="img" aria-label={L('Column 級 lineage 圖', 'Column-level lineage graph')}>
           {L_STAGES.map((st, i) => (
             <text key={i} x={10 + i * (BW + GAP)} y={16} fontSize={10.5} fontWeight={600} fill="var(--color-fg3)">{L(st.zh, st.en).toUpperCase()}</text>
           ))}
@@ -644,20 +644,20 @@ function Lineage() {
       {sel ? (
         <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
           <div className="rounded-lg border border-rule2 bg-panel p-3">
-            <div className="text-[12.5px] font-semibold text-fg">{L(`如果 ${sel.split('.')[1]} 改咗，會壞嘅嘢（${down.size} 個欄位／指標）`, `What breaks if ${sel.split('.')[1]} changes (${down.size} columns / metrics)`)}</div>
+            <div className="text-[12.5px] font-semibold text-fg">{L(`如果 ${sel.split('.')[1]} 改咗，會壞嘅嘢（${down.size} 個 column／metric）`, `What breaks if ${sel.split('.')[1]} changes (${down.size} columns / metrics)`)}</div>
             {down.size ? <ul className="mt-1.5 space-y-1 text-[12.5px] leading-[1.5] text-fg2">{assets(down).map(({ t, cols }) => <li key={t.id}><span className="font-medium text-fg">{t.name}</span>: {cols.join(', ')}</li>)}</ul>
-              : <div className="mt-1.5 text-[12.5px] text-fg3">{L('冇下游：呢個已經係終點。', 'Nothing downstream: this is an end point.')}</div>}
+              : <div className="mt-1.5 text-[12.5px] text-fg3">{L('冇 downstream：呢個已經係終點。', 'Nothing downstream: this is an end point.')}</div>}
           </div>
           <div className="rounded-lg border border-rule2 bg-panel p-3">
-            <div className="text-[12.5px] font-semibold text-fg">{L(`呢個數由邊度嚟（${up.size} 個上游欄位）`, `Where this number comes from (${up.size} upstream columns)`)}</div>
+            <div className="text-[12.5px] font-semibold text-fg">{L(`呢個數由邊度嚟（${up.size} 個 upstream column）`, `Where this number comes from (${up.size} upstream columns)`)}</div>
             {up.size ? <ul className="mt-1.5 space-y-1 text-[12.5px] leading-[1.5] text-fg2">{assets(up).map(({ t, cols }) => <li key={t.id}><span className="font-medium text-fg">{t.name}</span>: {cols.join(', ')}</li>)}</ul>
-              : <div className="mt-1.5 text-[12.5px] text-fg3">{L('冇上游：呢個係源頭。', 'Nothing upstream: this is an origin.')}</div>}
+              : <div className="mt-1.5 text-[12.5px] text-fg3">{L('冇 upstream：呢個係源頭。', 'Nothing upstream: this is an origin.')}</div>}
           </div>
-          {mode === 'table' && <div className={cx('rounded-lg px-3 py-2.5 text-[12.5px] leading-[1.6] sm:col-span-2', toneCls.warn)}>{L('Table-level 血緣只知道「表駁表」，所以成張表所有欄位都當受影響。切返去 column-level，睇下真正受影響嘅範圍細幾多。', 'Table-level lineage only knows “table feeds table”, so every column of every connected table is flagged. Switch back to column-level to see how much smaller the real blast radius is.')}</div>}
+          {mode === 'table' && <div className={cx('rounded-lg px-3 py-2.5 text-[12.5px] leading-[1.6] sm:col-span-2', toneCls.warn)}>{L('Table-level lineage 只知道「表駁表」，所以成 張 table 所有 column 都當受影響。切返去 column-level，睇下真正受影響嘅範圍細幾多。', 'Table-level lineage only knows “table feeds table”, so every column of every connected table is flagged. Switch back to column-level to see how much smaller the real blast radius is.')}</div>}
           {mode === 'col' && L_NOTES[sel] && <div className="rounded-lg bg-well px-3 py-2.5 text-[12.5px] leading-[1.6] text-fg2 sm:col-span-2">{L(L_NOTES[sel].zh, L_NOTES[sel].en)}</div>}
         </div>
-      ) : <p className="mt-3 text-[12.5px] text-fg3">{L('撳任何一個欄位開始。試下 currency、status、hkid。', 'Click any column to start. Try currency, status and hkid.')}</p>}
-      <p className="mt-3 text-[11.5px] leading-[1.6] text-fg3">{L('表、欄位同連線都係虛構示意。演算法：沿住「欄位 → 欄位」嘅邊做圖遍歷，向前係影響分析，向後係溯源。', 'Tables, columns and edges are fictional. Method: graph traversal over column-to-column edges; forwards is impact analysis, backwards is provenance.')}</p>
+      ) : <p className="mt-3 text-[12.5px] text-fg3">{L('撳任何一個 column 開始。試下 currency、status、hkid。', 'Click any column to start. Try currency, status and hkid.')}</p>}
+      <p className="mt-3 text-[11.5px] leading-[1.6] text-fg3">{L('表、column 同連線都係虛構示意。演算法：沿住「column → column」嘅邊做圖遍歷，向前係影響分析，向後係溯源。', 'Tables, columns and edges are fictional. Method: graph traversal over column-to-column edges; forwards is impact analysis, backwards is provenance.')}</p>
     </Panel>
   );
 }
@@ -676,8 +676,8 @@ const AC_ROWS = [
   { id: 'C-2003', name: 'Kumar Raj', region: 'SG', nid: 'T0112233B', email: 'raj@example.sg', balance: 215900, risk: 'Medium' },
 ];
 const AC_P: Record<Persona, { zh: string; en: string; region: string | null; pii: boolean; risk: boolean; attrs: string }> = {
-  hk: { zh: '分析師（香港）', en: 'Analyst (HK)', region: 'HK', pii: false, risk: false, attrs: 'role=analyst, region=HK' },
-  sg: { zh: '分析師（新加坡）', en: 'Analyst (SG)', region: 'SG', pii: false, risk: false, attrs: 'role=analyst, region=SG' },
+  hk: { zh: 'Analyst （香港）', en: 'Analyst (HK)', region: 'HK', pii: false, risk: false, attrs: 'role=analyst, region=HK' },
+  sg: { zh: 'Analyst （新加坡）', en: 'Analyst (SG)', region: 'SG', pii: false, risk: false, attrs: 'role=analyst, region=SG' },
   risk: { zh: '風險主任', en: 'Risk officer', region: null, pii: true, risk: true, attrs: 'role=risk_officer, clearance=pii+risk' },
 };
 const maskId = (s: string) => '•'.repeat(Math.max(0, s.length - 4)) + s.slice(-4);
@@ -695,7 +695,7 @@ function AccessControl() {
   const denied = tag && !p.risk;
   const leaks: string[] = [];
   if (!rls && p.region) leaks.push(L(`睇到另一個市場嘅 ${AC_ROWS.length - AC_ROWS.filter((r) => r.region === p.region).length} 個客（跨境資料外洩）`, `sees ${AC_ROWS.length - AC_ROWS.filter((r) => r.region === p.region).length} customers from the other market (a cross-border exposure)`));
-  if (!mask && !p.pii) leaks.push(L('睇到完整身份證號碼同電郵', 'sees full national ID numbers and emails'));
+  if (!mask && !p.pii) leaks.push(L('睇到完整 identity 證號碼同電郵', 'sees full national ID numbers and emails'));
   if (!tag && !p.risk) leaks.push(L('睇到內部風險評級', 'sees the internal risk rating'));
   const Toggle = ({ on, set, label }: { on: boolean; set: (v: boolean) => void; label: string }) => (
     <button type="button" role="switch" aria-checked={on} onClick={() => set(!on)}
@@ -713,12 +713,12 @@ function AccessControl() {
   const td = 'gc-num px-2.5 py-1.5 text-[12.5px] whitespace-nowrap text-fg2';
   return (
     <Panel>
-      <Head title={L('同一張表，三個人，三種睇法', 'One table, three people, three views')} sub={L('大家行同一句 SELECT * FROM customers。政策決定各自見到咩。', 'Everyone runs the same SELECT * FROM customers. Policy decides what each one gets.')} />
+      <Head title={L('同一 張 table，三個人，三種睇法', 'One table, three people, three views')} sub={L('大家行同一句 SELECT * FROM customers。policy 決定各自見到咩。', 'Everyone runs the same SELECT * FROM customers. Policy decides what each one gets.')} />
       <Segmented value={who} onChange={setWho} options={(Object.keys(AC_P) as Persona[]).map((k) => ({ value: k, label: L(AC_P[k].zh, AC_P[k].en) }))} />
-      <div className="mt-1.5 text-[11.5px] text-fg3">{L('身份屬性', 'Identity attributes')}: <code className="text-fg2">{p.attrs}</code></div>
+      <div className="mt-1.5 text-[11.5px] text-fg3">{L('Identity 屬性', 'Identity attributes')}: <code className="text-fg2">{p.attrs}</code></div>
       <div className="mt-3 flex flex-wrap gap-2">
-        <Toggle on={rls} set={setRls} label={L('Row-level 過濾', 'Row-level filter')} />
-        <Toggle on={mask} set={setMask} label={L('欄位遮罩（PII）', 'Column masking (PII)')} />
+        <Toggle on={rls} set={setRls} label={L('Row-level filter', 'Row-level filter')} />
+        <Toggle on={mask} set={setMask} label={L('Column masking （PII）', 'Column masking (PII)')} />
         <Toggle on={tag} set={setTag} label={L('Policy tag：封鎖風險欄', 'Policy tag: deny risk column')} />
       </div>
       <div className="mt-3 overflow-x-auto rounded-xl border border-rule">
@@ -726,8 +726,8 @@ function AccessControl() {
           <thead className="bg-panel">
             <tr>
               <th className={th}>customer_id</th><th className={th}>name</th><th className={th}>region</th>
-              <th className={th}>national_id {masked && <Chip tone="warn">{L('遮罩', 'masked')}</Chip>}</th>
-              <th className={th}>email {masked && <Chip tone="warn">{L('遮罩', 'masked')}</Chip>}</th>
+              <th className={th}>national_id {masked && <Chip tone="warn">{L('Masking', 'masked')}</Chip>}</th>
+              <th className={th}>email {masked && <Chip tone="warn">{L('Masking', 'masked')}</Chip>}</th>
               <th className={cx(th, 'text-right')}>balance</th>
               <th className={th}>risk_rating {denied && <Chip tone="bad">{L('拒絕', 'denied')}</Chip>}</th>
             </tr>
@@ -751,11 +751,11 @@ function AccessControl() {
         <Stat label={L('被封鎖嘅欄', 'Columns denied')} value={denied ? 1 : 0} />
       </div>
       <div className={cx('mt-3 rounded-lg px-3.5 py-2.5 text-[13px] leading-[1.6]', leaks.length ? toneCls.bad : toneCls.ok)}>
-        {leaks.length ? `${L(p.zh, p.en)} ${leaks.join(L('；', '; '))}${L('。佢冇做錯嘢，只係政策冇攔住。', '. They did nothing wrong; the policy simply did not stop it.')}`
-          : L('呢個身份只見到佢職責需要嘅嘢。代佢行事嘅 AI agent 應該繼承同一個視圖，唔應該用一個見晒所有嘢嘅 service account。', 'This identity sees only what the job needs. An AI agent acting for this person should inherit the same view, not run as a service account that sees everything.')}
+        {leaks.length ? `${L(p.zh, p.en)} ${leaks.join(L('；', '; '))}${L('。佢冇做錯嘢，只係 policy 冇攔住。', '. They did nothing wrong; the policy simply did not stop it.')}`
+          : L('呢個 identity 只見到佢職責需要嘅嘢。代佢行事嘅 AI agent 應該繼承同一個視圖，唔應該用一個見晒所有嘢嘅 service account。', 'This identity sees only what the job needs. An AI agent acting for this person should inherit the same view, not run as a service account that sees everything.')}
       </div>
-      <pre className="mt-3 overflow-x-auto rounded-lg bg-well px-3 py-2.5 text-[11.5px] leading-[1.7] text-fg2">{policy.length ? policy.join('\n') : L('（冇任何細粒度政策：有表嘅讀權限 = 見晒所有嘢）', '(no fine-grained policy: read access to the table = see everything)')}</pre>
-      <p className="mt-2 text-[11.5px] leading-[1.6] text-fg3">{L('虛構客戶資料。政策用偽代碼寫，唔係任何產品嘅語法。遮罩規則：身份證只留尾 4 個字元，電郵只留第一個字母同域名。', 'Fictional customers. Policies are pseudo-code, not any product’s syntax. Masking rule: keep the last 4 characters of the ID, the first letter and the domain of the email.')}</p>
+      <pre className="mt-3 overflow-x-auto rounded-lg bg-well px-3 py-2.5 text-[11.5px] leading-[1.7] text-fg2">{policy.length ? policy.join('\n') : L('（冇任何細 granularity policy：有表嘅讀 permission = 見晒所有嘢）', '(no fine-grained policy: read access to the table = see everything)')}</pre>
+      <p className="mt-2 text-[11.5px] leading-[1.6] text-fg3">{L('虛構客戶資料。policy 用偽代碼寫，唔係任何產品嘅語法。masking 規則：identity 證只留尾 4 個字元，電郵只留第一個字母同域名。', 'Fictional customers. Policies are pseudo-code, not any product’s syntax. Masking rule: keep the last 4 characters of the ID, the first letter and the domain of the email.')}</p>
     </Panel>
   );
 }
@@ -778,9 +778,9 @@ const Q_ROWS: QRow[] = [
 ];
 const Q_DIMS: { k: QDim; en: string; zh: string; rule: Bi; col: keyof QRow; fail: (r: QRow, all: QRow[]) => boolean }[] = [
   { k: 'completeness', en: 'Completeness', zh: '完整性', col: 'email', rule: { zh: 'email 唔可以係 NULL', en: 'email IS NOT NULL' }, fail: (r) => r.email === null },
-  { k: 'validity', en: 'Validity', zh: '有效性', col: 'email', rule: { zh: 'email 符合 x@y.z 格式', en: 'email matches x@y.z' }, fail: (r) => r.email !== null && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(r.email) },
+  { k: 'validity', en: 'Validity', zh: '有效性', col: 'email', rule: { zh: 'email 符合 x@y.z format', en: 'email matches x@y.z' }, fail: (r) => r.email !== null && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(r.email) },
   { k: 'uniqueness', en: 'Uniqueness', zh: '唯一性', col: 'id', rule: { zh: 'customer_id 唔可以重複', en: 'customer_id is unique' }, fail: (r, all) => all.filter((x) => x.id === r.id).length > 1 },
-  { k: 'consistency', en: 'Consistency', zh: '一致性', col: 'status', rule: { zh: 'status = closed 嘅戶口結餘要係 0', en: 'closed accounts have balance 0' }, fail: (r) => r.status === 'closed' && r.balance !== 0 },
+  { k: 'consistency', en: 'Consistency', zh: 'Consistency', col: 'status', rule: { zh: 'status = closed 嘅戶口結餘要係 0', en: 'closed accounts have balance 0' }, fail: (r) => r.status === 'closed' && r.balance !== 0 },
   { k: 'timeliness', en: 'Timeliness', zh: '及時性', col: 'ageH', rule: { zh: '資料要喺 24 小時內更新過', en: 'refreshed within the last 24 hours' }, fail: (r) => r.ageH > 24 },
   { k: 'accuracy', en: 'Accuracy', zh: '準確性', col: 'balance', rule: { zh: '結餘同核心銀行系統對得上', en: 'balance equals the core banking system' }, fail: (r) => r.balance !== r.core },
 ];
@@ -799,7 +799,7 @@ function Quality() {
   );
   return (
     <Panel>
-      <Head title={L('數據質量：六個維度，六條規則', 'Data quality: six dimensions, six rules')} sub={L('開啟一條規則，睇下邊啲 row 唔合格。全部都係肉眼睇落「正常」嘅數據。', 'Switch a rule on and see which rows fail. Every row looks “fine” to the naked eye.')} />
+      <Head title={L('Data quality：六個維度，六條規則', 'Data quality: six dimensions, six rules')} sub={L('開啟一條規則，睇下邊啲 row 唔合格。全部都係肉眼睇落「正常」嘅 data。', 'Switch a rule on and see which rows fail. Every row looks “fine” to the naked eye.')} />
       <div className="grid gap-2 sm:grid-cols-2">
         {Q_DIMS.map((d) => {
           const n = Q_ROWS.filter((r) => d.fail(r, Q_ROWS)).length;
@@ -834,7 +834,7 @@ function Quality() {
         <Stat label={L('唔合格嘅 row', 'Failing rows')} value={`${failing} / ${Q_ROWS.length}`} tone={failing ? 'bad' : active.length ? 'ok' : undefined} />
         <Stat label={L('合格率', 'Pass rate')} value={active.length ? fmt.pct(1 - failing / Q_ROWS.length) : '—'} sub={L('合格 row ÷ 總 row', 'passing rows ÷ all rows')} />
       </div>
-      <p className="mt-3 text-[11.5px] leading-[1.6] text-fg3">{L('留意：頭五條規則淨係睇呢張表就驗到；「準確性」一定要攞第二個可信來源嚟對（呢度係核心銀行系統），所以最貴亦最少人做。冇開規則嗰陣合格率係「—」而唔係 100%：冇量度唔等於冇問題。', 'Note: the first five rules can be checked from this table alone; accuracy needs a second trusted source to compare against (here, the core banking system), which is why it is the most expensive and the least often done. With no rule running the pass rate reads “—”, not 100%: unmeasured is not the same as clean.')}</p>
+      <p className="mt-3 text-[11.5px] leading-[1.6] text-fg3">{L('留意：頭五條規則淨係睇呢 張 table 就驗到；「準確性」一定要攞第二個可信來源嚟對（呢度係核心銀行系統），所以最貴亦最少人做。冇開規則嗰陣合格率係「—」而唔係 100%：冇量度唔等於冇問題。', 'Note: the first five rules can be checked from this table alone; accuracy needs a second trusted source to compare against (here, the core banking system), which is why it is the most expensive and the least often done. With no rule running the pass rate reads “—”, not 100%: unmeasured is not the same as clean.')}</p>
     </Panel>
   );
 }

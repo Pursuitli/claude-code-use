@@ -39,7 +39,7 @@ export const INDUSTRIES: { id: IndustryId; name: Bi }[] = [
 
 export const PTYPES: { id: PType; name: Bi; short: string }[] = [
   { id: 'gsi', name: { zh: '全球 SI（GSI）', en: 'Global SI (GSI)' }, short: 'GSI' },
-  { id: 'rsi', name: { zh: '區域 SI', en: 'Regional SI' }, short: 'Regional SI' },
+  { id: 'rsi', name: { zh: 'Region SI', en: 'Regional SI' }, short: 'Regional SI' },
   { id: 'ai', name: { zh: 'AI-native 精品', en: 'AI-native boutique' }, short: 'AI-native' },
 ];
 
@@ -199,7 +199,7 @@ export const NOTES: Note[] = [
     zh: '印尼 CRM 由 26Q2 起改咗 influenced pipeline 嘅標記規則：只要 opportunity 有一次 partner 會議紀錄就算 influenced（之前要有登記咗嘅 co-sell 角色）。Brightmoor 喺印尼嘅 influenced pipeline 因此唔可以同 26Q1 或之前直接比較。',
     en: 'From 26Q2 the Indonesia CRM changed its influenced-pipeline tagging rule: any opportunity with one logged partner meeting now counts as influenced (previously a registered co-sell role was required). Brightmoor\'s Indonesia influenced pipeline is not comparable with 26Q1 or earlier.' } },
   { id: 'mega', q: MEGA.q, m: 'ID', p: 'brightmoor', kind: 'deal', text: {
-    zh: '26Q3 有一單 US$22.0M 嘅印尼公營機構 opportunity 以 influenced 身份入咗 Qualified 階段。仲未開 workshop，未有 pilot。',
+    zh: '26Q3 有一單 US$22.0M 嘅印尼公營機構 opportunity 以 influenced identity 入咗 Qualified 階段。仲未開 workshop，未有 pilot。',
     en: 'In 26Q3 a single US$22.0M Indonesian public-sector opportunity entered at stage Qualified, tagged influenced. No workshop or pilot yet.' } },
   { id: 'slip', q: SLIP.q, m: 'HK', p: 'harbourline', kind: 'timing', text: {
     zh: '一間香港虛擬銀行嘅項目（同一份 SOW 之下 4 個 pilot）原定 26Q3 go-live，因為等監管通知程序，改到 26Q4。Pilot 仍然進行緊，客戶冇取消。',
@@ -211,7 +211,7 @@ export const NOTES: Note[] = [
     zh: 'Nusa Data Works 喺 26Q1 走咗兩位 delivery lead；由 26Q2 起報告 bench 為 0，三個已批嘅 pilot 未有人手開工。',
     en: 'Nusa Data Works lost two delivery leads in 26Q1; reported bench is 0 from 26Q2 and three approved pilots have no team assigned.' } },
   { id: 'bkk', q: 3, m: 'TH', kind: 'context', text: {
-    zh: '背景（真實事件）：Google Cloud 曼谷 region 喺 2026 年 1 月啟用，泰國受監管行業嘅 data residency 障礙細咗。',
+    zh: '背景（真實 event）：Google Cloud 曼谷 region 喺 2026 年 1 月啟用，泰國受監管行業嘅 data residency 障礙細咗。',
     en: 'Context (a real event): the Google Cloud Bangkok region went live in January 2026, lowering the data-residency barrier for regulated Thai industries.' } },
 ];
 

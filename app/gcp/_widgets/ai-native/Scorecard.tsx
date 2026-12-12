@@ -26,15 +26,15 @@ function build(filters: Filters): Line[] {
     const a = agg(rows.filter((r) => r.p === P.id)); const b = agg(prevRows.filter((r) => r.p === P.id));
     const cap = capAgg(filters, filters.from, filters.to, P.id);
     const p2p = ratio(a.goLives, a.pilots);
-    let status: Status = 'ok'; let why = { zh: '各項指標正常', en: 'All checks pass' };
+    let status: Status = 'ok'; let why = { zh: '各項 metric 正常', en: 'All checks pass' };
     const isNew = P.since > 0;
     if (cap.bench === 0) { status = 'risk'; why = { zh: 'Bench 係 0', en: 'Bench is 0' }; }
     else if (cap.csat < 4.0) { status = 'risk'; why = { zh: 'CSAT 低過 4.0', en: 'CSAT below 4.0' }; }
-    else if (a.pilots >= 10 && p2p < 0.6 * regionP2p) { status = 'risk'; why = { zh: '轉化率低過同儕 60%', en: 'Conversion under 60% of peers' }; }
-    else if (isNew) { status = 'watch'; why = { zh: '新 partner，數據未夠', en: 'New partner, thin data' }; }
+    else if (a.pilots >= 10 && p2p < 0.6 * regionP2p) { status = 'risk'; why = { zh: 'Conversion rate 低過同儕 60%', en: 'Conversion under 60% of peers' }; }
+    else if (isNew) { status = 'watch'; why = { zh: '新 partner，data 未夠', en: 'New partner, thin data' }; }
     else if (a.pilots < 10) { status = 'watch'; why = { zh: '樣本細（pilot < 10）', en: 'Small sample (pilots < 10)' }; }
     else if (cap.regHours > 48) { status = 'watch'; why = { zh: '回覆慢過 48 小時', en: 'Response slower than 48h' }; }
-    else if (p2p < 0.8 * regionP2p) { status = 'watch'; why = { zh: '轉化率低過同儕 80%', en: 'Conversion under 80% of peers' }; }
+    else if (p2p < 0.8 * regionP2p) { status = 'watch'; why = { zh: 'Conversion rate 低過同儕 80%', en: 'Conversion under 80% of peers' }; }
     return {
       id: P.id, name: P.name, type: PTYPES.find((t) => t.id === P.type)!.short, pipeline: a.pipeline, sourcedShare: ratio(a.sourced, a.pipeline),
       w2p: ratio(a.pilots, a.workshops), p2p, p2pDelta: prior && b.pilots ? p2p - ratio(b.goLives, b.pilots) : NaN, pilots: a.pilots, goLives: a.goLives,
@@ -76,7 +76,7 @@ export function ScoreTable({ filters, onPick }: { filters: Filters; onPick: (id:
     { key: 'w2p', label: 'Workshop → pilot', render: (l) => f.pct(l.w2p) },
     { key: 'p2p', label: 'Pilot → prod', render: (l) => <>{f.pct(l.p2p)} <span className={cx('text-[11px]', l.pilots < 10 ? 'font-semibold text-warn' : 'text-fg4')}>{l.goLives}/{l.pilots}</span></> },
     { key: 'p2pDelta', label: L('Δ 百分點', 'Δ points'), render: (l) => f.signedPts(l.p2pDelta) },
-    { key: 'invest', label: L('資助投入', 'Investment'), render: (l) => f.usd(l.invest) },
+    { key: 'invest', label: L('Funding 投入', 'Investment'), render: (l) => f.usd(l.invest) },
     { key: 'costPer', label: L('每個 go-live 成本', 'Cost per go-live'), render: (l) => f.usd(l.costPer) },
     { key: 'certified', label: L('認證人數', 'Certified'), render: (l) => f.num(l.certified) },
     { key: 'bench', label: 'Bench', render: (l) => f.num(l.bench) },
@@ -85,7 +85,7 @@ export function ScoreTable({ filters, onPick }: { filters: Filters; onPick: (id:
   ];
   return (
     <Card title={L('Partner scorecard', 'Partner scorecard')}
-      sub={L(`${f.range(filters.from, filters.to)}。撳欄名排序，撳一行開該 partner 嘅 scorecard。狀態規則（由上而下，中咗就停）：bench = 0、CSAT < 4.0、或者 pilot ≥ 10 而轉化率低過同儕 60% → 有風險；新 partner、pilot < 10、回覆 > 48 小時、或者轉化率低過同儕 80% → 留意。`,
+      sub={L(`${f.range(filters.from, filters.to)}。撳欄名排序，撳一行開該 partner 嘅 scorecard。狀態規則（由上而下，中咗就停）：bench = 0、CSAT < 4.0、或者 pilot ≥ 10 而 conversion rate 低過同儕 60% → 有風險；新 partner、pilot < 10、回覆 > 48 小時、或者 conversion rate 低過同儕 80% → 留意。`,
         `${f.range(filters.from, filters.to)}. Click a header to sort and a row to open that partner's scorecard. Status rule (first match wins): bench = 0, CSAT < 4.0, or ≥ 10 pilots with conversion under 60% of peers → at risk; new partner, < 10 pilots, response > 48h, or conversion under 80% of peers → watch.`)}>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[1280px] border-collapse text-[12.5px]">
@@ -135,9 +135,9 @@ export function PartnerDrawer({ id, filters, onClose }: { id: string; filters: F
   const notes = NOTES.filter((n) => n.p === id || (!n.p && n.m && P.markets.some((m) => m.m === n.m)) || (n.id === 'roster' && P.since > 0));
   const metrics: { label: string; get: (x: (typeof perQ)[number]) => string }[] = [
     { label: 'Sourced pipeline', get: (x) => f.usd(x.a.sourced) }, { label: 'Influenced pipeline', get: (x) => f.usd(x.a.influenced) },
-    { label: L('資助 workshop', 'Funded workshops'), get: (x) => f.num(x.a.workshops) }, { label: 'Pilots', get: (x) => f.num(x.a.pilots) },
+    { label: L('Funding workshop', 'Funded workshops'), get: (x) => f.num(x.a.workshops) }, { label: 'Pilots', get: (x) => f.num(x.a.pilots) },
     { label: 'Go-lives', get: (x) => f.num(x.a.goLives) }, { label: 'Pilot → prod', get: (x) => f.pct(ratio(x.a.goLives, x.a.pilots)) },
-    { label: L('資助投入', 'Investment'), get: (x) => f.usd(x.a.invest) }, { label: 'Consumption', get: (x) => f.usd(x.a.consumption) },
+    { label: L('Funding 投入', 'Investment'), get: (x) => f.usd(x.a.invest) }, { label: 'Consumption', get: (x) => f.usd(x.a.consumption) },
     { label: L('認證人數', 'Certified'), get: (x) => f.num(x.c.certified) }, { label: 'Bench', get: (x) => f.num(x.c.bench) },
     { label: L('Deal reg 回覆（小時）', 'Deal-reg response (h)'), get: (x) => f.num(x.c.regHours) }, { label: 'CSAT', get: (x) => f.num(x.c.csat, 1) },
   ];
@@ -161,11 +161,11 @@ export function PartnerDrawer({ id, filters, onClose }: { id: string; filters: F
           <button type="button" onClick={onClose} className="rounded-md p-1.5 text-fg3 hover:bg-panel hover:text-fg" aria-label={L('關閉', 'Close')}><X className="h-4 w-4" /></button>
         </header>
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-4">
-          <p className="text-[12px] leading-snug text-fg3">{L(`以下係呢間 partner 全部市場同行業嘅數字（唔跟上面嘅市場／行業篩選）。頭四格係 ${f.range(filters.from, filters.to)}。`, `Figures below cover all of this partner's markets and industries (the market and industry filters do not apply). The four tiles are for ${f.range(filters.from, filters.to)}.`)}</p>
+          <p className="text-[12px] leading-snug text-fg3">{L(`以下係呢間 partner 全部市場同行業嘅數字（唔跟上面嘅市場／行業 filter）。頭四格係 ${f.range(filters.from, filters.to)}。`, `Figures below cover all of this partner's markets and industries (the market and industry filters do not apply). The four tiles are for ${f.range(filters.from, filters.to)}.`)}</p>
           <div className="grid grid-cols-2 gap-2">
             <Stat label="Consumption" value={f.usd(period.consumption)} sub={`Pipeline ${f.usd(period.pipeline)} · ${f.pct(ratio(period.sourced, period.pipeline))} sourced`} />
             <Stat label="Pilot → production" value={f.pct(ratio(period.goLives, period.pilots))} sub={`${period.goLives} go-lives / ${period.pilots} pilots`} />
-            <Stat label={L('每個 go-live 成本', 'Cost per go-live')} value={f.usd(ratio(period.invest, period.goLives))} sub={`${L('資助投入', 'Investment')} ${f.usd(period.invest)}`} />
+            <Stat label={L('每個 go-live 成本', 'Cost per go-live')} value={f.usd(ratio(period.invest, period.goLives))} sub={`${L('Funding 投入', 'Investment')} ${f.usd(period.invest)}`} />
             <Stat label={L('產能', 'Capacity')} value={`${cap.certified} / ${cap.bench}`} sub={L(`認證人數 / bench · CSAT ${f.num(cap.csat, 2)}（${cap.csatN} 份）`, `certified / bench · CSAT ${f.num(cap.csat, 2)} (${cap.csatN} responses)`)} />
           </div>
           <div>
@@ -174,7 +174,7 @@ export function PartnerDrawer({ id, filters, onClose }: { id: string; filters: F
           </div>
           <div className="overflow-x-auto rounded-lg border border-rule2">
             <table className="w-full min-w-[500px] border-collapse text-[12px]">
-              <thead><tr className="border-b border-rule bg-panel text-[11px] text-fg3"><th className="px-2 py-1.5 text-left font-medium">{L('指標', 'Metric')}</th>{QUARTERS.map((q, i) => <th key={q} className={cx('px-2 py-1.5 text-right font-medium', i >= filters.from && i <= filters.to && 'text-fg')}>{q}</th>)}</tr></thead>
+              <thead><tr className="border-b border-rule bg-panel text-[11px] text-fg3"><th className="px-2 py-1.5 text-left font-medium">{L('Metric', 'Metric')}</th>{QUARTERS.map((q, i) => <th key={q} className={cx('px-2 py-1.5 text-right font-medium', i >= filters.from && i <= filters.to && 'text-fg')}>{q}</th>)}</tr></thead>
               <tbody>
                 {metrics.map((m) => (
                   <tr key={m.label} className="border-b border-rule2 last:border-0">
@@ -186,7 +186,7 @@ export function PartnerDrawer({ id, filters, onClose }: { id: string; filters: F
             </table>
           </div>
           <div>
-            <div className="mb-1.5 text-[12.5px] font-semibold text-fg">{L('數據備註', 'Data notes')} <span className="font-normal text-fg3">({notes.length})</span></div>
+            <div className="mb-1.5 text-[12.5px] font-semibold text-fg">{L('Data 備註', 'Data notes')} <span className="font-normal text-fg3">({notes.length})</span></div>
             {notes.length === 0 && <p className="text-[12.5px] text-fg3">{L('冇同呢間 partner 有關嘅備註。', 'No notes concern this partner.')}</p>}
             <ul className="space-y-2">
               {notes.map((n) => <li key={n.id} className="rounded-lg border border-rule2 bg-panel px-3 py-2 text-[12.5px] leading-[1.6] text-fg2"><span className="gc-num mr-1.5 font-semibold text-fg">{QUARTERS[n.q]}</span>{L(n.text)}</li>)}

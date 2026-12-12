@@ -36,9 +36,9 @@ export function FunnelPanel({ filters }: { filters: Filters }) {
   const a = agg(rows);
   const stages = [
     { stage: L('合資格機會', 'Qualified'), n: a.qualified },
-    { stage: L('資助 workshop', 'Funded workshop'), n: a.workshops },
+    { stage: L('Funding workshop', 'Funded workshop'), n: a.workshops },
     { stage: 'Pilot', n: a.pilots },
-    { stage: L('上線 production', 'Production go-live'), n: a.goLives },
+    { stage: L('Go-live production', 'Production go-live'), n: a.goLives },
   ];
   const split = useMemo(() => {
     const key = (r: Row) => (dim === 'industry' ? r.ind : dim === 'market' ? r.m : dim === 'ptype' ? PARTNER_BY_ID[r.p].type : isNewPartner(r.p) ? 'new' : 'tenured');
@@ -57,11 +57,11 @@ export function FunnelPanel({ filters }: { filters: Filters }) {
     </td>
   );
   return (
-    <Card title={L('漏斗：各階段數量同轉化率', 'Funnel: volume and conversion by stage')}
-      sub={L(`${f.range(filters.from, filters.to)} 期內到達每個階段嘅機會數。轉化率 = 下一階段 ÷ 上一階段（同期流量比率，唔係 cohort）。`, `Opportunities reaching each stage in ${f.range(filters.from, filters.to)}. Conversion = next stage ÷ previous stage (same-period flow ratio, not a cohort).`)}>
+    <Card title={L('Funnel：各階段數量同 conversion rate', 'Funnel: volume and conversion by stage')}
+      sub={L(`${f.range(filters.from, filters.to)} 期內到達每個階段嘅機會數。conversion rate = 下一階段 ÷ 上一階段（同期 traffic 比率，唔係 cohort）。`, `Opportunities reaching each stage in ${f.range(filters.from, filters.to)}. Conversion = next stage ÷ previous stage (same-period flow ratio, not a cohort).`)}>
       <Bars data={stages} x="stage" series={[{ key: 'n', label: L('機會數', 'Opportunities') }]} horizontal height={150} fmt={(v) => f.num(v)} />
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[12px] font-medium text-fg2">{L('轉化率拆開睇：', 'Split conversion by:')}</span>
+        <span className="text-[12px] font-medium text-fg2">{L('Conversion rate 拆開睇：', 'Split conversion by:')}</span>
         <Segmented size="sm" value={dim} onChange={setDim} options={[
           { value: 'industry', label: L('行業', 'Industry') }, { value: 'market', label: L('市場', 'Market') },
           { value: 'ptype', label: L('Partner 類型', 'Partner type') }, { value: 'tenure', label: L('新／舊 partner', 'Partner tenure') }]} />
@@ -104,7 +104,7 @@ export function MarketPanel({ filters }: { filters: Filters }) {
   }, [filters]);
   return (
     <Card title={L('各市場：pipeline 對 consumption', 'Pipeline vs consumption by market')}
-      sub={L(`${f.range(filters.from, filters.to)} 合計，US$。Pipeline 係期內新增嘅機會金額；consumption 係期內實際用量。兩樣唔係同一批客，亦唔係同一個時間。`, `${f.range(filters.from, filters.to)} totals, US$. Pipeline is the value of opportunities created in the period; consumption is what was actually used. They are not the same customers or the same moment in time.`)}>
+      sub={L(`${f.range(filters.from, filters.to)} 合計，US$。Pipeline 係期內新增嘅機會金額；consumption 係期內實際 usage。兩樣唔係同一批客，亦唔係同一個時間。`, `${f.range(filters.from, filters.to)} totals, US$. Pipeline is the value of opportunities created in the period; consumption is what was actually used. They are not the same customers or the same moment in time.`)}>
       <Bars data={data} x="m" fmt={f.usd} height={230} series={[
         { key: 'sourced', label: L('Sourced pipeline（partner 搵返嚟）', 'Sourced pipeline') },
         { key: 'influenced', label: L('Influenced pipeline（partner 有份幫手）', 'Influenced pipeline') },
@@ -121,10 +121,10 @@ export function InvestPanel({ filters, onPick }: { filters: Filters; onPick: (id
     return PARTNERS.filter((p) => g[p.id]).map((p) => ({ p, a: g[p.id] })).sort((x, y) => y.a.invest - x.a.invest);
   }, [filters]);
   const maxI = Math.max(1, ...list.map((x) => x.a.invest)); const maxG = Math.max(1, ...list.map((x) => x.a.goLives));
-  const series = [{ key: 'i', label: L('資助投入（workshop + pilot），US$', 'Funded investment (workshops + pilots), US$') }, { key: 'g', label: L('Production go-live 數', 'Production go-lives') }];
+  const series = [{ key: 'i', label: L('Funding 投入（workshop + pilot），US$', 'Funded investment (workshops + pilots), US$') }, { key: 'g', label: L('Production go-live 數', 'Production go-lives') }];
   return (
     <Card title={L('投入對成果：每間 partner', 'Investment vs production wins by partner')}
-      sub={L(`${f.range(filters.from, filters.to)}。兩條 bar 各自有自己嘅比例（最長 = 該指標最大值），數字直接標喺旁邊。每個 go-live 成本 = 資助投入 ÷ go-live 數。`, `${f.range(filters.from, filters.to)}. Each bar has its own scale (longest = the maximum of that metric) and carries its value. Cost per go-live = funded investment ÷ go-lives.`)}>
+      sub={L(`${f.range(filters.from, filters.to)}。兩條 bar 各自有自己嘅比例（最長 = 該 metric 最大值），數字直接標喺旁邊。每個 go-live 成本 = funding 投入 ÷ go-live 數。`, `${f.range(filters.from, filters.to)}. Each bar has its own scale (longest = the maximum of that metric) and carries its value. Cost per go-live = funded investment ÷ go-lives.`)}>
       <Legend series={series} />
       <div className="space-y-1">
         <div className="flex justify-between px-1 text-[11px] text-fg3"><span>Partner</span><span>{L('每個 go-live 成本', 'Cost per go-live')}</span></div>

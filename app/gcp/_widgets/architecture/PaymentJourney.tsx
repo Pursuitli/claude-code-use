@@ -97,7 +97,7 @@ function Timeline({ step, onPick }: { step: number; onPick: (i: number) => void 
   const zh = lang === 'zh';
   const zones: [number, number, string, string][] = [
     [1, 300, zh ? '同步：顧客等緊' : 'Sync: shopper waits', 'bg-brandsoft'],
-    [300, 1e4, zh ? '近實時：秒級' : 'Seconds', 'bg-well'],
+    [300, 1e4, zh ? '近 real-time：秒級' : 'Seconds', 'bg-well'],
     [1e4, T_MAX, zh ? 'Batch 同人手：分鐘級' : 'Minutes: batch, human', 'bg-panel'],
   ];
   // Several steps finish within the same second, so markers are spread over three rows by time rank.
@@ -122,7 +122,7 @@ function Timeline({ step, onPick }: { step: number; onPick: (i: number) => void 
         ))}
       </div>
       <p className="mt-1.5 text-[11.5px] leading-[1.55] text-fg3">
-        {zh ? '對數時間軸：位置 = log₁₀(毫秒) ÷ log₁₀(3,600,000)。留意步驟編號唔等於時間先後：第 7 步（評分）比第 5、6 步更早完成，因為佢係由串流分支出嚟，唔等數據倉。'
+        {zh ? '對數時間軸：位置 = log₁₀(毫秒) ÷ log₁₀(3,600,000)。留意步驟編號唔等於時間先後：第 7 步（評分）比第 5、6 步更早完成，因為佢係由 streaming 分支出嚟，唔等 data warehouse。'
           : 'Log time axis: position = log₁₀(milliseconds) ÷ log₁₀(3,600,000). Step numbers are not time order: step 7 (scoring) finishes before steps 5 and 6 because it branches off the stream and does not wait for the warehouse.'}
       </p>
     </div>
@@ -206,10 +206,10 @@ export function PaymentJourney() {
       <div className="border-b border-rule2 px-4 py-3.5 sm:px-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="text-[15px] font-semibold text-fg">{zh ? '一筆付款嘅旅程' : 'The journey of one payment'}</div>
-          <SimBadge>{zh ? '虛構交易 · 所有數字係示意' : 'Fictional transaction · all numbers illustrative'}</SimBadge>
+          <SimBadge>{zh ? '虛構 transaction · 所有數字係示意' : 'Fictional transaction · all numbers illustrative'}</SimBadge>
         </div>
         <dl className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[12.5px] sm:grid-cols-4">
-          {[[zh ? '付款編號' : 'Payment id', TXN.id], [zh ? '金額' : 'Amount', TXN.amount], [zh ? '商戶' : 'Merchant', TXN.merchant], [zh ? '方式' : 'Method', TXN.method[lang]]].map(([k, v]) => (
+          {[[zh ? '付款編號' : 'Payment id', TXN.id], [zh ? '金額' : 'Amount', TXN.amount], [zh ? 'Merchant' : 'Merchant', TXN.merchant], [zh ? '方式' : 'Method', TXN.method[lang]]].map(([k, v]) => (
             <div key={k} className="min-w-0"><dt className="text-[11px] text-fg3">{k}</dt><dd className="gc-mono truncate font-medium text-fg" title={v}>{v}</dd></div>
           ))}
         </dl>
@@ -245,14 +245,14 @@ export function PaymentJourney() {
             </div>
             {step === last && (
               <div className="rounded-lg border border-brand/40 bg-brandsoft/50 px-3.5 py-3">
-                <div className="text-[13px] font-semibold text-fg">{zh ? '你係風險主任。封唔封呢個商戶？' : 'You are the risk officer. Block this merchant?'}</div>
+                <div className="text-[13px] font-semibold text-fg">{zh ? '你係風險主任。封唔封呢個 merchant？' : 'You are the risk officer. Block this merchant?'}</div>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <Button size="sm" variant={decision === 'approved' ? 'primary' : 'soft'} onClick={() => setDecision('approved')}><Check className="h-3.5 w-3.5" />{zh ? '批准封鎖' : 'Approve block'}</Button>
                   <Button size="sm" variant={decision === 'rejected' ? 'primary' : 'soft'} onClick={() => setDecision('rejected')}><X className="h-3.5 w-3.5" />{zh ? '否決，解除暫停' : 'Reject, release hold'}</Button>
                 </div>
                 <p className="mt-2 text-[12.5px] leading-[1.65] text-fg2">
-                  {decision === 'approved' ? (zh ? '封鎖由應用團隊嘅 merchant-admin API 執行（圖上最後一條箭嘴返去第 1 格），紀錄寫明係邊個角色批。Agent 由頭到尾冇寫過營運數據庫。' : 'The block is executed by the app team\'s merchant-admin API (the final arrow back to box 1), with the approving role recorded. The agent never wrote to the operational database.')
-                    : decision === 'rejected' ? (zh ? '暫停出款即時解除；呢宗個案變成一個「誤報」標籤，回饋去下次模型訓練。可逆嘅自動動作就係為咗呢種情況。' : 'The payout hold is released at once; the case becomes a false-positive label fed into the next model training. Reversible automatic actions exist for exactly this.')
+                  {decision === 'approved' ? (zh ? '封鎖由應用團隊嘅 merchant-admin API 執行（圖上最後一條箭嘴返去第 1 格），紀錄寫明係邊個角色批。Agent 由頭到尾冇寫過 operational database。' : 'The block is executed by the app team\'s merchant-admin API (the final arrow back to box 1), with the approving role recorded. The agent never wrote to the operational database.')
+                    : decision === 'rejected' ? (zh ? '暫停出款 real-time 解除；呢宗個案變成一個「誤報」標籤，回饋去下次 model training。可逆嘅自動動作就係為咗呢種情況。' : 'The payout hold is released at once; the case becomes a false-positive label fed into the next model training. Reversible automatic actions exist for exactly this.')
                       : (zh ? '未有人決定之前，乜都唔會被封：呢個就係 human-in-the-loop。' : 'Until a person decides, nothing is blocked: that is human-in-the-loop.')}
                 </p>
               </div>
@@ -261,7 +261,7 @@ export function PaymentJourney() {
           <div className="min-w-0 space-y-2.5">
             <Fact title={zh ? '發生咩事' : 'What happens'}><RT text={s.what} /></Fact>
             <Fact title={zh ? '用咩產品、點解' : 'Which product and why'}><RT text={s.why} /></Fact>
-            <Fact title={zh ? '延遲預算' : 'Latency budget'}><RT text={s.budget} /></Fact>
+            <Fact title={zh ? 'Latency 預算' : 'Latency budget'}><RT text={s.budget} /></Fact>
             <Fact title={zh ? '可以出咩錯' : 'What could go wrong'} tone="warn"><RT text={s.wrong} /></Fact>
             <Fact title={zh ? '邊個負責' : 'Who is accountable'}>
               <div className="mb-1.5 flex flex-wrap gap-1.5">

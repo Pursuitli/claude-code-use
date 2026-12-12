@@ -82,3 +82,12 @@ Rules:
 ## Final report
 
 When done, reply with: files written, counts (concepts / products / widgets / quiz questions / glossary terms), anything you could not verify, and any shared-file change you think the lead should make. Keep it under 15 lines.
+
+## Terms of art are written in English (owner, 2026-12-12)
+
+In the Chinese text, Cantonese carries only the grammar: particles, connectives and everyday
+verbs. Every technical or business term is written in English, the way people at Google say
+it: "data warehouse", never 數據倉; "partition", "governance", "pipeline", "consumption",
+"funding", "gross margin". The glossary keeps the Chinese name of each term as a gloss.
+`scripts/gcp-english-terms.py` applies the rule to all content and widgets; run it from the
+repo root after adding content (it is idempotent) and extend its list when a new term appears.

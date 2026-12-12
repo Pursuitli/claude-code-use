@@ -17,7 +17,7 @@ export function Levels({ l100, l200, l300 }: { l100: any; l200: any; l300: any }
   const body = { l100, l200, l300 }[lv];
   const hint = {
     l100: { zh: '一句講得明：俾非技術高層聽', en: 'The one-liner for a non-technical executive' },
-    l200: { zh: '機制同取捨：同 architect 傾得落', en: 'Mechanism and trade-offs: hold your own with an architect' },
+    l200: { zh: '機制同 trade-off：同 architect 傾得落', en: 'Mechanism and trade-offs: hold your own with an architect' },
     l300: { zh: '內部運作同限制：答得到追問', en: 'Internals and limits: survive the follow-up questions' },
   }[lv];
   return (
@@ -172,7 +172,7 @@ export function ProductCard({ p, chapterId }: { p: Product; chapterId: string })
             <Row label={zh ? '3 · 點樣運作' : '3 · How it works'}><RT text={p.how} /></Row>
             {p.flow && <FlowView d={p.flow} />}
             {p.widget && <Widget id={p.widget} />}
-            <Row label={zh ? '4 · 喺企業架構入面嘅位置' : '4 · Where it sits in the architecture'}><RT text={p.where} /></Row>
+            <Row label={zh ? '4 · 喺企業 architecture 入面嘅位置' : '4 · Where it sits in the architecture'}><RT text={p.where} /></Row>
           </>
         )}
         {tab === 'fit' && (
@@ -200,7 +200,7 @@ export function ProductCard({ p, chapterId }: { p: Product; chapterId: string })
         )}
         {tab === 'money' && (
           <>
-            {p.pricing && <Row label={zh ? '定價模式' : 'Pricing model'}><RT text={p.pricing} /></Row>}
+            {p.pricing && <Row label={zh ? 'Pricing 模式' : 'Pricing model'}><RT text={p.pricing} /></Row>}
             <div className="grid gap-3 md:grid-cols-2">
               <div className="rounded-lg bg-panel p-3.5"><Row icon={<Coins className="h-3.5 w-3.5" />} label={zh ? '8 · Google 點賺錢' : '8 · How Google earns'}><RT text={p.googleMoney} /></Row></div>
               <div className="rounded-lg bg-panel p-3.5"><Row icon={<Sparkles className="h-3.5 w-3.5" />} label={zh ? '9 · SI 點賺錢' : '9 · How an SI earns'}><RT text={p.partnerMoney} /></Row></div>
@@ -293,7 +293,7 @@ const CALLOUT: Record<string, { zh: string; en: string; bar: string; bg: string;
   warn:   { zh: '小心', en: 'Watch out', bar: 'border-warn', bg: 'bg-warnsoft/70', text: 'text-warn' },
   bridge: { zh: '由你已經識嘅嘢搭橋', en: 'Bridge from what you know', bar: 'border-brand', bg: 'bg-panel', text: 'text-brand' },
   fact:   { zh: '有文件嘅事實', en: 'Documented fact', bar: 'border-ok', bg: 'bg-panel', text: 'text-ok' },
-  illus:  { zh: '示意例子（唔係真實數據）', en: 'Illustrative example (not real data)', bar: 'border-brand', bg: 'bg-panel', text: 'text-brand' },
+  illus:  { zh: '示意例子（唔係真實 data）', en: 'Illustrative example (not real data)', bar: 'border-brand', bg: 'bg-panel', text: 'text-brand' },
   conv:   { zh: '行業慣例（唔係 Google 官方流程）', en: 'Industry convention (not an official Google process)', bar: 'border-fg4', bg: 'bg-panel', text: 'text-fg3' },
   assume: { zh: '假設／推斷', en: 'Assumption / inference', bar: 'border-warn', bg: 'bg-warnsoft/60', text: 'text-warn' },
 };

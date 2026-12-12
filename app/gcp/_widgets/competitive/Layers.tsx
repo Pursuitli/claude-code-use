@@ -42,8 +42,8 @@ export function Layers() {
   const [pick, setPick] = useState<{ layer: StackId; v: VendorId } | null>({ layer: 'model', v: 'anthropic' });
 
   const REL_LABEL: Record<Rel, string> = {
-    self: zh ? '自己' : 'Self', competitor: zh ? '對手' : 'Competitor', partner: zh ? '夥伴' : 'Partner',
-    both: zh ? '又係對手又係夥伴' : 'Both', none: zh ? '無直接關係' : 'No direct tie', absent: zh ? '唔做呢層' : 'Not at this layer',
+    self: zh ? '自己' : 'Self', competitor: zh ? 'Competitor' : 'Competitor', partner: zh ? 'Partner' : 'Partner',
+    both: zh ? '又係 competitor 又係 partner' : 'Both', none: zh ? '無直接關係' : 'No direct tie', absent: zh ? '唔做呢層' : 'Not at this layer',
   };
   const REL_MARK: Record<Rel, string> = { self: '●', competitor: '✕', partner: '＋', both: '±', none: '·', absent: '' };
 
@@ -55,7 +55,7 @@ export function Layers() {
 
   return (
     <Panel>
-      <Eyebrow>{zh ? '揀一個廠商做主角' : 'Choose the vendor to stand in'}</Eyebrow>
+      <Eyebrow>{zh ? '揀一個 vendor 做主角' : 'Choose the vendor to stand in'}</Eyebrow>
       <div className="mt-1.5 flex flex-wrap gap-1.5" role="tablist">
         {VENDORS.map((v) => (
           <button key={v.id} role="tab" type="button" aria-selected={focus === v.id} onClick={() => { setFocus(v.id); setPick(null); }}
@@ -113,13 +113,13 @@ export function Layers() {
             {pickLink && <p className="mt-1 text-fg2"><span className="font-semibold text-fg">{zh ? '合作：' : 'Partners: '}</span>{pickLink.note[lang]}</p>}
           </div>
         ) : (
-          <p className="text-fg3">{zh ? '撳任何一粒廠商，睇佢喺嗰層同主角嘅關係同證據。' : 'Click any vendor chip to see its relationship to the chosen vendor at that layer, with the evidence.'}</p>
+          <p className="text-fg3">{zh ? '撳任何一粒 vendor，睇佢喺嗰層同主角嘅關係同證據。' : 'Click any vendor chip to see its relationship to the chosen vendor at that layer, with the evidence.'}</p>
         )}
       </div>
 
       <p className="mt-2.5 text-[12px] leading-[1.6] text-fg3">
         {zh
-          ? `${VENDOR_NAME[focus]} 喺 7 層入面：純對手 ${counts.competitor} 個位、純夥伴 ${counts.partner} 個位、又係對手又係夥伴 ${counts.both} 個位。規則：兩邊喺同一層都有產品 = 對手；嗰層有公開嘅商業關係（轉售、行喺對方基建上面、原生整合）= 夥伴；兩樣都中 = both。`
+          ? `${VENDOR_NAME[focus]} 喺 7 層入面：純 competitor ${counts.competitor} 個位、純 partner ${counts.partner} 個位、又係 competitor 又係 partner ${counts.both} 個位。規則：兩邊喺同一層都有產品 = competitor；嗰層有公開嘅商業關係（轉售、行喺對方基建上面、原生整合）= partner；兩樣都中 = both。`
           : `${VENDOR_NAME[focus]} across the 7 layers: ${counts.competitor} pure-competitor positions, ${counts.partner} pure-partner, ${counts.both} both. Rule: both sell a product at the layer = competitor; a documented commercial tie at that layer (resale, runs on the other’s infrastructure, native integration) = partner; both true = both.`}
       </p>
     </Panel>

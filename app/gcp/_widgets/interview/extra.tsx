@@ -22,9 +22,9 @@ const TYPES: Record<QType, { label: B; example: string; parts: Record<PartKey, {
     example: 'When would you recommend Spanner instead of AlloyDB?',
     parts: {
       conclusion: { label: { zh: '結論（第一句）', en: 'Conclusion (first sentence)' }, hint: { zh: '一句講晒：邊個產品、喺咩條件下。', en: 'One sentence: which product, under which condition.' } },
-      reasons: { label: { zh: '理由：workload 形狀同限制', en: 'Reasons: workload shape and constraints' }, hint: { zh: '每行一個理由，最多三個：寫入量、一致性、兼容性、成本下限。', en: 'One reason per line, three at most: write volume, consistency, compatibility, cost floor.' } },
+      reasons: { label: { zh: '理由：workload 形狀同限制', en: 'Reasons: workload shape and constraints' }, hint: { zh: '每行一個理由，最多三個：寫入量、consistency、兼容性、成本下限。', en: 'One reason per line, three at most: write volume, consistency, compatibility, cost floor.' } },
       evidence: { label: { zh: '證據：一個數字或一個客戶', en: 'Evidence: one number or one customer' }, hint: { zh: 'SLA、list price、公開客戶案例，講埋日期。', en: 'An SLA, a list price or a public customer story, with its date.' } },
-      tradeoff: { label: { zh: '取捨：幾時我會推薦另一個', en: 'Trade-off: when I would recommend the other one' }, hint: { zh: '講清楚代價，同埋咩情況下答案會反轉。', en: 'Name the cost, and the condition that flips the answer.' } },
+      tradeoff: { label: { zh: 'Trade-off：幾時我會推薦另一個', en: 'Trade-off: when I would recommend the other one' }, hint: { zh: '講清楚代價，同埋咩情況下答案會反轉。', en: 'Name the cost, and the condition that flips the answer.' } },
       ask: { label: { zh: '收尾：我會問客人嘅一條問題', en: 'Close: the one question I would ask the customer' }, hint: { zh: '最能分辨兩個選項嗰條問題。', en: 'The question that best separates the two options.' } },
     },
   },
@@ -32,7 +32,7 @@ const TYPES: Record<QType, { label: B; example: string; parts: Record<PartKey, {
     label: { zh: '競爭對比', en: 'Competitive' },
     example: 'Why should a customer choose BigQuery instead of Snowflake?',
     parts: {
-      conclusion: { label: { zh: '結論（先承認，再定位）', en: 'Conclusion (concede, then position)' }, hint: { zh: '承認對手一個真實強項，再講我哋喺咩情況下係更好嘅選擇。', en: 'Concede one real strength, then say in which situation we are the better choice.' } },
+      conclusion: { label: { zh: '結論（先承認，再定位）', en: 'Conclusion (concede, then position)' }, hint: { zh: '承認 competitor 一個真實強項，再講我哋喺咩情況下係更好嘅選擇。', en: 'Concede one real strength, then say in which situation we are the better choice.' } },
       reasons: { label: { zh: '分辨因素（discriminator）', en: 'Discriminators' }, hint: { zh: '每行一個，只講喺呢個客人身上真係有分別嘅嘢。', en: 'One per line; only what actually differs for this customer.' } },
       evidence: { label: { zh: '證明', en: 'Proof' }, hint: { zh: '價錢單位、公開數字、參考客戶。', en: 'Pricing unit, a published number, a reference customer.' } },
       tradeoff: { label: { zh: '幾時我唔會推薦我哋', en: 'When I would NOT recommend us' }, hint: { zh: '一個具體情況。冇呢句，成個答案聽落似宣傳。', en: 'One concrete situation. Without it the answer sounds like marketing.' } },
@@ -45,7 +45,7 @@ const TYPES: Record<QType, { label: B; example: string; parts: Record<PartKey, {
     parts: {
       conclusion: { label: { zh: '結論：我會押邊三注', en: 'Conclusion: the three bets' }, hint: { zh: '一句講晒三個押注，唔好由背景講起。', en: 'Name the three bets in one sentence; do not start with background.' } },
       reasons: { label: { zh: '點解係呢三注（driver tree）', en: 'Why these three (driver tree)' }, hint: { zh: '每行一注：佢推動邊個 driver、邊個市場。', en: 'One bet per line: which driver and which market it moves.' } },
-      evidence: { label: { zh: '指標同數字', en: 'Metrics and numbers' }, hint: { zh: '一個 leading 指標、一個 lagging 指標，講明邊啲數係假設。', en: 'One leading and one lagging metric; say which numbers are assumptions.' } },
+      evidence: { label: { zh: 'Metric 同數字', en: 'Metrics and numbers' }, hint: { zh: '一個 leading metric、一個 lagging metric，講明邊啲數係假設。', en: 'One leading and one lagging metric; say which numbers are assumptions.' } },
       tradeoff: { label: { zh: '風險同我唔做嘅嘢', en: 'Risks and what I would not do' }, hint: { zh: '最大風險，同埋你刻意放棄嘅市場或者做法。', en: 'The biggest risk, and the market or motion you deliberately skip.' } },
       ask: { label: { zh: '我需要你決定／支持嘅嘢', en: 'The decision or support I need' }, hint: { zh: '向 VP 提一個清晰嘅要求。', en: 'One clear ask of the VP.' } },
     },
@@ -56,7 +56,7 @@ const TYPES: Record<QType, { label: B; example: string; parts: Record<PartKey, {
     parts: {
       conclusion: { label: { zh: '結論：分配比例', en: 'Conclusion: the split' }, hint: { zh: '第一句就講比例同目標，例如「大約一半放喺…」。', en: 'Give the split and the objective in the first sentence.' } },
       reasons: { label: { zh: '組合邏輯', en: 'Portfolio logic' }, hint: { zh: '每行一項：預期回報、幾耐見效。', en: 'One line per bucket: expected return and time to impact.' } },
-      evidence: { label: { zh: '數字同假設', en: 'Numbers and assumptions' }, hint: { zh: '轉化率、每個 pilot 嘅成本、目標 consumption。講明係假設。', en: 'Conversion rates, cost per pilot, target consumption. Label assumptions.' } },
+      evidence: { label: { zh: '數字同假設', en: 'Numbers and assumptions' }, hint: { zh: 'Conversion rate、每個 pilot 嘅成本、目標 consumption。講明係假設。', en: 'Conversion rates, cost per pilot, target consumption. Label assumptions.' } },
       tradeoff: { label: { zh: '護欄同停損條件', en: 'Guardrails and kill criteria' }, hint: { zh: '幾時停止加注、幾時將錢調去第二度。', en: 'When you stop funding and where the money moves.' } },
       ask: { label: { zh: '檢討節奏', en: 'Review cadence' }, hint: { zh: '幾時返嚟匯報、用咩數字。', en: 'When you report back and with which numbers.' } },
     },
@@ -124,7 +124,7 @@ function AnswerBuilder() {
     f.push({ ok: reasonLines >= 2 && reasonLines <= 3, label: { zh: `理由有兩至三行（而家 ${reasonLines} 行）`, en: `Two or three reasons, one per line (now ${reasonLines})` } });
     f.push({ ok: /\d/.test(assembled), label: { zh: '最少有一個數字', en: 'At least one number' } });
     f.push({ ok: !!parts.evidence.trim(), label: { zh: '有證據（數字、客戶或者來源）', en: 'Evidence is present (number, customer or source)' } });
-    f.push({ ok: !!parts.tradeoff.trim(), label: { zh: '有取捨／幾時會推薦相反選擇', en: 'A trade-off, or when you would recommend the opposite' } });
+    f.push({ ok: !!parts.tradeoff.trim(), label: { zh: '有 trade-off／幾時會推薦相反選擇', en: 'A trade-off, or when you would recommend the opposite' } });
     f.push({ ok: !!parts.ask.trim(), label: { zh: '有收尾（下一步或者要求）', en: 'A close (next step or ask)' } });
     f.push({ ok: words > 0 && seconds <= 120, label: { zh: `兩分鐘內講得完（估計 ${seconds} 秒）`, en: `Fits in two minutes (estimated ${seconds}s)` } });
     return f;
@@ -136,15 +136,15 @@ function AnswerBuilder() {
     if (!assembled) return;
     const id = draftId ?? String(Date.now());
     const d: Draft = { id, type, question: question.trim() || def.example, parts, at: Date.now() };
-    try { window.localStorage.setItem(PREFIX + id, JSON.stringify(d)); setDraftId(id); setDrafts(loadDrafts()); flash(zh ? '已儲存喺呢部裝置' : 'Saved on this device'); }
-    catch { flash(zh ? '儲存唔到（瀏覽器封鎖咗 localStorage）' : 'Could not save (localStorage is blocked)'); }
+    try { window.localStorage.setItem(PREFIX + id, JSON.stringify(d)); setDraftId(id); setDrafts(loadDrafts()); flash(zh ? '已 storage 喺呢部裝置' : 'Saved on this device'); }
+    catch { flash(zh ? 'Storage 唔到（瀏覽器封鎖咗 localStorage）' : 'Could not save (localStorage is blocked)'); }
   };
   const open = (d: Draft) => { setType(d.type); setQuestion(d.question); setParts({ ...EMPTY, ...d.parts }); setDraftId(d.id); };
   const remove = (id: string) => { try { window.localStorage.removeItem(PREFIX + id); } catch { /* ignore */ } if (draftId === id) setDraftId(null); setDrafts(loadDrafts()); };
   const clear = () => { setParts(EMPTY); setQuestion(''); setDraftId(null); };
   const copy = async () => {
     try { await navigator.clipboard.writeText(assembled); flash(zh ? '已複製' : 'Copied'); }
-    catch { flash(zh ? '複製唔到，請手動揀選文字' : 'Copy failed; select the text manually'); }
+    catch { flash(zh ? 'Replication 唔到，請手動揀選文字' : 'Copy failed; select the text manually'); }
   };
 
   return (
@@ -195,8 +195,8 @@ function AnswerBuilder() {
             <p className="mt-2 text-[11.5px] leading-snug text-fg4">{zh ? '呢個檢查只睇結構（有冇填、有冇數字、長度），判斷唔到內容啱唔啱。' : 'This checks structure only (filled, has a number, length). It cannot judge whether the content is right.'}</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button variant="primary" size="sm" onClick={save} disabled={!assembled}><Save className="h-3.5 w-3.5" />{draftId ? (zh ? '更新草稿' : 'Update draft') : (zh ? '儲存草稿' : 'Save draft')}</Button>
-            <Button size="sm" onClick={copy} disabled={!assembled}><Copy className="h-3.5 w-3.5" />{zh ? '複製全文' : 'Copy answer'}</Button>
+            <Button variant="primary" size="sm" onClick={save} disabled={!assembled}><Save className="h-3.5 w-3.5" />{draftId ? (zh ? '更新草稿' : 'Update draft') : (zh ? 'Storage 草稿' : 'Save draft')}</Button>
+            <Button size="sm" onClick={copy} disabled={!assembled}><Copy className="h-3.5 w-3.5" />{zh ? 'Replication 全文' : 'Copy answer'}</Button>
             <Button size="sm" variant="ghost" onClick={clear}><RotateCcw className="h-3.5 w-3.5" />{zh ? '新答案' : 'New'}</Button>
           </div>
           <div aria-live="polite" className="h-4 text-[12px] text-ok">{note}</div>
@@ -212,7 +212,7 @@ function AnswerBuilder() {
 
       {drafts.length > 0 && (
         <div className="mt-4 border-t border-rule2 pt-3">
-          <Eyebrow>{zh ? `已儲存草稿（${drafts.length}）` : `Saved drafts (${drafts.length})`}</Eyebrow>
+          <Eyebrow>{zh ? `已 storage 草稿（${drafts.length}）` : `Saved drafts (${drafts.length})`}</Eyebrow>
           <ul className="mt-2 space-y-1.5">
             {drafts.map((d) => (
               <li key={d.id} className={cx('flex items-center gap-2 rounded-lg border px-3 py-2 text-[13px]', d.id === draftId ? 'border-brand bg-brandsoft/50' : 'border-rule2')}>
@@ -241,9 +241,9 @@ const PERSONAS: Record<Persona, { label: B; cares: B; prompts: B[] }> = {
     label: { zh: 'CFO', en: 'CFO' },
     cares: { zh: '現金流、payback、成本可預測性、風險', en: 'Cash, payback, cost predictability, risk' },
     prompts: [
-      { zh: '點解我要而家批呢個數據現代化項目，而唔係等下年？', en: 'Why should I approve this data modernization now rather than next year?' },
-      { zh: '按用量收費即係冇上限。你點樣保證我嘅帳單可以預測？', en: 'Pay-per-use means no ceiling. How do you make my bill predictable?' },
-      { zh: '上一個數據倉項目超支四成。今次有咩唔同？', en: 'Our last warehouse programme overran by forty percent. What is different this time?' },
+      { zh: '點解我要而家批呢個 data 現代化項目，而唔係等下年？', en: 'Why should I approve this data modernization now rather than next year?' },
+      { zh: '按 usage 收費即係冇上限。你點樣保證我嘅 bill 可以預測？', en: 'Pay-per-use means no ceiling. How do you make my bill predictable?' },
+      { zh: '上一個 data warehouse 項目超支四成。今次有咩唔同？', en: 'Our last warehouse programme overran by forty percent. What is different this time?' },
       { zh: '用三個數字講俾我聽呢個項目嘅 business case。', en: 'Give me the business case in three numbers.' },
       { zh: '如果十二個月後見唔到回報，我點樣退出？', en: 'If the return is not there in twelve months, how do I get out?' },
       { zh: '我哋同 Microsoft 仲有未用完嘅 commitment。點解仲要畀錢 Google？', en: 'We still have unspent commitment with Microsoft. Why pay Google as well?' },
@@ -251,36 +251,36 @@ const PERSONAS: Record<Persona, { label: B; cares: B; prompts: B[] }> = {
   },
   cdo: {
     label: { zh: 'CDO', en: 'CDO' },
-    cares: { zh: '數據質素、管治、可重用嘅 data product、AI 就緒度', en: 'Data quality, governance, reusable data products, AI readiness' },
+    cares: { zh: 'Data quality、governance、可重用嘅 data product、AI 就緒度', en: 'Data quality, governance, reusable data products, AI readiness' },
     prompts: [
       { zh: '我哋已經有 Snowflake。點解仲要 BigQuery？', en: 'We already run Snowflake. Why would I add BigQuery?' },
-      { zh: '我哋嘅數據分散喺 AWS 同 on-prem。你建議搬，定係原地查？', en: 'Our data sits in AWS and on-premises. Move it, or query it in place?' },
-      { zh: 'AI agent 答錯數字，我點樣向監管機構解釋？', en: 'When an AI agent gives a wrong number, how do I explain that to my regulator?' },
+      { zh: '我哋嘅 data 分散喺 AWS 同 on-prem。你建議搬，定係原地查？', en: 'Our data sits in AWS and on-premises. Move it, or query it in place?' },
+      { zh: 'AI agent 答錯數字，我點樣向 regulator 解釋？', en: 'When an AI agent gives a wrong number, how do I explain that to my regulator?' },
       { zh: 'Knowledge Catalog 同我而家用緊嘅 Collibra 有咩分別？', en: 'How is Knowledge Catalog different from the Collibra catalog I already have?' },
       { zh: '十二個月內，我可以向董事會展示咩成果？', en: 'What can I show my board within twelve months?' },
-      { zh: '我點知我哋嘅數據夠唔夠好俾 AI 用？', en: 'How do I know whether our data is good enough for AI?' },
+      { zh: '我點知我哋嘅 data 夠唔夠好俾 AI 用？', en: 'How do I know whether our data is good enough for AI?' },
     ],
   },
   cro: {
     label: { zh: 'CRO', en: 'CRO' },
     cares: { zh: 'Pipeline、win rate、forecast 準確度、每個 seller 嘅產出', en: 'Pipeline, win rate, forecast accuracy, seller productivity' },
     prompts: [
-      { zh: '我嘅 forecast 每季都錯兩成。數據平台幫到咩？', en: 'My forecast misses by twenty percent every quarter. What does a data platform change?' },
+      { zh: '我嘅 forecast 每季都錯兩成。data platform 幫到咩？', en: 'My forecast misses by twenty percent every quarter. What does a data platform change?' },
       { zh: '我嘅 seller 唔會用多一個工具。點解呢個唔同？', en: 'My sellers will not adopt one more tool. Why is this different?' },
       { zh: '九十日內我會見到咩收入影響？', en: 'What revenue impact will I see in ninety days?' },
-      { zh: '我哋嘅 CRM 數據好亂。係咪要清理完先可以開始？', en: 'Our CRM data is a mess. Do we have to clean it all before we start?' },
+      { zh: '我哋嘅 CRM data 好亂。係咪要清理完先可以開始？', en: 'Our CRM data is a mess. Do we have to clean it all before we start?' },
       { zh: '點解我要信一個 AI 俾嘅 next-best-action？', en: 'Why should I trust an AI-generated next-best-action?' },
     ],
   },
   cmo: {
     label: { zh: 'CMO', en: 'CMO' },
-    cares: { zh: '獲客成本、ROAS、第一方數據、個人化', en: 'Acquisition cost, ROAS, first-party data, personalisation' },
+    cares: { zh: '獲客成本、ROAS、第一方 data、個人化', en: 'Acquisition cost, ROAS, first-party data, personalisation' },
     prompts: [
-      { zh: '第三方 cookie 越嚟越冇用。你點幫我用第一方數據？', en: 'Third-party cookies keep fading. How do you help me use first-party data?' },
-      { zh: '我已經有 CDP。點解仲要將數據放入 BigQuery？', en: 'I already own a CDP. Why put the data in BigQuery as well?' },
-      { zh: '我點樣證明邊個渠道真係帶到增量收入？', en: 'How do I prove which channel drives incremental revenue?' },
+      { zh: '第三方 cookie 越嚟越冇用。你點幫我用第一方 data？', en: 'Third-party cookies keep fading. How do you help me use first-party data?' },
+      { zh: '我已經有 CDP。點解仲要將 data 放入 BigQuery？', en: 'I already own a CDP. Why put the data in BigQuery as well?' },
+      { zh: '我點樣證明邊個渠道真係帶到 incremental 收入？', en: 'How do I prove which channel drives incremental revenue?' },
       { zh: '我想做個人化，但法務好擔心私隱。你點處理？', en: 'I want personalisation; legal worries about privacy. How do you handle that?' },
-      { zh: '一個 campaign 由構思到上線要六個星期。可以快幾多？', en: 'A campaign takes six weeks from idea to launch. How much faster can it be?' },
+      { zh: '一個 campaign 由構思到 go-live 要六個星期。可以快幾多？', en: 'A campaign takes six weeks from idea to launch. How much faster can it be?' },
     ],
   },
   csco: {
@@ -288,8 +288,8 @@ const PERSONAS: Record<Persona, { label: B; cares: B; prompts: B[] }> = {
     cares: { zh: '預測準確度、庫存週轉、OTIF、營運資金', en: 'Forecast accuracy, inventory turns, OTIF, working capital' },
     prompts: [
       { zh: '我嘅需求預測準確度得六成幾。你實際上可以改善到咩？', en: 'My demand forecast is about sixty-five percent accurate. What can you actually improve?' },
-      { zh: '我哋嘅數據全部喺 SAP。係咪要搬晒出嚟？', en: 'All our data lives in SAP. Do we have to move it all out?' },
-      { zh: '供應商延誤，我通常遲三日先知。點樣可以即日知道？', en: 'I learn about a supplier delay three days late. How do I find out the same day?' },
+      { zh: '我哋嘅 data 全部喺 SAP。係咪要搬晒出嚟？', en: 'All our data lives in SAP. Do we have to move it all out?' },
+      { zh: 'Vendor 延誤，我通常遲三日先知。點樣可以即日知道？', en: 'I learn about a supplier delay three days late. How do I find out the same day?' },
       { zh: '我唔需要 dashboard，我需要決定。AI agent 可以代我做咩？', en: 'I do not need dashboards, I need decisions. What can an agent do on my behalf?' },
       { zh: '庫存減一成對我嘅營運資金有幾大影響？你點計？', en: 'What does ten percent less inventory do to my working capital, and how would you calculate it?' },
     ],
@@ -308,9 +308,9 @@ const PERSONAS: Record<Persona, { label: B; cares: B; prompts: B[] }> = {
   },
   vp: {
     label: { zh: 'Google VP', en: 'Google VP' },
-    cares: { zh: 'Consumption 增長、partner 貢獻、投資回報、要佢做嘅決定', en: 'Consumption growth, partner contribution, return on investment, the decision needed' },
+    cares: { zh: 'Consumption 增長、partner 貢獻、ROI、要佢做嘅決定', en: 'Consumption growth, partner contribution, return on investment, the decision needed' },
     prompts: [
-      { zh: '俾你九十秒：你個區域今季最重要嘅一件事係乜？', en: 'You have ninety seconds: what is the one thing that matters in your region this quarter?' },
+      { zh: '俾你九十秒：你個 region 今季最重要嘅一件事係乜？', en: 'You have ninety seconds: what is the one thing that matters in your region this quarter?' },
       { zh: 'Pilot 轉 production 嘅比率跌咗。點解，你會點做？', en: 'Pilot-to-production conversion is down. Why, and what will you do?' },
       { zh: '你想要多一百萬 partner 投資。點解我要俾你而唔俾印度？', en: 'You want another million in partner investment. Why you and not India?' },
       { zh: '邊個 partner 你會減少投資？點解？', en: 'Which partner would you invest less in, and why?' },
@@ -324,8 +324,8 @@ const CHECKS: B[] = [
   { zh: '頭 15 秒內講咗結論', en: 'Conclusion delivered within the first 15 seconds' },
   { zh: '理由唔多過三個', en: 'No more than three reasons' },
   { zh: '最少一個數字，並講明佢嘅限制', en: 'At least one number, with its caveat' },
-  { zh: '用咗對方嘅指標同語言，唔係產品功能', en: "Used the listener's metrics and words, not product features" },
-  { zh: '講咗一個取捨或者風險', en: 'Named a trade-off or a risk' },
+  { zh: '用咗對方嘅 metric 同語言，唔係產品功能', en: "Used the listener's metrics and words, not product features" },
+  { zh: '講咗一個 trade-off 或者風險', en: 'Named a trade-off or a risk' },
   { zh: '以一個清晰嘅要求或者下一步收尾', en: 'Ended with a clear ask or next step' },
   { zh: '喺時限內講完，冇急', en: 'Finished inside the time without rushing' },
 ];
@@ -368,7 +368,7 @@ function PitchTimer() {
   const over = left < 0;
   const phase = elapsed < marks[0].at ? { zh: '而家：講結論', en: 'Now: state the conclusion' }
     : elapsed < marks[1].at ? { zh: '而家：三個理由同證據', en: 'Now: three reasons with evidence' }
-    : elapsed < marks[2].at ? { zh: '而家：風險同取捨', en: 'Now: risk and trade-off' }
+    : elapsed < marks[2].at ? { zh: '而家：風險同 trade-off', en: 'Now: risk and trade-off' }
     : !over ? { zh: '而家：提出要求，收尾', en: 'Now: make the ask and stop' }
     : { zh: '超時：即刻用一句收尾', en: 'Over time: close in one sentence now' };
 
@@ -457,7 +457,7 @@ function PitchTimer() {
       {log.length > 0 && (
         <div className="mt-4 border-t border-rule2 pt-3">
           <div className="flex items-center justify-between gap-3">
-            <Eyebrow>{zh ? '練習記錄（儲存喺呢部裝置）' : 'Practice log (stored on this device)'}</Eyebrow>
+            <Eyebrow>{zh ? '練習記錄（storage 喺呢部裝置）' : 'Practice log (stored on this device)'}</Eyebrow>
             <button type="button" onClick={clearLog} className="text-[12px] font-medium text-fg3 hover:text-bad">{zh ? '清除' : 'Clear'}</button>
           </div>
           <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">

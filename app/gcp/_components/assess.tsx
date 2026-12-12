@@ -247,7 +247,7 @@ export function ScenarioView({ s }: { s: Scenario }) {
 /* ---------------- interview question ---------------- */
 
 const CAT: Record<InterviewQ['cat'], { zh: string; en: string }> = {
-  tech: { zh: '技術架構', en: 'Architecture' }, product: { zh: '產品選型', en: 'Product selection' }, partner: { zh: 'Partner 策略', en: 'Partner strategy' },
+  tech: { zh: '技術 architecture', en: 'Architecture' }, product: { zh: '產品選型', en: 'Product selection' }, partner: { zh: 'Partner 策略', en: 'Partner strategy' },
   competitive: { zh: '競爭', en: 'Competitive' }, commercial: { zh: '商業判斷', en: 'Commercial judgement' }, leadership: { zh: '領導與溝通', en: 'Leadership' }, case: { zh: '案例', en: 'Case' },
 };
 export const INTERVIEW_CATS = CAT;
@@ -274,7 +274,7 @@ export function InterviewCard({ q, n }: { q: InterviewQ; n?: number }) {
       </div>
       {!open ? (
         <button type="button" onClick={() => setOpen(true)} className="w-full border-t border-rule2 px-4 py-2 text-left text-[12.5px] font-medium text-brand hover:bg-panel">
-          {lang === 'zh' ? '自己諗咗先，再撳開睇點推理同示範答案 →' : 'Think first, then open the reasoning and model answers →'}
+          {lang === 'zh' ? '自己諗咗先，再撳開睇點 inference 同示範答案 →' : 'Think first, then open the reasoning and model answers →'}
         </button>
       ) : (
         <div className="gc-fade border-t border-rule2 p-4">
@@ -283,7 +283,7 @@ export function InterviewCard({ q, n }: { q: InterviewQ; n?: number }) {
             <RT text={q.assessing} className="mt-1" />
           </div>
           <Segmented className="mt-3.5" size="sm" value={tab} onChange={setTab} options={[
-            { value: 'think', label: lang === 'zh' ? '點樣推理' : 'How to reason' },
+            { value: 'think', label: lang === 'zh' ? '點樣 inference' : 'How to reason' },
             { value: 'strong', label: lang === 'zh' ? '強答案' : 'Strong answer' },
             { value: 'weak', label: lang === 'zh' ? '弱答案' : 'Weak answer' },
             { value: 'follow', label: lang === 'zh' ? '追問' : 'Follow-ups' },

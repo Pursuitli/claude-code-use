@@ -29,7 +29,7 @@ export function Equivalence() {
 
   const selRow = sel ? EQ_ROWS.find((r) => r.id === sel.row) : undefined;
   const selCell: EqCell | undefined = sel && selRow ? selRow.cells[sel.v] : undefined;
-  const layerLabel: Record<LayerTag, string> = { data: zh ? '數據' : 'Data', ai: 'AI', gov: zh ? '治理' : 'Governance' };
+  const layerLabel: Record<LayerTag, string> = { data: zh ? 'Data' : 'Data', ai: 'AI', gov: zh ? '治理' : 'Governance' };
 
   return (
     <Panel>
@@ -38,7 +38,7 @@ export function Equivalence() {
           { value: 'all', label: zh ? `全部 (${EQ_ROWS.length})` : `All (${EQ_ROWS.length})` },
           { value: 'data', label: layerLabel.data }, { value: 'ai', label: layerLabel.ai }, { value: 'gov', label: layerLabel.gov },
         ]} />
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label={zh ? '顯示邊啲廠商' : 'Vendors shown'}>
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label={zh ? '顯示邊啲 vendor' : 'Vendors shown'}>
           {VENDORS.map((v) => {
             const active = on.includes(v.id);
             return (
@@ -52,7 +52,7 @@ export function Equivalence() {
         </div>
       </div>
       <p className="mt-2 text-[12px] leading-snug text-fg3">
-        {zh ? '撳任何一格睇成熟度、計價單位同注意事項。' : 'Click any cell for maturity, pricing meter and caveats.'}
+        {zh ? '撳任何一格睇成熟度、pricing 單位同注意事項。' : 'Click any cell for maturity, pricing meter and caveats.'}
         <MemMark lang={lang} /> {zh ? '= 產品名憑記憶，未喺官方頁面重新核實。「—」= 無對應產品。' : '= name from memory, not re-checked on a vendor page. “—” = no equivalent product.'}
       </p>
 
