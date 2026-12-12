@@ -6,8 +6,8 @@ import { AlertTriangle, ArrowDown, ArrowUp, CheckCircle2, X, XCircle } from 'luc
 import { Lines } from '../../_components/charts';
 import { Stat, cx } from '../../_components/ui';
 import {
-  ALL, LAST_Q, MARKETS, NOTES, PARTNERS, PARTNER_BY_ID, PTYPES, QUARTERS, ROWS,
-  agg, capAgg, delta, dimOk, priorRange, ratio, select, type Filters,
+  ALL, MARKETS, NOTES, PARTNERS, PARTNER_BY_ID, PTYPES, QUARTERS, ROWS,
+  agg, capAgg, delta, marketOk, priorRange, ratio, select, type Filters,
 } from './data';
 import { Card, f, useL } from './kit';
 
@@ -199,5 +199,6 @@ export function PartnerDrawer({ id, filters, onClose }: { id: string; filters: F
   );
 }
 
+/** A note shows when its quarter is not after the range end and its market / partner type pass the filters. */
 export const noteVisible = (filters: Filters, n: (typeof NOTES)[number]) =>
-  n.q <= filters.to && (!n.m || dimOk({ ...filters, industry: 'ALL', ptype: 'ALL' }, { p: n.p ?? PARTNERS[0].id, m: n.m })) && (!n.p || filters.ptype === 'ALL' || PARTNER_BY_ID[n.p].type === filters.ptype) && n.q <= LAST_Q;
+  n.q <= filters.to && (!n.m || marketOk(filters, n.m)) && (!n.p || filters.ptype === 'ALL' || PARTNER_BY_ID[n.p].type === filters.ptype);

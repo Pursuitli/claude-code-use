@@ -330,7 +330,7 @@ const firestore: Product = {
   ],
   notWhen: [
     { zh: '以關係型 join 同複雜交易為主：用 Cloud SQL／AlloyDB／Spanner。', en: 'Relational joins and complex transactions dominate: use Cloud SQL / AlloyDB / Spanner.' },
-    { zh: '大量 scan 或者分析：**讀取按文件計**，一個掃 1,000 萬份文件嘅查詢喺 Standard 要 $3，每日行幾百次就係大數。搬去 BigQuery。', en: 'Heavy scans or analytics: **reads are billed per document**, so one query that scans 10 million documents costs $3 on Standard, and a few hundred runs a day adds up. Move it to BigQuery.' },
+    { zh: '大量讀取或者分析：**讀取按文件計**，一個讀 1,000 萬份文件嘅 job 喺 Standard 要 $3（1,000 萬 ÷ 10 萬 × $0.03），每日行幾百次就係大數。搬去 BigQuery。', en: 'Heavy reads or analytics: **reads are billed per document**, so one job that reads 10 million documents costs $3 on Standard (10M ÷ 100k × $0.03), and a few hundred runs a day adds up. Move it to BigQuery.' },
     { zh: '長期高寫入量：按次收費會貴過買 node。10,000 writes/s 維持一個月，Standard 淨寫入費約 $23,650。（公式：10,000 × 3,600 × 730 ÷ 100,000 × $0.09）', en: 'Sustained high write rates: per-operation billing overtakes buying nodes. 10,000 writes/s held for a month costs about $23,650 in write charges on Standard. (Formula: 10,000 × 3,600 × 730 ÷ 100,000 × $0.09)' },
     { zh: '需要完整 MongoDB 功能對等：佢係 Firestore 引擎上面嘅 MongoDB 相容 **API**，要先驗證 driver 同功能覆蓋。', en: 'Full MongoDB feature parity is required: it is a MongoDB-compatible **API** on Firestore’s engine, so validate driver and feature coverage first.' },
   ],
@@ -364,5 +364,339 @@ const firestore: Product = {
     src('Firestore SLA', 'https://cloud.google.com/firestore/sla'),
     src('Firestore product page', 'https://cloud.google.com/firestore'),
     src('Customer: SeaMe', 'https://cloud.google.com/customers/seame'),
+  ],
+};
+
+/* ------------------------------------------------------------------ */
+/* Comparison, BigQuery paths, quiz                                     */
+/* ------------------------------------------------------------------ */
+
+const compare: Matrix = {
+  title: { zh: '五個營運數據庫並排比較', en: 'The five operational databases side by side' },
+  cols: ['', 'Cloud SQL', 'AlloyDB', 'Spanner', 'Bigtable', 'Firestore'],
+  rows: [
+    { head: { zh: '數據模型', en: 'Data model' }, cells: [
+      { zh: '關係型；真 MySQL／PostgreSQL／SQL Server', en: 'Relational; real MySQL / PostgreSQL / SQL Server' },
+      { zh: '關係型；PostgreSQL 相容，加 columnar 同向量', en: 'Relational; PostgreSQL-compatible plus columnar and vector' },
+      { zh: '關係型，加 graph／全文／向量（Enterprise）', en: 'Relational, plus graph / full-text / vector (Enterprise)' },
+      { zh: 'Wide-column：row key → 稀疏欄', en: 'Wide-column: row key → sparse columns' },
+      { zh: '文件（collection → document）', en: 'Documents (collection → document)' },
+    ] },
+    { head: { zh: '寫入擴展', en: 'Write scaling' }, cells: [
+      { zh: '**唔得**：一部 primary，只可以 scale up', en: '**No**: one primary, scale up only' },
+      { zh: '**唔得**：一部 primary；讀取可以去到 20 個 node', en: '**No**: one primary; reads scale to 20 nodes' },
+      { zh: '**得**：加 node；regional 約 3,500 writes/s 一個 node', en: '**Yes**: add nodes; about 3,500 writes/s per regional node' },
+      { zh: '**得**：加 node；SSD 約 14,000 writes/s 一個 node', en: '**Yes**: add nodes; about 14,000 writes/s per SSD node' },
+      { zh: '**得**：serverless 自動；留意 hotspot', en: '**Yes**: automatic and serverless; watch for hotspots' },
+    ] },
+    { head: { zh: '交易同一致性', en: 'Transactions and consistency' }, cells: [
+      { zh: '完整 ACID（單機）', en: 'Full ACID (one node)' },
+      { zh: '完整 ACID（單機）', en: 'Full ACID (one node)' },
+      { zh: '分散式 ACID；external consistency', en: 'Distributed ACID; external consistency' },
+      { zh: '只限單行交易', en: 'Single-row transactions only' },
+      { zh: '多文件 ACID；強一致', en: 'Multi-document ACID; strongly consistent' },
+    ] },
+    { head: { zh: '跨 region', en: 'Across regions' }, cells: [
+      { zh: '非同步 replica（RPO 大過零）', en: 'Asynchronous replicas (RPO above zero)' },
+      { zh: '非同步 secondary cluster，最多 5 個', en: 'Asynchronous secondary clusters, up to 5' },
+      { zh: '**同步** Paxos（要 Enterprise Plus）', en: '**Synchronous** Paxos (needs Enterprise Plus)' },
+      { zh: 'Cluster 之間非同步、最終一致', en: 'Asynchronous, eventually consistent between clusters' },
+      { zh: 'Multi-region location 入面同步', en: 'Synchronous inside a multi-region location' },
+    ] },
+    { head: { zh: '規模上限', en: 'Size ceiling' }, cells: [
+      { zh: '64 TB（Hyperdisk 128 TB）；最大 128 至 192 vCPU', en: '64 TB (128 TB with Hyperdisk); up to 128–192 vCPU' },
+      { zh: '每 cluster 128 TiB；288 vCPU / 2,232 GiB', en: '128 TiB per cluster; 288 vCPU / 2,232 GiB' },
+      { zh: '每 node 10 TiB，加 node 就加', en: '10 TiB per node; add nodes for more' },
+      { zh: '每 SSD node 5 TB；PB 級', en: '5 TB per SSD node; petabyte scale' },
+      { zh: '冇容量規劃；文件上限 1 MiB', en: 'No capacity planning; 1 MiB document limit' },
+    ] },
+    { head: { zh: '最高 SLA', en: 'Top SLA' }, cells: [
+      { zh: '99.99%（Enterprise Plus）；Enterprise 99.95% 唔計維護', en: '99.99% (Enterprise Plus); Enterprise is 99.95% excluding maintenance' },
+      { zh: '99.99%（HA instance）', en: '99.99% (HA instances)' },
+      { zh: 'Regional 99.99%；multi／dual-region **99.999%**', en: 'Regional 99.99%; multi / dual-region **99.999%**' },
+      { zh: '99.999% 要 3 個以上 region 加 multi-cluster routing；單 cluster 99.9%', en: '99.999% needs 3+ regions with multi-cluster routing; 99.9% single cluster' },
+      { zh: 'Regional 99.99%；multi-region 99.999%', en: 'Regional 99.99%; multi-region 99.999%' },
+    ] },
+    { head: { zh: '相容性／遷移工夫', en: 'Compatibility / migration effort' }, cells: [
+      { zh: '**最低**：引擎一樣，DMS 同質遷移', en: '**Lowest**: same engine, DMS homogeneous migration' },
+      { zh: 'PostgreSQL 低；Oracle 中至高（要改 code）', en: 'Low from PostgreSQL; medium to high from Oracle (code conversion)' },
+      { zh: '**高**：schema 同 key 重新設計；PG interface 只係方言', en: '**High**: schema and key redesign; the PG interface is a dialect' },
+      { zh: 'HBase 低；其他要重新設計數據模型', en: 'Low from HBase; otherwise a data-model redesign' },
+      { zh: 'MongoDB 中（Enterprise API，要驗證）；其他要重寫', en: 'Medium from MongoDB (Enterprise API, validate first); otherwise a rewrite' },
+    ] },
+    { head: { zh: '收費單位', en: 'Pricing unit' }, cells: [
+      { zh: 'vCPU + 記憶體鐘數（HA 雙倍）+ storage', en: 'vCPU + memory hours (HA doubles) + storage' },
+      { zh: 'vCPU + 記憶體鐘數（每個 node）+ 共用 storage', en: 'vCPU + memory hours (per node) + shared storage' },
+      { zh: 'Node／PU 鐘數（已包 replica）+ storage', en: 'Node / PU hours (replicas included) + storage' },
+      { zh: 'Node 鐘數 × cluster 數 + storage', en: 'Node hours × clusters + storage' },
+      { zh: '每次讀／寫／刪 + storage', en: 'Per read / write / delete + storage' },
+    ] },
+    { head: { zh: '牌價底價', en: 'List-price floor' }, cells: [
+      { zh: 'Shared-core 每月幾十美元', en: 'Tens of dollars a month (shared-core)' },
+      { zh: '約 $227／月一個 2 vCPU node（HA 約 $455）', en: 'About $227/month per 2-vCPU node (about $455 HA)' },
+      { zh: '約 $66／月（100 PU Standard）', en: 'About $66/month (100 PU Standard)' },
+      { zh: '約 $475／月（1 個 node）', en: 'About $475/month (1 node)' },
+      { zh: '$0（免費額度）', en: '$0 (free quota)' },
+    ] },
+    { head: { zh: 'HTAP／分析接駁', en: 'HTAP / analytics hooks' }, cells: [
+      { zh: '弱：用 read replica 加 federated query，或者 Datastream', en: 'Weak: read replica with federated queries, or Datastream' },
+      { zh: 'In-memory columnar engine；Datastream；federation（Preview）', en: 'In-memory columnar engine; Datastream; federation (Preview)' },
+      { zh: 'Columnar engine + Data Boost；BigQuery external dataset', en: 'Columnar engine + Data Boost; BigQuery external datasets' },
+      { zh: 'Data Boost；BigQuery external table；continuous materialized view', en: 'Data Boost; BigQuery external tables; continuous materialized views' },
+      { zh: '冇；要另外送去 BigQuery', en: 'None; export to BigQuery separately' },
+    ] },
+    { head: { zh: '典型客人', en: 'Typical customer' }, cells: [
+      { zh: '大量中小型庫；套裝軟件。Airwallex、Global Payments', en: 'Fleets of small and medium databases; packaged apps. Airwallex, Global Payments' },
+      { zh: 'Oracle 遷出；核心 PostgreSQL 系統。Urban Outfitters、Apex Fintech', en: 'Oracle exits; core PostgreSQL systems. Urban Outfitters, Apex Fintech' },
+      { zh: '支付、分類帳、庫存、遊戲。Dojo、Merpay、Current', en: 'Payments, ledgers, inventory, gaming. Dojo, Merpay, Current' },
+      { zh: '廣告、反欺詐、IoT、個人化。OpenX、Ravelin', en: 'Adtech, fraud, IoT, personalisation. OpenX, Ravelin' },
+      { zh: '手機／網頁 app、agent 狀態。SeaMe、The Home Depot', en: 'Mobile / web apps, agent state. SeaMe, The Home Depot' },
+    ] },
+  ],
+  caption: { zh: '數字係 us-central1 牌價同官方文件嘅上限，2026-12-12 查閱；底價係按牌價計算。各產品卡嘅來源有連結。[!fact]', en: 'Figures are us-central1 list prices and documented limits as read on 2026-12-12; floors are arithmetic on list prices. Links are in each product card’s sources. [!fact]' },
+};
+
+const bqPaths: FlowDiagram = {
+  title: { zh: '營運數據庫同 BigQuery 之間嘅路', en: 'The paths between operational databases and BigQuery' },
+  cols: [
+    {
+      label: { zh: '營運（交易）', en: 'Operational' },
+      nodes: [
+        { id: 'o-pg', label: 'Cloud SQL / AlloyDB', sub: { zh: '同埋 Oracle 等外部庫', en: 'and external DBs (Oracle…)' }, kind: 'source', note: { zh: '單一 writer 嘅關係型庫。直接喺 primary 上面行分析查詢會拖慢交易，所以要用下面其中一條路。', en: 'Single-writer relational databases. Running analytics on the primary slows transactions, so use one of the paths to the right.' } },
+        { id: 'o-sp', label: 'Spanner', kind: 'source', note: { zh: 'Spanner 同 BigQuery 嘅整合最深：Datastream、federated query、external dataset、Data Boost，仲有 reverse ETL 寫返入嚟。', en: 'Spanner has the deepest BigQuery integration: Datastream, federated queries, external datasets, Data Boost, and reverse ETL back in.' } },
+        { id: 'o-bt', label: 'Bigtable', kind: 'source', note: { zh: 'BigQuery 可以用 external table 直接讀 Bigtable。', en: 'BigQuery can read Bigtable directly through external tables.' } },
+      ],
+    },
+    {
+      label: { zh: '點樣去 BigQuery', en: 'How it reaches BigQuery' },
+      nodes: [
+        { id: 'm-ds', label: 'Datastream', sub: { zh: 'CDC 複製一份', en: 'CDC, makes a copy' }, kind: 'ingest', note: { zh: '**複製**：讀來源嘅 log（binlog、WAL、LogMiner、change stream），將 backfill 同之後嘅改動近乎實時寫入 BigQuery、Cloud Storage 或者 Iceberg 表。來源：MySQL、PostgreSQL、AlloyDB、SQL Server、Oracle、MongoDB、Spanner、Salesforce。收費：CDC $2.00／GiB（首 2,500 GiB／月），AlloyDB 同 Spanner → BigQuery 每月 100 GiB 免費。[!fact]', en: '**Replicate**: reads the source’s log (binlog, WAL, LogMiner, change streams) and writes the backfill and subsequent changes into BigQuery, Cloud Storage or Iceberg tables in near real time. Sources: MySQL, PostgreSQL, AlloyDB, SQL Server, Oracle, MongoDB, Spanner, Salesforce. Pricing: CDC $2.00/GiB (first 2,500 GiB/month); 100 GiB/month free for AlloyDB and Spanner → BigQuery. [!fact]' } },
+        { id: 'm-fed', label: { zh: 'Federated query', en: 'Federated query' }, sub: { zh: '就地讀，唔複製', en: 'read in place, no copy' }, kind: 'transform', note: { zh: '**就地讀**：BigQuery 用 `EXTERNAL_QUERY` 將查詢推去來源庫執行（用來源嘅 SQL 方言），結果再同 BigQuery 表 join。Spanner、Cloud SQL、AlloyDB 係 GA。數據永遠最新，但慢過原生儲存，仲會用來源庫嘅資源：Cloud SQL 要指去 **read replica**。[!fact]', en: '**Read in place**: BigQuery’s `EXTERNAL_QUERY` pushes a query to the source database (in the source’s SQL dialect) and joins the result with BigQuery tables. GA for Spanner, Cloud SQL and AlloyDB. Always fresh, but slower than native storage and it uses the source’s resources: point Cloud SQL connections at a **read replica**. [!fact]' } },
+        { id: 'm-ext', label: { zh: 'External dataset／table', en: 'External dataset / table' }, sub: { zh: '配 Data Boost', en: 'with Data Boost' }, kind: 'transform', note: { zh: '**當係 BigQuery 表咁查**：Spanner external dataset 將成個 Spanner 數據庫顯示成唯讀嘅 BigQuery 表，用 BigQuery SQL 查；Bigtable 用 external table。配合 **Data Boost**（獨立 serverless 運算）就唔會影響交易流量；Spanner columnar engine 會加快呢類 scan。[!fact]', en: '**Query it like a BigQuery table**: a Spanner external dataset exposes a whole Spanner database as read-only BigQuery tables queried in BigQuery SQL; Bigtable uses external tables. With **Data Boost** (isolated serverless compute) it does not touch transactional traffic, and the Spanner columnar engine accelerates these scans. [!fact]' } },
+      ],
+    },
+    {
+      label: { zh: '分析', en: 'Analytics' },
+      nodes: [
+        { id: 'bq', label: 'BigQuery', sub: { zh: '歷史、跨系統、AI', en: 'history, cross-system, AI' }, kind: 'analytics', note: { zh: 'BigQuery 唔適合直接 serve app：冇低延遲嘅逐行 OLTP、有 DML quota、延遲係秒級。所以計好嘅結果要送返去營運數據庫。', en: 'BigQuery should not serve the application directly: no low-latency row-level OLTP, DML quotas, and seconds-scale latency. So computed results are sent back to an operational database.' } },
+      ],
+    },
+    {
+      label: { zh: '點樣送返出去', en: 'How results go back' },
+      nodes: [
+        { id: 'b-retl', label: 'Reverse ETL', sub: 'EXPORT DATA', kind: 'transform', note: { zh: '**批量寫返**：`EXPORT DATA` 將查詢結果寫入 Spanner 或者 Bigtable（寫入 Spanner 要 BigQuery Enterprise 或以上嘅 reservation）。例子：每晚計好嘅客戶分層寫入 Spanner 畀 app 讀。BigQuery → AlloyDB 嘅一鍵 reverse ETL 仍然係 Preview。[!fact]', en: '**Batch write-back**: `EXPORT DATA` writes query results into Spanner or Bigtable (to Spanner it needs a BigQuery Enterprise or higher reservation). Example: customer segments computed nightly and written to Spanner for the app. One-click reverse ETL from BigQuery to AlloyDB is still Preview. [!fact]' } },
+        { id: 'b-cq', label: { zh: 'Continuous query', en: 'Continuous queries' }, sub: { zh: '持續串流寫出', en: 'streaming write-out' }, kind: 'transform', note: { zh: '**持續寫返**：一條長期運行嘅 SQL，新數據一到就處理，輸出去 BigQuery 表、Pub/Sub、Bigtable 或者 Spanner。例子：實時計特徵再寫入 Bigtable 畀反欺詐模型。[!fact]', en: '**Continuous write-back**: a long-running SQL statement that processes rows as they arrive and outputs to BigQuery tables, Pub/Sub, Bigtable or Spanner. Example: computing features in real time and writing them to Bigtable for a fraud model. [!fact]' } },
+      ],
+    },
+    {
+      label: { zh: '低延遲 serving', en: 'Low-latency serving' },
+      nodes: [
+        { id: 's-sp', label: 'Spanner', sub: { zh: '要交易嘅 serving', en: 'transactional serving' }, kind: 'app' },
+        { id: 's-bt', label: 'Bigtable', sub: { zh: '特徵、profile', en: 'features, profiles' }, kind: 'app' },
+      ],
+    },
+  ],
+  edges: [
+    { from: 'o-pg', to: 'm-ds', animated: true }, { from: 'o-sp', to: 'm-ds', animated: true },
+    { from: 'o-pg', to: 'm-fed', dashed: true }, { from: 'o-sp', to: 'm-fed', dashed: true },
+    { from: 'o-sp', to: 'm-ext', dashed: true }, { from: 'o-bt', to: 'm-ext', dashed: true },
+    { from: 'm-ds', to: 'bq', animated: true }, { from: 'm-fed', to: 'bq', dashed: true }, { from: 'm-ext', to: 'bq', dashed: true },
+    { from: 'bq', to: 'b-retl' }, { from: 'bq', to: 'b-cq', animated: true },
+    { from: 'b-retl', to: 's-sp' }, { from: 'b-retl', to: 's-bt' }, { from: 'b-cq', to: 's-sp', animated: true }, { from: 'b-cq', to: 's-bt', animated: true },
+  ],
+  caption: { zh: '實線有流動 = 數據被複製；虛線 = 就地讀取，數據冇搬。右邊嘅 Spanner 同 Bigtable 可以同左邊係同一個 instance。Firestore 唔喺我查到嘅 Datastream 來源清單入面，佢去 BigQuery 嘅路要另外確認。[!assume]', en: 'Moving solid lines = data is copied; dashed lines = read in place, nothing moves. The Spanner and Bigtable on the right can be the same instances as on the left. Firestore is not in the Datastream source list I checked, so confirm its route to BigQuery separately. [!assume]' },
+};
+
+const spannerInterview: InterviewQ = {
+  id: 'iq:products-spanner-vs-alloydb',
+  cat: 'product',
+  q: { zh: '幾時你會建議 Spanner 而唔係 AlloyDB？', en: 'When would you recommend Spanner instead of AlloyDB?' },
+  assessing: { zh: '考你知唔知兩者嘅**架構分界線**（單一 writer 對分散式寫入；非同步對同步跨 region 複製），同埋你會唔會老實講 Spanner 嘅遷移代價，而唔係背「Spanner 係 global」。對 partner 角色，仲考你知唔知兩種專案嘅服務形狀完全唔同。', en: 'Whether you know the **architectural dividing line** (single writer versus distributed writes; asynchronous versus synchronous cross-region replication) and whether you will be honest about Spanner’s migration cost instead of reciting “Spanner is global”. For a partner role it also tests whether you know the two project shapes are completely different.' },
+  framework: { zh: '1. 先講預設（AlloyDB）同原因（PostgreSQL 相容、遷移平）。\n2. 講三個觸發點：寫入／數據超過一部 primary；region 級零 RPO 或 99.999%；多 region 強一致。\n3. 講代價：schema 同 key 重新設計、PG 只係方言、multi-region 價錢。\n4. 補一句 regional Spanner 係正當選擇。\n5. 用一條澄清問題收尾，顯示你會先問再賣。', en: '1. State the default (AlloyDB) and why (PostgreSQL compatibility, cheap migration).\n2. Give the three triggers: writes / data beyond one primary; region-level zero RPO or 99.999%; strong consistency across regions.\n3. Give the price: schema and key redesign, a PG dialect only, multi-region cost.\n4. Add that regional Spanner is a legitimate choice.\n5. Close with a clarifying question, to show you ask before you sell.' },
+  strong: {
+    en: "My default for a PostgreSQL-shaped application is AlloyDB, because it keeps extensions, PL/pgSQL and the existing ORM, so it is the cheapest migration, and it gives 99.99 percent availability and in-memory analytics. I move to Spanner when one of three things is true. First, writes or data volume outgrow a single primary, or the team is already sharding, because AlloyDB scales reads, not writes. Second, the business needs zero data loss when a whole region fails, or five nines with no maintenance windows; AlloyDB's cross-region replication is asynchronous, Spanner's is synchronous. Third, users in several regions must see one consistent truth, like a ledger or inventory. And I am upfront about the price: Spanner means redesigning the schema and primary keys, its PostgreSQL interface is a dialect so stored procedures and triggers get rewritten, and multi-region costs roughly three times regional. It does not have to be global, though; plenty of customers run regional Spanner purely for scale-out writes and zero downtime. So before recommending either, I would ask: what is your peak write rate in three years, and what does an hour of downtime cost you?",
+    zh: '對 PostgreSQL 形狀嘅 app，我預設係 AlloyDB：保留 extension、PL/pgSQL 同現有 ORM，遷移最平，仲有 99.99% 同 in-memory 分析。三種情況我會轉推 Spanner：寫入或者數據量超過一部 primary（AlloyDB 只擴展讀取）；region 故障要零數據損失或者五個九兼冇維護視窗（AlloyDB 跨 region 係非同步，Spanner 係同步）；多個 region 嘅用戶要睇到同一個一致嘅數。代價我會講明：要重新設計 schema 同 primary key，PostgreSQL interface 只係方言，multi-region 大約係 regional 嘅三倍價。佢唔一定要 global，好多客人用 regional Spanner 純粹為咗寫入擴展同零停機。所以我會先問：三年後嘅高峰寫入量係幾多？停機一個鐘嘅代價係幾多？',
+  },
+  weak: {
+    en: 'Spanner is for global applications and AlloyDB is for regional ones, and Spanner is more scalable, so for big customers I would recommend Spanner.',
+    why: { zh: '三個錯：(1)「global 對 regional」係市場宣傳嘅簡化，regional Spanner 好常見；(2) 冇講點解（單一 writer、非同步複製）；(3) 冇提遷移代價，面試官會認為你會賣錯產品畀客人，令 partner 個專案超支。', en: 'Three faults: (1) “global versus regional” is marketing shorthand, and regional Spanner is common; (2) it gives no mechanism (single writer, asynchronous replication); (3) it ignores migration cost, so the interviewer concludes you would sell the wrong product and leave the partner with an overrun.' },
+  },
+  followups: [
+    { zh: '個客人話「我哋要 PostgreSQL 相容，但都要 99.999%」，你點處理？', en: 'The customer says “we need PostgreSQL compatibility and 99.999%”. What do you do?' },
+    { zh: 'AWS 提出 Aurora DSQL，你點定位 Spanner？', en: 'AWS proposes Aurora DSQL. How do you position Spanner?' },
+    { zh: 'SI 應該點樣為 Spanner 遷移報價：fixed price 定 T&M？', en: 'How should an SI price a Spanner migration: fixed price or T&M?' },
+  ],
+};
+
+const quiz: QuizQ[] = [
+  {
+    q: { zh: '一間香港保險公司要將 60 個 SQL Server 同 MySQL 數據庫搬離機房，全部係廠商套裝軟件，最大嗰個 400 GB，寫入量好低。你建議咩？', en: 'A Hong Kong insurer wants 60 SQL Server and MySQL databases out of its data centre. All back vendor-packaged software, the largest is 400 GB, and write volume is low. What do you recommend?' },
+    options: [
+      { zh: '全部搬去 Spanner，一步到位', en: 'Move them all to Spanner in one step' },
+      { zh: 'Cloud SQL，用 DMS 做同質遷移', en: 'Cloud SQL, using DMS homogeneous migrations' },
+      { zh: 'AlloyDB，因為效能最好', en: 'AlloyDB, because it performs best' },
+      { zh: 'Bigtable，因為最平', en: 'Bigtable, because it is cheapest' },
+    ],
+    answer: 1,
+    explain: { zh: '套裝軟件要**原裝引擎**，而 AlloyDB 同 Spanner 都冇 SQL Server 或者 MySQL。寫入低、數據細，一部機綽綽有餘。Cloud SQL 遷移風險最低，DMS 同質遷移工具免費。Spanner 要改 schema 同 code，套裝軟件根本改唔到。', en: 'Packaged software needs the **stock engine**, and neither AlloyDB nor Spanner offers SQL Server or MySQL. Low writes and small data fit one machine easily. Cloud SQL is the lowest-risk migration and DMS homogeneous migration is a free tool. Spanner needs schema and code changes that packaged software cannot take.' },
+  },
+  {
+    q: { zh: '一間銀行想將一個 Oracle 核心周邊系統（大量 PL/SQL，8 TB，高峰每秒 3,000 次寫入）搬去開源，要求 99.99%。跨 region 災備接受幾秒數據損失。', en: 'A bank wants to move an Oracle core-adjacent system (heavy PL/SQL, 8 TB, peak 3,000 writes per second) to open source with 99.99% availability. Cross-region DR may lose a few seconds of data.' },
+    options: [
+      { zh: 'Spanner multi-region', en: 'Spanner multi-region' },
+      { zh: 'AlloyDB，HA primary 加跨 region secondary cluster', en: 'AlloyDB, HA primary plus a cross-region secondary cluster' },
+      { zh: 'Firestore Enterprise', en: 'Firestore Enterprise' },
+      { zh: 'Cloud SQL Enterprise（非 Plus）', en: 'Cloud SQL Enterprise (not Plus)' },
+    ],
+    answer: 1,
+    explain: { zh: '三個事實決定：寫入量一部 primary 頂得住；PL/SQL 轉 PL/pgSQL 遠比重寫成 Spanner 容易，DMS 支援 Oracle → AlloyDB；接受非零 RPO 所以非同步 secondary cluster 夠用。AlloyDB HA 有 99.99%。Cloud SQL Enterprise 只有 99.95% 而且唔計維護。Spanner 做得到但遷移成本高好多，而客人並冇需要佢嘅理由。', en: 'Three facts decide it: one primary can carry the writes; PL/SQL to PL/pgSQL is far easier than a rewrite for Spanner, and DMS supports Oracle → AlloyDB; a non-zero RPO is acceptable, so asynchronous secondary clusters suffice. AlloyDB HA carries 99.99%. Cloud SQL Enterprise is only 99.95% and excludes maintenance. Spanner could do it at a much higher migration cost for a need the customer does not have.' },
+  },
+  {
+    q: { zh: '一個支付平台而家用 12 個 MySQL shard，跨 shard 轉帳靠 app 自己補償。業務只喺一個國家，監管要求數據留喺境內，但要 region 故障零數據損失。', en: 'A payments platform runs 12 MySQL shards, with cross-shard transfers compensated in application code. It operates in one country, regulation keeps data in-country, and it needs zero data loss if a region fails.' },
+    options: [
+      { zh: 'AlloyDB 加 20 個 read node', en: 'AlloyDB with 20 read nodes' },
+      { zh: 'Cloud SQL Enterprise Plus 加跨 region replica', en: 'Cloud SQL Enterprise Plus with a cross-region replica' },
+      { zh: 'Spanner dual-region（Enterprise Plus）', en: 'Spanner dual-region (Enterprise Plus)' },
+      { zh: 'Bigtable 兩個 cluster', en: 'Bigtable with two clusters' },
+    ],
+    answer: 2,
+    explain: { zh: '已經 sharding = 寫入超過一部 primary；跨 shard 轉帳需要分散式 ACID；region 級零 RPO 需要同步跨 region 複製。Dual-region 喺同一個國家入面放兩個 region（現有 au、de、in、jp），SLA 99.999%，啱數據駐留要求。Read node 幫唔到寫入；Cloud SQL 同 Bigtable 跨 region 都係非同步。要留意：如果個國家冇 dual-region 配置，就要另外設計。', en: 'Already sharding means writes exceed one primary; cross-shard transfers need distributed ACID; region-level zero RPO needs synchronous cross-region replication. Dual-region places two regions inside one country (au, de, in and jp are listed) with a 99.999% SLA, which suits residency rules. Read nodes do not help writes; Cloud SQL and Bigtable are asynchronous across regions. Caveat: if the country has no dual-region configuration, the design needs another approach.' },
+  },
+  {
+    q: { zh: '一個客人話：「我哋想用 AlloyDB，因為佢可以橫向擴展，將來寫入量升十倍都唔驚。」你點回應最準確？', en: 'A customer says: “We want AlloyDB because it scales horizontally, so a tenfold rise in writes will not worry us.” What is the most accurate response?' },
+    options: [
+      { zh: '啱，read pool 最多 20 個 node', en: 'Correct; read pools go up to 20 nodes' },
+      { zh: 'AlloyDB 只橫向擴展讀取；寫入係一部 primary，升十倍只可以加大機或者轉 Spanner', en: 'AlloyDB scales reads horizontally only; writes are one primary, so tenfold means a bigger machine or Spanner' },
+      { zh: '啱，只要開 columnar engine', en: 'Correct, as long as the columnar engine is on' },
+      { zh: '唔啱，AlloyDB 完全唔可以擴展', en: 'Wrong; AlloyDB cannot scale at all' },
+    ],
+    answer: 1,
+    explain: { zh: '呢個係最常見嘅 AlloyDB 誤解。Read pool 擴展讀取；columnar engine 加速分析；兩樣都唔增加寫入能力。寫入只有 scale up（最大 288 vCPU）。如果十倍寫入係真實預測，而家就要討論 Spanner 嘅 schema 代價，好過三年後先發現。', en: 'This is the most common AlloyDB misconception. Read pools scale reads; the columnar engine accelerates analytics; neither adds write capacity. Writes only scale up (to 288 vCPU). If tenfold writes is a real forecast, discuss Spanner’s schema cost now rather than discovering the limit in three years.' },
+  },
+  {
+    q: { zh: '一個廣告科技公司要儲每個用戶嘅行為 profile：50 TB，每秒 20 萬次寫入，競價時要喺 10 ms 內按 user ID 讀取。唔需要 join，可以接受幾毫秒嘅複製延遲。', en: 'An adtech company stores a behaviour profile per user: 50 TB, 200,000 writes per second, read by user ID within 10 ms at bid time. No joins, and a few milliseconds of replication delay is acceptable.' },
+    options: [
+      { zh: 'Firestore Standard', en: 'Firestore Standard' },
+      { zh: 'Cloud SQL 加 read replica', en: 'Cloud SQL with read replicas' },
+      { zh: 'Bigtable', en: 'Bigtable' },
+      { zh: 'BigQuery', en: 'BigQuery' },
+    ],
+    answer: 2,
+    explain: { zh: '按 key 存取、吞吐極高、唔使交易：正係 Bigtable。每個 SSD node 約 14,000 writes/s，20 萬即係大約 15 個 node 起。Firestore 按次收費：20 萬 writes/s 維持一個月淨寫入費約 $47 萬（200,000 × 3,600 × 730 ÷ 100,000 × $0.09）。Cloud SQL 寫入擴展唔到。BigQuery 係分析，延遲係秒級。', en: 'Key-based access, extreme throughput, no transactions: that is Bigtable. At about 14,000 writes/s per SSD node, 200,000 means roughly 15 nodes to start. Firestore bills per operation: 200,000 writes/s for a month is about $470K in write charges alone (200,000 × 3,600 × 730 ÷ 100,000 × $0.09). Cloud SQL cannot scale writes. BigQuery is analytics with seconds of latency.' },
+  },
+  {
+    q: { zh: '一個初創做緊手機 app 連 AI agent，三個工程師，流量完全估唔到，要離線支援同即時同步，暫時每日幾千個用戶。', en: 'A start-up is building a mobile app with an AI agent: three engineers, unpredictable traffic, offline support and live sync required, a few thousand users a day for now.' },
+    options: [
+      { zh: 'Spanner 100 PU', en: 'Spanner at 100 PU' },
+      { zh: 'Bigtable 一個 node', en: 'Bigtable with one node' },
+      { zh: 'Firestore', en: 'Firestore' },
+      { zh: 'AlloyDB HA', en: 'AlloyDB HA' },
+    ],
+    answer: 2,
+    explain: { zh: 'Real-time sync 同離線支援係 Firestore client SDK 內置嘅，其他四個都要自己寫。Serverless 加每日免費額度，細流量幾乎零成本。要提醒佢哋：按操作計費，要由第一日開始計每個活躍用戶嘅讀寫次數；將來要關係型交易或者分析先再加其他數據庫。', en: 'Real-time sync and offline support are built into Firestore’s client SDKs; with the other four you write them yourself. Serverless with a daily free quota costs almost nothing at low traffic. The warning to give: billing is per operation, so model reads and writes per active user from day one, and add other databases later when relational transactions or analytics are needed.' },
+  },
+  {
+    q: { zh: '風險團隊想喺 BigQuery 入面用最新嘅 Spanner 交易數據做查詢，但 DBA 堅持唔可以影響生產交易。最啱嘅做法係？', en: 'The risk team wants to query the freshest Spanner transaction data from BigQuery, but the DBA insists production transactions must not be affected. What fits best?' },
+    options: [
+      { zh: '叫風險團隊直接連 Spanner 行報表', en: 'Let the risk team run reports directly on Spanner' },
+      { zh: 'Spanner external dataset 或者 federated query，配合 Data Boost', en: 'A Spanner external dataset or federated query, with Data Boost' },
+      { zh: '每晚 export CSV 再 load', en: 'Export CSV nightly and load it' },
+      { zh: '將 Spanner 換成 Bigtable', en: 'Replace Spanner with Bigtable' },
+    ],
+    answer: 1,
+    explain: { zh: 'Data Boost 係獨立嘅 serverless 運算，專門畀分析、export 同 federated query 用，唔用 instance 本身嘅 node，所以唔影響交易；external dataset 令 Spanner 表可以用 BigQuery SQL 查，數據係最新嘅。如果要長期保留歷史同重複查詢，就用 Datastream 複製一份入 BigQuery。每晚 CSV 唔夠新。', en: 'Data Boost is isolated serverless compute for analytics, exports and federated queries; it does not use the instance’s own nodes, so transactions are unaffected, and an external dataset makes Spanner tables queryable in BigQuery SQL with fresh data. For long-term history and repeated queries, replicate with Datastream instead. Nightly CSV is not fresh enough.' },
+  },
+  {
+    q: { zh: '一個零售客人問：「我哋已經將所有數據放晒入 BigQuery，可唔可以畀個 app 直接由 BigQuery 讀每個客嘅推薦？」', en: 'A retailer asks: “All our data is already in BigQuery. Can the app read each customer’s recommendations straight from BigQuery?”' },
+    options: [
+      { zh: '可以，BigQuery 夠快', en: 'Yes, BigQuery is fast enough' },
+      { zh: '唔建議；喺 BigQuery 計，再用 reverse ETL 或者 continuous query 寫入 Bigtable 或 Spanner 做 serving', en: 'Not advised; compute in BigQuery, then write to Bigtable or Spanner with reverse ETL or continuous queries for serving' },
+      { zh: '可以，只要買多啲 slot', en: 'Yes, with more slots' },
+      { zh: '唔可以，要將所有數據搬去 Cloud SQL', en: 'No; move all the data to Cloud SQL' },
+    ],
+    answer: 1,
+    explain: { zh: 'BigQuery 係為大範圍 scan 而設，唔係為每秒幾千次嘅逐行低延遲讀取：延遲係秒級，仲有 quota。Google 自己嘅文件都建議將 serving 推去 Spanner／Bigtable。正確架構係「BigQuery 計、營運數據庫 serve」。呢個亦係一個 cross-sell 位：分析客人順理成章多一個營運數據庫。', en: 'BigQuery is built for wide scans, not thousands of low-latency row reads a second: latency is seconds and quotas apply. Google’s own documentation points serving out to Spanner / Bigtable. The right architecture is “compute in BigQuery, serve from an operational database”. It is also a cross-sell point: an analytics customer naturally adds an operational database.' },
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Chapter                                                              */
+/* ------------------------------------------------------------------ */
+
+export const chapter: Chapter = {
+  id: 'products/operational',
+  title: { zh: '營運數據庫：Cloud SQL、AlloyDB、Spanner、Bigtable、Firestore', en: 'Operational databases: Cloud SQL, AlloyDB, Spanner, Bigtable, Firestore' },
+  summary: { zh: '五個放喺應用程式後面嘅數據庫。佢哋唔係互相替代，而係企喺「數據模型 × 寫入擴展需要 × 一致性 × 底價」嘅唔同位置。學識點分、點解、幾錢，同埋 partner 喺邊度賺錢。', en: 'The five databases that sit behind applications. They are not substitutes: each occupies a different point on data model × need for write scale-out × consistency × cost floor. Learn how to tell them apart, why, what they cost, and where a partner earns.' },
+  minutes: 45,
+  outcomes: [
+    { zh: '用四條問題將一個 workload 分去五個數據庫其中之一，並講得出理由', en: 'Place a workload on one of the five databases with four questions, and justify it' },
+    { zh: '答到「幾時用 Spanner 而唔係 AlloyDB」，包括代價', en: 'Answer “when Spanner instead of AlloyDB”, including the cost' },
+    { zh: '解釋 TrueTime 同 external consistency、AlloyDB 嘅分離式儲存、Bigtable 嘅 row key 設計', en: 'Explain TrueTime and external consistency, AlloyDB’s disaggregated storage, and Bigtable row-key design' },
+    { zh: '講得出每個產品嘅收費單位同牌價底價', en: 'State each product’s pricing unit and list-price floor' },
+    { zh: '講得出營運數據庫同 BigQuery 之間嘅五條路', en: 'Describe the five paths between operational databases and BigQuery' },
+    { zh: '指出每種數據庫專案入面 SI 嘅服務收入喺邊', en: 'Identify where SI services revenue sits in each kind of database project' },
+  ],
+  blocks: [
+    { t: 'p', body: { zh: 'Module 1 講咗 ACID、複製同一致性、垂直對橫向擴展、關係型對 NoSQL。呢一章將嗰啲概念落到五個真實產品上面。你寫過 app 後面嗰個 Postgres，所以由嗰度出發：**當一部 Postgres 唔夠用，唔夠嘅係邊一樣？** 答案唔同，產品就唔同。', en: 'Module 1 covered ACID, replication and consistency, vertical versus horizontal scaling, and relational versus NoSQL. This chapter lands those ideas on five real products. You have run the Postgres behind an app, so start there: **when one Postgres is no longer enough, which thing has run out?** A different answer means a different product.' } },
+    { t: 'callout', kind: 'key', title: { zh: '成章最重要嘅一句', en: 'The one idea to keep' }, body: { zh: '呢五個數據庫**唔係互相替代**，唔係「細、中、大」三個碼。佢哋喺四條軸上面企喺唔同位置：**數據模型**（表、文件、定 key → 闊行）× **寫入使唔使橫向擴展** × **一致性要去到邊**（單機、跨 zone、跨 region）× **底價**（$0 至每月幾百美元）。揀錯通常唔係因為產品差，而係用錯軸去比較。', en: 'These five databases are **not substitutes**, and not small / medium / large sizes of one thing. They sit at different points on four axes: **data model** (tables, documents, or key → wide rows) × **whether writes must scale out** × **how far consistency must reach** (one node, across zones, across regions) × **cost floor** ($0 to a few hundred dollars a month). A wrong choice is rarely a bad product; it is usually a comparison on the wrong axis.' } },
+    { t: 'flow', d: positioning },
+    { t: 'widget', id: 'products/dbpicker', title: { zh: '自己試：改 workload 特徵，睇五個數據庫點排', en: 'Try it: change the workload traits and watch the five databases re-rank' }, caption: { zh: '試三個實驗：(1) 關係型、每秒 1,000 寫入，再將寫入拉到 100,000；(2) 開「跨 region 同步強一致」；(3) 開「要完整 PostgreSQL」同時要 99.999%，睇下點解冇一個完美答案。分數同門檻係示意，規則全部睇得到。[!illus]', en: 'Three experiments: (1) relational at 1,000 writes/s, then drag writes to 100,000; (2) switch on synchronous strong consistency across regions; (3) require full PostgreSQL and 99.999% together and see why no answer is perfect. Scores and thresholds are illustrative; every rule is visible. [!illus]' } },
+
+    { t: 'h', id: 'relational', text: { zh: '三個關係型：Cloud SQL、AlloyDB、Spanner', en: 'The three relational options: Cloud SQL, AlloyDB, Spanner' } },
+    { t: 'p', body: { zh: '三個都有 SQL、schema 同 ACID 交易。分別喺**有幾多個 writer** 同**複製係咪同步**：Cloud SQL 同 AlloyDB 都係一部 primary 接受寫入；Spanner 係唯一一個寫入可以橫向擴展、跨 region 同步複製嘅。', en: 'All three have SQL, schemas and ACID transactions. They differ in **how many writers there are** and **whether replication is synchronous**: Cloud SQL and AlloyDB each take writes on one primary; Spanner is the only one whose writes scale horizontally and replicate synchronously across regions.' } },
+    { t: 'product', p: cloudSql },
+    { t: 'callout', kind: 'bridge', title: { zh: '由你識嘅嘢出發', en: 'From what you already know' }, body: { zh: '你部署過「一個 Postgres 加一個 read replica」。Cloud SQL 就係將呢個架構交畀 Google 管。AlloyDB 係問：如果將 Postgres 嘅**磁碟**換成一個識得睇 WAL 嘅分散式儲存服務，會快幾多、恢復快幾多？引擎上面嘅 SQL 冇變，變嘅係下面。', en: 'You have deployed “a Postgres and a read replica”. Cloud SQL is that architecture handed to Google to run. AlloyDB asks: what if the **disk** under Postgres were replaced by a distributed storage service that understands WAL; how much faster would it run and recover? The SQL on top is unchanged; what changes is underneath.' } },
+    { t: 'product', p: alloyDb },
+    { t: 'callout', kind: 'warn', title: { zh: 'AlloyDB 同 Spanner 中間條線', en: 'The line between AlloyDB and Spanner' }, body: { zh: '由 AlloyDB 去 Spanner 唔係「升級」，係換架構。AlloyDB 將一部機嘅極限推高（更快嘅儲存、更多 read node），但仍然係**一個 writer**。Spanner 將數據切成 split，每個 split 自己一組 Paxos replica，所以寫入可以分散去好多部機。代價係：數據點分佈由 primary key 決定，schema 要為呢點重新設計。', en: 'Going from AlloyDB to Spanner is not an upgrade; it is a change of architecture. AlloyDB raises the ceiling of one machine (faster storage, more read nodes) but remains **one writer**. Spanner cuts the data into splits, each with its own Paxos replica group, so writes spread across many machines. The price: the primary key decides where data lives, and the schema must be redesigned around that.' } },
+    { t: 'product', p: spanner },
+    { t: 'interview', q: spannerInterview },
+
+    { t: 'h', id: 'nosql', text: { zh: '兩個 NoSQL：Bigtable 同 Firestore', en: 'The two NoSQL options: Bigtable and Firestore' } },
+    { t: 'p', body: { zh: '兩個都放棄咗 join，但原因同對象完全唔同。Bigtable 係畀**後端系統同數據管道**用嘅吞吐機器，一切靠 row key。Firestore 係畀 **app 同用戶**直接用嘅 serverless 文件庫，按每次操作收費。將佢哋當成同一類「NoSQL」係常見錯誤。', en: 'Both give up joins, for entirely different reasons and audiences. Bigtable is a throughput machine for **backend systems and data pipelines**, where everything hangs on the row key. Firestore is a serverless document store used directly by **apps and users**, billed per operation. Filing both under one “NoSQL” heading is a common mistake.' } },
+    { t: 'product', p: bigtable },
+    { t: 'code', lang: 'text', code: '# Bad: timestamp first. Every new write lands at the end of the table (one tablet = hotspot).\n2026-12-12T09:15:02#device-4711\n2026-12-12T09:15:02#device-0093\n\n# Good: entity first, then reversed timestamp. Writes spread across devices;\n# "latest readings for device-4711" is one short range scan from the prefix.\ndevice-4711#7973987698\ndevice-4711#7973987699\ndevice-0093#7973987698', caption: { zh: 'Row key 設計示意（[!illus]）：同一批數據，兩種 key。第二種將「邊部機」放前面，再用「一個大數減時間戳」令最新嘅行排最先。', en: 'Row-key design, illustrated ([!illus]): the same data with two keys. The second puts the device first, then “a large number minus the timestamp” so the newest rows sort first.' } },
+    { t: 'product', p: firestore },
+
+    { t: 'h', id: 'compare', text: { zh: '並排比較同成本', en: 'Side by side, and what they cost' } },
+    { t: 'matrix', m: compare },
+    { t: 'say', audience: { zh: '面試官問「五個數據庫點分」', en: 'When asked how the five differ' }, en: "I separate them with two questions. First, what shape is the data: relational tables, documents, or key-based wide rows? Second, for relational data, can one primary carry the writes? If yes, it is Cloud SQL for the stock engines at the lowest cost, or AlloyDB when a PostgreSQL workload needs more throughput, faster recovery or analytics on live data. If no, or if a region failure must lose no data, it is Spanner, and I budget for a schema redesign. For non-relational data, Firestore is the serverless document store for app-facing workloads, billed per operation, and Bigtable is the throughput engine for huge key-based data, where the row-key design is everything.", zh: '我用兩條問題分。第一，數據係咩形狀：關係型表、文件，定係按 key 嘅闊行？第二，如果係關係型，一部 primary 頂唔頂得住寫入？頂得住，就係 Cloud SQL（原裝引擎、最平）或者 AlloyDB（PostgreSQL workload 要更高吞吐、更快恢復或者即時分析）。頂唔住，或者 region 故障唔可以失數據，就係 Spanner，同時要預 schema 重新設計嘅預算。非關係型：Firestore 係面向 app 嘅 serverless 文件庫，按操作收費；Bigtable 係海量 key 數據嘅吞吐引擎，row key 設計決定一切。' },
+    { t: 'widget', id: 'products/dbcost', title: { zh: '牌價每月成本比較：細、中、大三個配置', en: 'List-price monthly cost: small, medium and large configurations' }, caption: { zh: '留意形狀多過絕對數字：Firestore 由 $0 起但隨操作次數線性升；Bigtable 同 AlloyDB 有明顯底價；Spanner 細規模平，去到 multi-region 先跳升。全部係 us-central1 牌價，公式喺每張卡入面。[!illus]', en: 'Read the shapes more than the absolute numbers: Firestore starts at $0 and rises linearly with operations; Bigtable and AlloyDB have a visible floor; Spanner is cheap small and jumps at multi-region. All are us-central1 list prices with the formula on each card. [!illus]' } },
+    { t: 'cards', cols: 2, items: [
+      { title: { zh: '「Spanner 係畀 global app 用嘅」', en: '“Spanner is for global apps”' }, tag: { zh: '宣傳簡化', en: 'Marketing shorthand' }, kind: 'store', body: { zh: '大部分價值喺 regional：三個 zone 同步、99.99%、冇維護視窗、唔使 sharding。Standard edition 只有 regional，約 $66／月起。貴嘅係 multi-region。', en: 'Most of the value is regional: three synchronous zones, 99.99%, no maintenance windows, no sharding. Standard edition is regional-only from about $66/month. Multi-region is the expensive part.' } },
+      { title: { zh: '「Multi-region Spanner 邊度寫都快」', en: '“Multi-region Spanner is fast everywhere”' }, tag: { zh: '宣傳簡化', en: 'Marketing shorthand' }, kind: 'store', body: { zh: '寫入要經 leader region 嘅 Paxos 多數票，遠方寫入者要付跨 region 來回。買到嘅係可用性同本地讀取。Geo-partitioning 針對呢點，但仍然係 Preview。[!fact]', en: 'Writes commit through a Paxos quorum led from one region, so distant writers pay cross-region round trips. What you buy is availability and local reads. Geo-partitioning addresses this but is still Preview. [!fact]' } },
+      { title: { zh: '「AlloyDB 可以橫向擴展」', en: '“AlloyDB scales horizontally”' }, tag: { zh: '宣傳簡化', en: 'Marketing shorthand' }, kind: 'store', body: { zh: '讀取可以（read pool）；寫入係單一 primary；跨 region 係非同步。佢唔係分散式 SQL。', en: 'Reads do (read pools); writes are a single primary; cross-region is asynchronous. It is not distributed SQL.' } },
+      { title: { zh: '「Bigtable 而家有 SQL」', en: '“Bigtable has SQL now”' }, tag: { zh: '宣傳簡化', en: 'Marketing shorthand' }, kind: 'store', body: { zh: '只有 SELECT，冇 join、冇 DML。佢仍然係一個靠 row key 設計嘅數據庫。', en: 'SELECT only, with no joins and no DML. It is still a database you design by row key.' } },
+      { title: { zh: '「Firestore 兼容 MongoDB」', en: '“Firestore is MongoDB-compatible”' }, tag: { zh: '宣傳簡化', en: 'Marketing shorthand' }, kind: 'store', body: { zh: '係 Firestore 引擎上面嘅 MongoDB 相容 API，只限 Enterprise edition，計費單位亦唔同。承諾 lift-and-shift 之前要先驗證。', en: 'A MongoDB-compatible API on Firestore’s engine, Enterprise edition only, with a different billing unit. Validate before promising a lift-and-shift.' } },
+      { title: { zh: '「BigQuery 可以直接 serve app」', en: '“BigQuery can serve the app”' }, tag: { zh: '宣傳簡化', en: 'Marketing shorthand' }, kind: 'analytics', body: { zh: '冇低延遲逐行 OLTP、有 DML quota、延遲秒級。Serving 要推去 Spanner 或者 Bigtable，見下一節。', en: 'No low-latency row-level OLTP, DML quotas, seconds of latency. Serving is pushed out to Spanner or Bigtable; see the next section.' } },
+    ] },
+
+    { t: 'h', id: 'to-bigquery', text: { zh: '營運數據庫點樣接駁 BigQuery', en: 'How operational databases connect to BigQuery' } },
+    { t: 'p', body: { zh: '營運數據庫答「而家呢一單」，BigQuery 答「所有單加埋」。企業嘅價值喺兩者之間嘅流動：交易數據去分析，分析結果返去 serve 用戶。有三種方向：**複製一份過去**（Datastream）、**就地讀**（federated query、external dataset／table，配 Data Boost）、**寫返出嚟**（reverse ETL、continuous query）。', en: 'Operational databases answer “this one order, right now”; BigQuery answers “all orders together”. The enterprise value is in the flow between them: transactions out to analytics, and results back to serve users. There are three directions: **replicate a copy** (Datastream), **read in place** (federated queries, external datasets / tables, with Data Boost), and **write results back** (reverse ETL, continuous queries).' } },
+    { t: 'flow', d: bqPaths },
+    { t: 'callout', kind: 'tip', title: { zh: '點揀：複製定就地讀？', en: 'Choosing: replicate or read in place?' }, body: { zh: '經驗法則 [!conv]：\n\n- 查詢**頻密**、要**歷史**、要同好多其他數據 join：用 Datastream **複製**入 BigQuery。多一份 storage 同 CDC 費用，但查詢快而且唔掂來源庫。\n- 查詢**偶然**、要**最新**、數據量細：**就地讀**。冇 pipeline 要管，但每次查詢都用來源庫（或者 Data Boost）嘅資源。\n- App 要毫秒級攞分析結果：喺 BigQuery 計，**寫返**去 Spanner 或者 Bigtable。\n\n對 partner：每條路都係一個小型數據工程專案，亦係由「數據庫遷移」延伸去「數據平台」嘅自然下一步。', en: 'Rules of thumb [!conv]:\n\n- **Frequent** queries, **history** needed, many joins with other data: **replicate** into BigQuery with Datastream. You pay for another copy and CDC, but queries are fast and never touch the source.\n- **Occasional** queries that need the **freshest** data on small volumes: **read in place**. No pipeline to run, but every query uses the source’s resources (or Data Boost).\n- The app needs analytical results in milliseconds: compute in BigQuery and **write back** to Spanner or Bigtable.\n\nFor a partner, each path is a small data-engineering project and the natural next step from “database migration” to “data platform”.' } },
+    { t: 'say', audience: { zh: '同 CDO 講營運同分析點接', en: 'To a CDO, on joining operational and analytical data' }, en: "Your operational databases and BigQuery should not be two islands joined by a nightly batch. Datastream replicates changes into BigQuery within seconds to minutes, so analytics is current. Where you only need an occasional look at live data, BigQuery can query Spanner, AlloyDB or Cloud SQL in place, and Spanner's Data Boost does that without touching transaction capacity. And when a model or a dashboard produces something the application needs, like a risk score or a recommendation, BigQuery writes it back into Spanner or Bigtable so the app can read it in milliseconds.", zh: '營運數據庫同 BigQuery 唔應該係兩個靠每晚 batch 連住嘅孤島。Datastream 可以喺幾秒至幾分鐘內將改動複製入 BigQuery，分析就係最新嘅。只係偶然要睇即時數據嘅話，BigQuery 可以就地查 Spanner、AlloyDB 或者 Cloud SQL，Spanner 嘅 Data Boost 仲唔會用到交易嘅容量。當模型或者 dashboard 計出 app 需要嘅嘢，例如風險分數或者推薦，BigQuery 可以寫返入 Spanner 或者 Bigtable，app 就可以毫秒級讀到。' },
+
+    { t: 'h', id: 'check', text: { zh: '選型練習', en: 'Selection practice' } },
+    { t: 'quiz', id: 'quiz:products/operational', title: { zh: '八個選型情境', en: 'Eight selection scenarios' }, questions: quiz },
+    { t: 'sources', items: [
+      src('Spanner pricing', 'https://cloud.google.com/spanner/pricing'),
+      src('AlloyDB pricing', 'https://cloud.google.com/alloydb/pricing'),
+      src('Cloud SQL pricing', 'https://cloud.google.com/sql/pricing'),
+      src('Bigtable pricing', 'https://cloud.google.com/bigtable/pricing'),
+      src('Firestore pricing', 'https://cloud.google.com/firestore/pricing'),
+      src('What’s new for Google Cloud databases at Next ’26', 'https://cloud.google.com/blog/products/databases/whats-new-for-google-cloud-databases-at-next26'),
+      src('Datastream overview', 'https://docs.cloud.google.com/datastream/docs/overview'),
+      src('Datastream pricing', 'https://cloud.google.com/datastream/pricing'),
+      src('Database Migration Service overview', 'https://docs.cloud.google.com/database-migration/docs/overview'),
+      src('BigQuery federated queries', 'https://docs.cloud.google.com/bigquery/docs/federated-queries-intro'),
+      src('BigQuery: Spanner external datasets', 'https://docs.cloud.google.com/bigquery/docs/spanner-external-datasets'),
+      src('BigQuery: Spanner federated queries (Data Boost)', 'https://docs.cloud.google.com/bigquery/docs/spanner-federated-queries'),
+      src('BigQuery: Cloud SQL federated queries', 'https://docs.cloud.google.com/bigquery/docs/cloud-sql-federated-queries'),
+      src('BigQuery: Bigtable external tables', 'https://docs.cloud.google.com/bigquery/docs/external-data-bigtable'),
+      src('BigQuery: export to Spanner (reverse ETL)', 'https://docs.cloud.google.com/bigquery/docs/export-to-spanner'),
+      src('BigQuery: export to Bigtable (reverse ETL)', 'https://docs.cloud.google.com/bigquery/docs/export-to-bigtable'),
+      src('BigQuery continuous queries', 'https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction'),
+      src('Partner Services Funds / Consumption Packs', 'https://cloud.google.com/blog/topics/partners/partner-consumption-packs-accelerate-journey-to-the-cloud'),
+    ] },
   ],
 };
