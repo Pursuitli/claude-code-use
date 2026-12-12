@@ -6,6 +6,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import { JD, MODULES, RESEARCH_DATE, chapterHref, chapterMeta } from '@/lib/gcp/curriculum';
 import { actions, tx, useStore } from '@/lib/gcp/store';
 import { ConfChip, Eyebrow, cx } from './ui';
+import { OfflineCard } from './Offline';
 
 const GOALS: { zh: string; en: string; href: string }[] = [
   { zh: '睇得明一幅企業 data architecture 圖', en: 'Read an enterprise data architecture diagram', href: '/gcp/architecture/simulator/' },
@@ -99,6 +100,7 @@ export function HomeView({ stats }: { stats: { concepts: number; products: numbe
           ))}
         </div>
       </header>
+      <OfflineCard />
 
       <section className="pt-9">
         <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-fg">{zh ? '先修地圖' : 'Prerequisite map'}</h2>

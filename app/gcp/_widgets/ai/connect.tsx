@@ -31,7 +31,7 @@ const SCN: Scn[] = [
     good: {
       tone: 'ok',
       steps: [
-        { to: 'dw', tone: 'ok', title: b('先問 context：邊 張 table、邊個定義先啱', 'Ask for context first: which table, which definition'),
+        { to: 'dw', tone: 'ok', title: b('先問 context：邊張 table、邊個定義先啱', 'Ask for context first: which table, which definition'),
           mech: b('Knowledge Catalog 嘅 context lookup（經 MCP server）', 'Knowledge Catalog context lookup (through its MCP server)'), ident: AGENT_ID,
           back: b('「renewal 收入」= 語意層入面已審核嘅 metric；來源係 certified 表 sales.renewals；「APAC」嘅地區定義喺 glossary。', '"Renewal revenue" = a reviewed metric in the semantic layer; source is the certified table sales.renewals; the "APAC" region definition is in the glossary.') },
         { to: 'dw', tone: 'ok', title: b('問數', 'Ask the numbers'),
@@ -48,12 +48,12 @@ const SCN: Scn[] = [
           back: b('只讀，冇寫入動作，所以唔使人手批准。', 'Read-only, no write action, so no human approval is needed.') },
       ],
       outcome: b('答案正確而且有根據：−12%，兩個分層，14 個風險客連原因同引用。', 'A correct, grounded answer: −12%, two segments, 14 at-risk accounts with reasons and citations.'),
-      lesson: b('Agent 每一步都有「正確答案」可以攞：有人定義過 metric、認證過 張 table、同步過 permission。', 'At every step there was a right answer to fetch: someone had defined the metric, certified the table and synced the permissions.'),
+      lesson: b('Agent 每一步都有「正確答案」可以攞：有人定義過 metric、認證過張 table、同步過 permission。', 'At every step there was a right answer to fetch: someone had defined the metric, certified the table and synced the permissions.'),
     },
     poor: {
       tone: 'bad',
       steps: [
-        { to: 'dw', tone: 'warn', title: b('冇 catalog，自己估邊 張 table', 'No catalog: guess the table'),
+        { to: 'dw', tone: 'warn', title: b('冇 catalog，自己估邊張 table', 'No catalog: guess the table'),
           mech: b('直接 SQL：列出 dataset 入面所有表', 'Direct SQL: list every table in the dataset'), ident: BROAD_SA,
           back: b('搵到 renewals_v2、renewals_final、rev_apac_copy 三張，冇描述、冇 owner、冇 lineage。', 'Finds renewals_v2, renewals_final and rev_apac_copy: no descriptions, no owner, no lineage.') },
         { to: 'dw', tone: 'bad', title: b('問數', 'Ask the numbers'),

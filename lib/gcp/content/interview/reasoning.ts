@@ -65,7 +65,7 @@ export const chapter: Chapter = {
     {
       t: 'p',
       body: {
-        zh: '職位描述列咗六項優先條件。每一題都可以對返其中一兩項。下面 張 table 講每一項嘅強訊號同弱訊號聽落係點，同埋弱嘅話應該返去邊一章。',
+        zh: '職位描述列咗六項優先條件。每一題都可以對返其中一兩項。下面張 table 講每一項嘅強訊號同弱訊號聽落係點，同埋弱嘅話應該返去邊一章。',
         en: `The job description lists six preferred qualifications. Every question maps to one or two of them. The table shows what a strong and a weak signal sound like for each, and which chapter to revisit if yours is weak.`,
       },
     },

@@ -101,8 +101,8 @@ function CostPanel({ sql }: { sql: string }) {
     pruned: { zh: '已裁剪', en: 'pruned', tone: 'ok' },
     'no-filter': { zh: '冇用到 filter', en: 'no filter on it', tone: 'warn' },
     'function-on-column': { zh: 'Partition 欄被 function 包住：裁剪失效', en: 'column wrapped in a function: no pruning', tone: 'warn' },
-    'not-partitioned': { zh: '呢 張 table 冇 partition', en: 'table not partitioned', tone: 'mute' },
-    'not-clustered': { zh: '呢 張 table 冇 clustering', en: 'table not clustered', tone: 'mute' },
+    'not-partitioned': { zh: '呢張 table 冇 partition', en: 'table not partitioned', tone: 'mute' },
+    'not-clustered': { zh: '呢張 table 冇 clustering', en: 'table not clustered', tone: 'mute' },
     off: { zh: '已熄', en: 'switched off', tone: 'mute' },
   };
   const Toggle = ({ on, set, label }: { on: boolean; set: (v: boolean) => void; label: string }) => (
@@ -117,7 +117,7 @@ function CostPanel({ sql }: { sql: string }) {
         <SimBadge>{zh ? '成本模擬 · 示意' : 'Cost simulation · illustrative'}</SimBadge>
       </div>
       <p className="mt-1 text-[12px] leading-[1.6] text-fg3">
-        {zh ? `本機表得幾千行；呢度假設同一 張 table 喺生產有幾十億行，再用 on-demand 牌價（US$${ON_DEMAND_USD_PER_TIB}/TiB，2026-12-12 查閱）估算。真實 BigQuery 用 dry run 會話你知確實數字。`
+        {zh ? `本機表得幾千行；呢度假設同一張 table 喺生產有幾十億行，再用 on-demand 牌價（US$${ON_DEMAND_USD_PER_TIB}/TiB，2026-12-12 查閱）估算。真實 BigQuery 用 dry run 會話你知確實數字。`
           : `The local tables hold a few thousand rows; this pretends the same tables hold billions in production and applies the on-demand list price (US$${ON_DEMAND_USD_PER_TIB}/TiB, checked 2026-12-12). Real BigQuery gives the exact figure with a dry run.`}
       </p>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">

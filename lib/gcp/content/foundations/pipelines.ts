@@ -30,13 +30,13 @@ export const chapter: Chapter = {
     { zh: '解釋點解雲倉令 ETL 變成 ELT，同埋幾時仍然應該先 transformation 後載入', en: 'Explain why cloud warehouses turned ETL into ELT, and when transforming before loading is still right' },
     { zh: '用「邊個決定會因為 data 新鮮啲而改變」嚟判斷 batch 定 streaming', en: 'Decide batch vs streaming by asking which decision changes when data is fresher' },
     { zh: '講得出 idempotency、backfill、event time、late data、exactly-once 嘅實際意思同限制', en: 'State what idempotency, backfill, event time, late data and exactly-once really mean, and their limits' },
-    { zh: '分清楚 orchestration （orchestration）同處理（processing）', en: 'Tell orchestration apart from processing' },
+    { zh: '分清楚 orchestration同處理（processing）', en: 'Tell orchestration apart from processing' },
   ],
   blocks: [
     {
       t: 'p',
       body: {
-        zh: '上一章講 data「放喺邊」。呢一章講 data「點樣去到嗰度，同埋點樣變得有用」。一條 data pipeline （pipeline）做嘅事可以用四個動詞講晒：**ingestion**（由源頭搬出嚟）、**storage**（落地）、**transformation**（整理成業務用得嘅形狀）、**orchestration**（確保以上每一步按次序、準時、失敗咗識處理）。\n\n你寫過 webhook handler、queue consumer 同 cron job，其實已經掂過晒呢四樣嘢嘅縮細版。呢一章係將佢哋放大到企業規模，睇吓有乜嘢會爆。',
+        zh: '上一章講 data「放喺邊」。呢一章講 data「點樣去到嗰度，同埋點樣變得有用」。一條 data pipeline做嘅事可以用四個動詞講晒：**ingestion**（由源頭搬出嚟）、**storage**（落地）、**transformation**（整理成業務用得嘅形狀）、**orchestration**（確保以上每一步按次序、準時、失敗咗識處理）。\n\n你寫過 webhook handler、queue consumer 同 cron job，其實已經掂過晒呢四樣嘢嘅縮細版。呢一章係將佢哋放大到企業規模，睇吓有乜嘢會爆。',
         en: 'The last chapter was about where data rests. This one is about how it gets there and becomes useful. Everything a data pipeline does fits in four verbs: **ingest** (get it out of the source), **store** (land it), **transform** (shape it into something the business can use) and **orchestrate** (make every step run in order, on time, and cope with failure).\n\nIf you have written a webhook handler, a queue consumer and a cron job, you have touched small versions of all four. This chapter scales them to enterprise size and looks at what breaks.',
       },
     },
@@ -124,11 +124,11 @@ export const chapter: Chapter = {
         },
         relates: [
           { label: 'Batch vs streaming', note: { zh: 'Ingestion 方法決定咗新鮮度嘅上限：每晚 file 做唔到 real-time dashboard。', en: 'The ingestion pattern caps freshness: nightly files cannot feed a real-time dashboard.' } },
-          { label: { zh: 'Replication （replication）', en: 'Replication' }, note: { zh: 'CDC 用嘅日誌同 database 自己做 replica 用嘅係同一份，下一章講。', en: 'CDC reads the same log the database uses to feed its own replicas; see the next chapter.' }, href: '/gcp/foundations/distributed/' },
+          { label: { zh: 'Replication', en: 'Replication' }, note: { zh: 'CDC 用嘅日誌同 database 自己做 replica 用嘅係同一份，下一章講。', en: 'CDC reads the same log the database uses to feed its own replicas; see the next chapter.' }, href: '/gcp/foundations/distributed/' },
           { label: { zh: 'Module 2', en: 'Module 2' }, note: { zh: '喺 Google Cloud：CDC 係 Datastream，event 匯流係 Pub/Sub，SaaS 拉取係 BigQuery Data Transfer Service。', en: 'On Google Cloud: CDC is Datastream, the event bus is Pub/Sub, SaaS pulls are the BigQuery Data Transfer Service.' }, href: '/gcp/products/pipelines/' },
         ],
         misconceptions: [
-          { wrong: { zh: '「CDC 即係定時 `SELECT * WHERE updated_at > 上次時間`。」', en: '“CDC just means polling `SELECT * WHERE updated_at > last_run`.”' }, right: { zh: '嗰個叫 query-based incremental 拉取。佢睇唔到 delete、兩次輪詢之間嘅中間狀態會漏、要靠每 張 table 都有可靠嘅 `updated_at`、而且每次都喺 production 上面行 query。Log-based CDC 四樣都冇呢啲問題。', en: 'That is query-based incremental extraction. It cannot see deletes, misses intermediate states between polls, relies on every table having a trustworthy `updated_at`, and runs queries on production each time. Log-based CDC has none of the four problems.' } },
+          { wrong: { zh: '「CDC 即係定時 `SELECT * WHERE updated_at > 上次時間`。」', en: '“CDC just means polling `SELECT * WHERE updated_at > last_run`.”' }, right: { zh: '嗰個叫 query-based incremental 拉取。佢睇唔到 delete、兩次輪詢之間嘅中間狀態會漏、要靠每張 table 都有可靠嘅 `updated_at`、而且每次都喺 production 上面行 query。Log-based CDC 四樣都冇呢啲問題。', en: 'That is query-based incremental extraction. It cannot see deletes, misses intermediate states between polls, relies on every table having a trustworthy `updated_at`, and runs queries on production each time. Log-based CDC has none of the four problems.' } },
           { wrong: { zh: '「CDC 對源頭 database 零風險。」', en: '“CDC carries zero risk for the source database.”' }, right: { zh: '負擔係細，但唔係零。經典事故：CDC consumer 停咗，Postgres 嘅 replication slot 會為佢一直保留未讀嘅 WAL，直到硬碟爆滿、production 停機。另外開 logical replication 要改 database 設定，通常要 DBA 同 security 團隊批准。', en: 'Light, not zero. The classic incident: the CDC consumer stops, the Postgres replication slot keeps retaining unread WAL for it, and the disk fills until production goes down. Enabling logical replication also means changing database settings, which usually needs DBA and security sign-off.' } },
           { wrong: { zh: '「ingestion 係一次性嘅接駁工作。」', en: '“Ingestion is a one-off connection job.”' }, right: { zh: '佢係長期運作責任：源頭 schema 會變、API 版本會棄用、憑證會過期、traffic 會升。Connector 嘅維護成本先係買 managed ingestion 工具嘅真正理由。', en: 'It is a standing operational duty: source schemas drift, API versions are retired, credentials expire, volumes grow. Connector maintenance is the real reason companies buy managed ingestion tools.' } },
         ],
@@ -431,7 +431,7 @@ export const chapter: Chapter = {
         },
         relates: [
           { label: 'ETL vs ELT', note: { zh: '呢度講嘅分層就係 ELT 入面個 T。', en: 'The layers described here are the T of ELT.' } },
-          { label: { zh: 'Semantic layer （semantic layer）', en: 'Semantic layer' }, note: { zh: 'Gold 之上再定義 metric （metric），等 BI 同 AI agent 用同一套計法。', en: 'Metrics defined on top of gold so that BI and AI agents use the same calculations.' }, href: '/gcp/foundations/governance/' },
+          { label: { zh: 'Semantic layer', en: 'Semantic layer' }, note: { zh: 'Gold 之上再定義 metric，等 BI 同 AI agent 用同一套計法。', en: 'Metrics defined on top of gold so that BI and AI agents use the same calculations.' }, href: '/gcp/foundations/governance/' },
           { label: { zh: 'Module 2', en: 'Module 2' }, note: { zh: 'Google Cloud 嘅 SQL transformation 工具係 Dataform（BigQuery 內建、免費，只計 BigQuery compute）；dbt 喺 BigQuery 上亦好普遍。', en: 'Google Cloud’s SQL transformation tool is Dataform (built into BigQuery and free; you pay only BigQuery compute); dbt is also common on BigQuery.' }, href: '/gcp/products/pipelines/' },
         ],
         misconceptions: [
@@ -472,7 +472,7 @@ export const chapter: Chapter = {
         en: 'Data orchestration',
         oneLine: { zh: '一個指揮系統：知道所有任務之間嘅依賴關係，按時間表同次序觸發佢哋，失敗就 retry、通知，並且留低每次執行嘅紀錄。佢自己唔處理 data。', en: 'A control system that knows the dependencies between tasks, triggers them on schedule and in order, retries and alerts on failure, and keeps a record of every run. It processes no data itself.' },
         plain: {
-          zh: '一條 pipeline 嘅步驟寫成一個 **DAG（directed acyclic graph，有向無環圖）**：每個節點係一個 task（「抽取訂單」「行 transformation」「更新 dashboard」），箭咀代表「呢個要等嗰個成功先行」。orchestration 器負責：\n\n- **scheduling**：每日 02:00、每個鐘、或者某個 file／表到咗就觸發。\n- **依賴**：upstream 成功先行 downstream；upstream 失敗，downstream 唔行。\n- **retry 同警報**：暫時性錯誤自動再試；試晒都唔得就通知人。\n- **紀錄**：每個 task 每次執行嘅狀態、時長、log；可以針對某一日重跑（backfill）。\n\n因為佢知道「邊個 task 讀乜、寫乜」，所以 **lineage（data lineage）** 係佢嘅副產品：呢個 dashboard 嘅數由邊幾 張 table、邊幾個 job 嚟。',
+          zh: '一條 pipeline 嘅步驟寫成一個 **DAG（directed acyclic graph，有向無環圖）**：每個節點係一個 task（「抽取訂單」「行 transformation」「更新 dashboard」），箭咀代表「呢個要等嗰個成功先行」。orchestration 器負責：\n\n- **scheduling**：每日 02:00、每個鐘、或者某個 file／表到咗就觸發。\n- **依賴**：upstream 成功先行 downstream；upstream 失敗，downstream 唔行。\n- **retry 同警報**：暫時性錯誤自動再試；試晒都唔得就通知人。\n- **紀錄**：每個 task 每次執行嘅狀態、時長、log；可以針對某一日重跑（backfill）。\n\n因為佢知道「邊個 task 讀乜、寫乜」，所以 **lineage（data lineage）** 係佢嘅副產品：呢個 dashboard 嘅數由邊幾張 table、邊幾個 job 嚟。',
           en: 'A pipeline’s steps are written as a **DAG (directed acyclic graph)**: each node is a task (“extract orders”, “run transforms”, “refresh dashboard”) and each arrow means “this waits for that to succeed”. The orchestrator handles:\n\n- **Scheduling**: daily at 02:00, hourly, or triggered when a file or table arrives.\n- **Dependencies**: downstream runs only after upstream succeeds; if upstream fails, downstream does not run.\n- **Retries and alerts**: transient errors are retried automatically; if retries are exhausted a human is notified.\n- **Records**: status, duration and logs for every run of every task, with the ability to re-run a specific day (backfill).\n\nBecause it knows which task reads and writes what, **lineage** is a by-product: which tables and jobs a dashboard number came from.',
         },
         analogy: {

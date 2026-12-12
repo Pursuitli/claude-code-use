@@ -35,7 +35,7 @@ export const bank: SimScenario = {
     { ...use('datastream'), id: 'ds', stage: 'ingest', sub: z('CDC：秒級 replication', 'CDC: replication in seconds'), share: 4,
       holds: z('Spanner 同 AlloyDB 每一行嘅 insert／update／delete，連同提交時間。', 'Every insert, update and delete from Spanner and AlloyDB, with its commit timestamp.'),
       why: z('唔可以喺支付 ledger 上面行分析 query；CDC 讀 log，對 transaction 系統幾乎冇負擔。', 'Analytical queries must not run on the payments ledger; CDC reads the log and puts almost no load on the transactional system.'),
-      si: { role: 'pipeline', note: z('幾百 張 table 嘅 stream 設定、backfill 同對數（源同目的行數一致）。', 'Configuring streams for hundreds of tables, backfills, and reconciliation (source and target row counts agree).') } },
+      si: { role: 'pipeline', note: z('幾百張 table 嘅 stream 設定、backfill 同對數（源同目的行數一致）。', 'Configuring streams for hundreds of tables, backfills, and reconciliation (source and target row counts agree).') } },
     { ...use('pubsub'), id: 'ps', stage: 'ingest', sub: z('卡 authorization event', 'Card authorisation events'), share: 2,
       holds: z('每次卡 authorization 一個 event：卡 token、merchant、金額、裝置、時間。', 'One event per card authorisation: card token, merchant, amount, device, time.'),
       why: z('風控要喺幾秒內見到 event，等唔到 CDC 落倉再查。', 'Fraud control needs the event within seconds and cannot wait for CDC to land in the warehouse.') },

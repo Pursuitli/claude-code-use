@@ -351,7 +351,7 @@ const dataform: Product = {
   category: { zh: '倉內 SQL transformation （ELT 嘅 T）', en: 'In-warehouse SQL transformation (the T of ELT)' },
   tagline: { zh: '將 BigQuery 入面嘅 SQL transformation 當軟件咁管：依賴圖、測試、Git、scheduling。本身免費。', en: 'Treat SQL transformations inside BigQuery like software: dependency graph, tests, Git, scheduling. The service itself is free.' },
   problem: {
-    zh: '原始 data 落咗 BigQuery 之後，要經過幾十至幾百步 SQL 先變成業務用得嘅表（清洗 → 整合 → metric）。冇工具嘅話，呢啲 SQL 散落喺 scheduled query 同個人筆記入面：冇人知邊 張 table 靠邊 張 table、改一句會整壞乜、data 有冇測試過。',
+    zh: '原始 data 落咗 BigQuery 之後，要經過幾十至幾百步 SQL 先變成業務用得嘅表（清洗 → 整合 → metric）。冇工具嘅話，呢啲 SQL 散落喺 scheduled query 同個人筆記入面：冇人知邊張 table 靠邊張 table、改一句會整壞乜、data 有冇測試過。',
     en: "Once raw data is in BigQuery it takes tens or hundreds of SQL steps to become tables the business can use (clean → conform → metrics). Without tooling that SQL lives in scheduled queries and personal notebooks: nobody knows which table depends on which, what a change will break, or whether the data was ever tested.",
   },
   before: {
@@ -359,7 +359,7 @@ const dataform: Product = {
     en: "[!conv] (1) ETL tools (Informatica, DataStage, SSIS) transforming outside the warehouse on separate servers and licences; (2) a pile of stored procedures plus cron or scheduled queries, using clock time to guess whether the previous step finished; (3) more recently, dbt.",
   },
   how: {
-    zh: '你用 **[[sqlx|SQLX]]** file 定義每一 張 table 或者 view：一段 `SELECT` 加少少設定。表之間用 `ref()` 引用，Dataform 就由呢啲引用砌出依賴圖（DAG），自動決定執行次序 [!fact]。\n\n- **Assertion**：寫成 SQL 嘅 data 測試（唯一、非空、自訂條件），失敗就停。\n- **Git**：接 GitHub、GitLab、Azure DevOps、Bitbucket，有分支同 code review。\n- **Workflow configuration**：scheduling 執行。\n\nDataform 只係「編譯同指揮」：所有 compute 都係 BigQuery 執行，data 唔會離開 BigQuery。BigQuery Studio 入面嘅 **BigQuery pipelines** 底層就係 Dataform [!fact]。',
+    zh: '你用 **[[sqlx|SQLX]]** file 定義每一張 table 或者 view：一段 `SELECT` 加少少設定。表之間用 `ref()` 引用，Dataform 就由呢啲引用砌出依賴圖（DAG），自動決定執行次序 [!fact]。\n\n- **Assertion**：寫成 SQL 嘅 data 測試（唯一、非空、自訂條件），失敗就停。\n- **Git**：接 GitHub、GitLab、Azure DevOps、Bitbucket，有分支同 code review。\n- **Workflow configuration**：scheduling 執行。\n\nDataform 只係「編譯同指揮」：所有 compute 都係 BigQuery 執行，data 唔會離開 BigQuery。BigQuery Studio 入面嘅 **BigQuery pipelines** 底層就係 Dataform [!fact]。',
     en: "You define each table or view in a **SQLX** file: a `SELECT` plus a little configuration. Tables reference each other with `ref()`, and from those references Dataform builds the dependency graph (DAG) and works out execution order [!fact].\n\n- **Assertions**: data tests written as SQL (unique, non-null, custom conditions) that stop the run on failure.\n- **Git**: GitHub, GitLab, Azure DevOps and Bitbucket, with branches and code review.\n- **Workflow configurations**: scheduled runs.\n\nDataform only compiles and conducts: all computation is executed by BigQuery and data never leaves it. **BigQuery pipelines** in BigQuery Studio are powered by Dataform underneath [!fact].",
   },
   where: {
@@ -398,7 +398,7 @@ const dataform: Product = {
   },
   pitch: {
     cfo: { zh: '冇 ETL 伺服器、冇 ETL 牌照；transformation 就喺你已經俾緊錢嘅 BigQuery 入面跑。', en: 'No ETL servers and no ETL licence; the transformations run inside the BigQuery you already pay for.' },
-    cto: { zh: '所有 transformation 邏輯都喺 Git，有 code review、有測試、有依賴圖，改一 張 table 之前知道會影響邊度。如果你哋已經用 dbt，唔使換。', en: 'All transformation logic lives in Git with code review, tests and a dependency graph, so you know what a change touches before you make it. If you already use dbt, there is no need to switch.' },
+    cto: { zh: '所有 transformation 邏輯都喺 Git，有 code review、有測試、有依賴圖，改一張 table 之前知道會影響邊度。如果你哋已經用 dbt，唔使換。', en: 'All transformation logic lives in Git with code review, tests and a dependency graph, so you know what a change touches before you make it. If you already use dbt, there is no need to switch.' },
     cdo: { zh: '每一個 metric 點計出嚟都有紀錄、有測試；data 出錯會喺去到 dashboard 之前被 assertion 擋住。', en: 'How every metric is calculated is recorded and tested, and bad data is stopped by an assertion before it reaches a dashboard.' },
   },
   interviewQs: [
@@ -608,7 +608,7 @@ export const chapter: Chapter = {
           { head: { zh: 'Batch load job', en: 'Batch load jobs' }, cells: [
             { zh: '由 Cloud Storage 載入 Avro／CSV／JSON／ORC／Parquet，用共享 slot 池係免費 [!fact]。', en: 'Loads Avro, CSV, JSON, ORC and Parquet from Cloud Storage, free on the shared slot pool [!fact].' },
             { zh: 'Dataflow／Spark batch', en: 'Dataflow or Spark batch' },
-            { zh: 'File 要先解析或清洗先入得倉。每 張 table 每日上限 1,500 個 load job [!fact]。', en: 'Files need parsing or cleaning before they can load. Limit of 1,500 load jobs per table per day [!fact].' },
+            { zh: 'File 要先解析或清洗先入得倉。每張 table 每日上限 1,500 個 load job [!fact]。', en: 'Files need parsing or cleaning before they can load. Limit of 1,500 load jobs per table per day [!fact].' },
           ] },
         ],
         caption: { zh: '商業含義：對 Google 嚟講，消費由獨立產品轉移到 BigQuery 嘅 slot 同 storage，總額未必少咗；對 SI 嚟講，項目由「砌基建」轉向「建模、governance 同 AI 用例」[!assume]。', en: 'Commercial reading: for Google, consumption shifts from separate products to BigQuery slots and storage without necessarily shrinking; for an SI, projects shift from building plumbing to modelling, governance and AI use cases [!assume].' },

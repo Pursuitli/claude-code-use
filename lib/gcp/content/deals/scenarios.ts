@@ -119,7 +119,7 @@ export const chapter: Chapter = {
           ] },
           { head: { zh: '只限 Iceberg 表', en: 'Iceberg tables only' }, cells: [
             { zh: 'Federation 讀嘅係 Iceberg 表（V2 GA、V3 Preview）[!fact]；Snowflake 原生 format 嘅表點處理，要對住文件確認 [!assume]', en: 'Federation reads Iceberg tables (V2 GA, V3 Preview) [!fact]; how tables in Snowflake’s native format are handled must be confirmed against the docs [!assume]' },
-            { zh: 'Discovery 要問：agent 需要嘅表而家係咪 Iceberg？如果唔係，CDO 肯唔肯將嗰幾 張 table 轉做 Iceberg？', en: 'Ask in discovery: are the tables the agents need Iceberg today? If not, will the CDO convert those few tables?' },
+            { zh: 'Discovery 要問：agent 需要嘅表而家係咪 Iceberg？如果唔係，CDO 肯唔肯將嗰幾張 table 轉做 Iceberg？', en: 'Ask in discovery: are the tables the agents need Iceberg today? If not, will the CDO convert those few tables?' },
           ] },
           { head: { zh: 'Cross-cloud network', en: 'Cross-cloud network' }, cells: [
             { zh: 'Cross-cloud caching GA [!fact]；文件記載嘅定額收費 Partner Cross-Cloud Interconnect 係對 **AWS** [!fact]', en: 'Cross-cloud caching is GA [!fact]; the documented flat-rate Partner Cross-Cloud Interconnect is for **AWS** [!fact]' },
@@ -243,8 +243,8 @@ All illustrative numbers [!illus]` }] },
             prompt: { zh: `Discovery 發現：agent 需要嘅六張 Snowflake 表，只有兩張係 Iceberg format。你點處理？`, en: `Discovery reveals that of the six Snowflake tables the agents need, only two are in Iceberg format. What do you do?` },
             options: [
               { label: { zh: '照講「zero-copy 讀 Snowflake」，細節遲啲先算', en: 'Keep saying "zero-copy access to Snowflake" and sort out details later' }, score: 0, feedback: { zh: `CDO 一定會喺技術評審發現。到時你失去嘅唔止呢一點，係成個方案嘅可信度。`, en: `The CDO will find out in technical review. What you lose then is not this one point but the credibility of the whole proposal.` } },
-              { label: { zh: '同 CDO 講清楚限制，一齊揀：將其餘四 張 table 轉 Iceberg、用 connector 讀、或者 pilot 只用嗰兩張', en: 'Tell the CDO the limitation plainly and choose together: convert the other four to Iceberg, read them through a connector, or scope the pilot to the two' }, score: 2, feedback: { zh: `講出限制會增加信任，而且將 CDO 由評審人變成共同設計者。Pilot 範圍收窄到兩 張 table 通常係最快嘅路。`, en: `Naming the limitation builds trust and turns the CDO from judge into co-designer. Narrowing the pilot to the two tables is usually the fastest route.` } },
-              { label: { zh: '建議將六 張 table replication 去 BigQuery', en: 'Propose copying all six tables into BigQuery' }, score: 1, feedback: { zh: `技術上最簡單，但你啱啱放棄咗自己嘅差異化（data 唔使搬），仲製造咗一個 CDO 要管嘅第二份 data。只可以做後備方案。`, en: `Technically simplest, but you have just given up your differentiator (data does not move) and created a second copy the CDO must govern. Keep it as a fallback only.` } },
+              { label: { zh: '同 CDO 講清楚限制，一齊揀：將其餘四張 table 轉 Iceberg、用 connector 讀、或者 pilot 只用嗰兩張', en: 'Tell the CDO the limitation plainly and choose together: convert the other four to Iceberg, read them through a connector, or scope the pilot to the two' }, score: 2, feedback: { zh: `講出限制會增加信任，而且將 CDO 由評審人變成共同設計者。Pilot 範圍收窄到兩張 table 通常係最快嘅路。`, en: `Naming the limitation builds trust and turns the CDO from judge into co-designer. Narrowing the pilot to the two tables is usually the fastest route.` } },
+              { label: { zh: '建議將六張 table replication 去 BigQuery', en: 'Propose copying all six tables into BigQuery' }, score: 1, feedback: { zh: `技術上最簡單，但你啱啱放棄咗自己嘅差異化（data 唔使搬），仲製造咗一個 CDO 要管嘅第二份 data。只可以做後備方案。`, en: `Technically simplest, but you have just given up your differentiator (data does not move) and created a second copy the CDO must govern. Keep it as a fallback only.` } },
             ],
           },
           {

@@ -254,7 +254,7 @@ export const chapter: Chapter = {
     {
       t: 'callout',
       kind: 'conv',
-      title: { zh: '由呢 張 table 讀出嚟嘅三件事', en: 'Three things this table tells you' },
+      title: { zh: '由呢張 table 讀出嚟嘅三件事', en: 'Three things this table tells you' },
       body: {
         zh: '- **Google 嘅收入大部分喺顧客走咗之後先發生。** 同步路徑得 Spanner 同 Cloud Run；其餘八步全部係 data 同 AI platform。\n- **AI 嗰一步 token 收入唔大，但佢令下面每一層多咗 usage**：更多 query、更新鮮嘅 data、更多 feature。所以評估 AI 用例嘅消費，要連埋佢帶動嘅 data platform 消費一齊計 [!assume]。\n- **SI 最大嘅工時喺中間（pipeline 同 data model），最高風險喺最左（ledger migration），最容易展示喺最右（dashboard 同 agent）。** 一個好嘅 partner 計劃會用右邊嘅可見成果去支持中間嘅基礎工作。',
         en: '- **Most of Google\'s revenue occurs after the shopper has left.** The synchronous path is only Spanner and Cloud Run; the other eight steps are all data and AI platform.\n- **The AI step earns little in tokens but raises usage in every layer beneath it**: more queries, fresher data, more features. So when sizing an AI use case, count the data platform consumption it pulls through as well [!assume].\n- **The SI\'s largest block of hours is in the middle (pipelines and data modelling), the highest risk is at the far left (ledger migration) and the easiest thing to show is at the far right (dashboards and the agent).** A good partner plan uses the visible results on the right to sustain the foundation work in the middle.',

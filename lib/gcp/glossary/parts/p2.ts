@@ -66,7 +66,7 @@ export const terms: GlossaryTerm[] = [
     '一種 NoSQL model：每行由 row key 識別，可以有大量而且每行唔同嘅欄，冇值嘅欄唔佔位。Bigtable、HBase、Cassandra 屬於呢類。',
     'A NoSQL model in which each row is identified by a row key and can hold many columns that differ row to row, with empty columns taking no space. Bigtable, HBase and Cassandra are examples.'),
   t('row-key', 'Row key', '行鍵（row key）',
-    'Bigtable 每一行嘅唯一識別，亦係成 張 table 唯一嘅 index；行按 row key 字典序 storage。Row key 點設計，決定咗邊啲 query 快、邊啲要全表 scan。',
+    'Bigtable 每一行嘅唯一識別，亦係成張 table 唯一嘅 index；行按 row key 字典序 storage。Row key 點設計，決定咗邊啲 query 快、邊啲要全表 scan。',
     'The unique identifier of each Bigtable row and the table’s only index; rows are stored in lexicographic row-key order. Its design decides which queries are fast and which become full scans.'),
   t('tablet', 'Tablet', 'Tablet',
     'Bigtable 入面一段連續嘅 row 範圍，係負載平衡嘅單位。Node 只持有 tablet 嘅 metric，data 本身喺 Colossus。',

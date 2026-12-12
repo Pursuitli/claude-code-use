@@ -413,7 +413,7 @@ const QUESTIONS: { q: B; fit: Record<Form, { f: Fit; why: B }> }[] = [
     semi: { f: 'warn', why: { zh: '做到，但要先由 JSON 抽 amount 同 category 出嚟，仲要處理有啲 event 冇呢個欄或者類型唔同。', en: 'Possible, but amount and category must first be extracted from the JSON, handling events where the field is missing or typed differently.' } },
     unstructured: { f: 'bad', why: { zh: '要對每張收據做 OCR 再抽金額，貴、慢、會錯。唔好用呢個做帳。', en: 'Each receipt would need OCR and extraction: expensive, slow and error-prone. Never keep the books this way.' } } } },
   { q: { zh: '用手機錢包、裝置風險分數高嘅 transaction 有幾多？', en: 'How many wallet payments had a high device-risk score?' }, fit: {
-    structured: { f: 'bad', why: { zh: '呢 張 table 冇 device 欄。要加就要改 schema、改寫入程式、補返舊 data。', en: 'The table has no device columns. Adding them means a schema change, a change to the writer and a backfill.' } },
+    structured: { f: 'bad', why: { zh: '呢張 table 冇 device 欄。要加就要改 schema、改寫入程式、補返舊 data。', en: 'The table has no device columns. Adding them means a schema change, a change to the writer and a backfill.' } },
     semi: { f: 'ok', why: { zh: 'wallet.device_score 係 event 入面嘅巢狀欄；App team 幾時加都得，唔使問 database team。', en: 'wallet.device_score is a nested field in the event; the app team could add it at any time without asking the database team.' } },
     unstructured: { f: 'bad', why: { zh: '收據同錄音入面冇呢樣資料。', en: 'The receipt and the call recording do not contain it.' } } } },
   { q: { zh: '客人點解要爭議呢筆 transaction？', en: 'Why is the customer disputing this payment?' }, fit: {

@@ -73,11 +73,11 @@ WHERE txn_date BETWEEN DATE '2026-04-01' AND DATE '2026-06-30';
 -- finance: 13,346.24   sales: 12,869.00   (the gap is fees on refunded transactions)`, caption: { zh: '[!illus] 喺本地 data，財務嘅數字高 3.7%，因為佢計埋已退款 transaction 收過嘅手續費，sales 就唔計。兩個都講得通，兩條 SQL 都冇 bug。問題唔係邊個啱，而係公司有冇決定過。去 [SQL 實驗室](/gcp/bigquery/playground/) 自己行一次。', en: '[!illus] On the local data, finance\'s number is 3.7% higher because it includes fees collected on transactions later refunded and sales\' does not. Both are defensible and neither SQL has a bug. The problem is not who is right but whether the company ever decided. Run it yourself in the [SQL playground](/gcp/bigquery/playground/).' } },
     { t: 'concept', c: {
       id: 'bq-semantic-layer',
-      title: { zh: 'Semantic layer（semantic layer）', en: 'Semantic layer' },
+      title: { zh: 'Semantic layer', en: 'Semantic layer' },
       en: 'Semantic layer (governed metric definitions)',
       oneLine: { zh: 'Semantic layer 係一份有版本管理嘅「字典」：寫明每個業務 metric 點樣由表同欄計出嚟，等所有圖表、報告同 AI agent 用同一個定義。', en: 'A semantic layer is a version-controlled dictionary that states how each business metric is computed from tables and columns, so every chart, report and AI agent uses the same definition.' },
       plain: {
-        zh: '冇 semantic layer：每個 analyst 喺自己嘅 query 入面寫 `SUM(fee_usd)`，有人加 `WHERE status = \'approved\'`，有人唔加。一百張 report，就有一百個「收入」嘅實作。\n\n有 semantic layer：「fee revenue」定義一次（邊 張 table、邊個欄、邊啲 filter、點樣 join）。user 喺 BI 工具揀「fee revenue by country」，工具按定義**生成** SQL。user 唔寫 SQL，所以冇機會寫出第二個定義。\n\nGoogle 嘅 [[semantic-layer|semantic layer]] 係 Looker 嘅 [[lookml|LookML]]。',
+        zh: '冇 semantic layer：每個 analyst 喺自己嘅 query 入面寫 `SUM(fee_usd)`，有人加 `WHERE status = \'approved\'`，有人唔加。一百張 report，就有一百個「收入」嘅實作。\n\n有 semantic layer：「fee revenue」定義一次（邊張 table、邊個欄、邊啲 filter、點樣 join）。user 喺 BI 工具揀「fee revenue by country」，工具按定義**生成** SQL。user 唔寫 SQL，所以冇機會寫出第二個定義。\n\nGoogle 嘅 [[semantic-layer|semantic layer]] 係 Looker 嘅 [[lookml|LookML]]。',
         en: 'Without a semantic layer, each analyst writes `SUM(fee_usd)` in their own query; some add `WHERE status = \'approved\'` and some do not. A hundred reports means a hundred implementations of "revenue".\n\nWith one, "fee revenue" is defined once (which table, which column, which filters, how to join). A user picks "fee revenue by country" in the BI tool and the tool **generates** the SQL from the definition. Users write no SQL, so they cannot write a second definition.\n\nGoogle\'s [[semantic-layer|semantic layer]] is Looker\'s [[lookml|LookML]].',
       },
       analogy: {
@@ -113,7 +113,7 @@ WHERE txn_date BETWEEN DATE '2026-04-01' AND DATE '2026-06-30';
       ],
       misconceptions: [
         { wrong: { zh: 'Semantic layer 係 BI 工具嘅一個功能，買咗就有。', en: 'A semantic layer is a BI-tool feature you get by buying the tool.' }, right: { zh: '工具只係容器。內容（每個 metric 點定義、邊個部門話事）要人傾出嚟。大部分 semantic layer 項目失敗係因為冇人有權決定「收入」點計，唔係因為工具。', en: 'The tool is only the container. The content (how each metric is defined, which department decides) has to be negotiated by people. Most semantic-layer projects fail because nobody has the authority to settle how "revenue" is computed, not because of the tool.' } },
-        { wrong: { zh: '有咗 data warehouse 入面嘅乾淨表，就唔使 semantic layer。', en: 'With clean tables in the warehouse you do not need a semantic layer.' }, right: { zh: '乾淨表解決「data 啱唔啱」；semantic layer 解決「計法一唔一致」。上面個例子 張 table 完全乾淨，兩個數字照樣唔同。', en: 'Clean tables solve "is the data right"; a semantic layer solves "is the calculation consistent". In the example above the table is perfectly clean and the two numbers still differ.' } },
+        { wrong: { zh: '有咗 data warehouse 入面嘅乾淨表，就唔使 semantic layer。', en: 'With clean tables in the warehouse you do not need a semantic layer.' }, right: { zh: '乾淨表解決「data 啱唔啱」；semantic layer 解決「計法一唔一致」。上面個例子張 table 完全乾淨，兩個數字照樣唔同。', en: 'Clean tables solve "is the data right"; a semantic layer solves "is the calculation consistent". In the example above the table is perfectly clean and the two numbers still differ.' } },
         { wrong: { zh: 'LLM 夠叻，可以自己由 schema 估到 metric 定義。', en: 'An LLM is smart enough to infer metric definitions from the schema.' }, right: { zh: 'Schema 冇寫「收入包唔包退款」。LLM 會揀一個睇落合理嘅寫法，而且每次可能唔同。metric 定義係公司嘅決定，唔係可以 inference 出嚟嘅事實。', en: 'The schema does not say whether revenue includes refunds. An LLM will choose something plausible, and possibly something different each time. A metric definition is a company decision, not a fact that can be inferred.' } },
       ],
       levels: {
@@ -161,7 +161,7 @@ view: merchant_txns {
       en: 'Dashboard query load',
       oneLine: { zh: 'BI 工具自己冇 data：每一格係一條 SQL，每個睇嘅人、每次改 filter、每次重新整理，都係再向 BigQuery 發一批 query。', en: 'A BI tool holds no data: each tile is one SQL statement, and every viewer, every filter change and every refresh sends BigQuery another batch of queries.' },
       plain: {
-        zh: '上面個 dashboard 有 8 格，所以每次載入發 8 條 query。放大去真實情況：一個 12 格嘅 dashboard，500 人每朝開一次，每人改 3 次 filter，就係 12 × 500 × 4 = 24,000 條 query，每朝。[!illus]\n\n呢啲 query 點收費，視乎你用邊種 pricing：on-demand 按每條 query scan 嘅 bytes；reservation 就係食你買咗嘅 slot，同其他工作搶。所以 dashboard 設計（幾多格、掃幾大 張 table、有冇 cache）直接係成本設計。',
+        zh: '上面個 dashboard 有 8 格，所以每次載入發 8 條 query。放大去真實情況：一個 12 格嘅 dashboard，500 人每朝開一次，每人改 3 次 filter，就係 12 × 500 × 4 = 24,000 條 query，每朝。[!illus]\n\n呢啲 query 點收費，視乎你用邊種 pricing：on-demand 按每條 query scan 嘅 bytes；reservation 就係食你買咗嘅 slot，同其他工作搶。所以 dashboard 設計（幾多格、掃幾大張 table、有冇 cache）直接係成本設計。',
         en: 'The dashboard above has 8 tiles, so each load issues 8 queries. Scale it up: a 12-tile dashboard, opened by 500 people each morning, each changing a filter 3 times, is 12 × 500 × 4 = 24,000 queries, every morning. [!illus]\n\nHow they are billed depends on your pricing model: on-demand charges the bytes each query scans; a reservation consumes the slots you bought, competing with other work. Dashboard design (how many tiles, how big a table they scan, whether anything is cached) is therefore cost design.',
       },
       analogy: {
@@ -169,7 +169,7 @@ view: merchant_txns {
         en: 'It is like a restaurant\'s ordering app: the app looks great, but every tap sends a ticket to the kitchen. The kitchen (BigQuery) is where the cost is. A badly designed app (each dish a separate ticket, everything cooked from scratch) swamps the kitchen.\n\nWhere the analogy breaks: BigQuery\'s kitchen can add stoves instantly (autoscaling slots), so it usually does not fall over; it quietly gets expensive.',
       },
       bridge: {
-        zh: '同你起 LLM app 時計 token 成本一樣：成本 = 每次 request 嘅量 × request 次數 × user 數，而 cache 係最大嘅槓桿。Dashboard 嘅「prompt caching」就係下面 張 table 嗰四個機制。',
+        zh: '同你起 LLM app 時計 token 成本一樣：成本 = 每次 request 嘅量 × request 次數 × user 數，而 cache 係最大嘅槓桿。Dashboard 嘅「prompt caching」就係下面張 table 嗰四個機制。',
         en: 'It is the same sum as token cost in an LLM app: cost = size per request × requests × users, and caching is the biggest lever. A dashboard\'s equivalent of prompt caching is the four mechanisms in the table below.',
       },
       flow: {
@@ -254,7 +254,7 @@ view: merchant_txns {
 
     { t: 'h', id: 'conversational', text: { zh: '4. 對話式分析：點解 AI 更加需要 semantic layer', en: '4. Conversational analytics: why AI needs the semantic layer even more' } },
     { t: 'callout', kind: 'bridge', body: {
-      zh: '你做過 text-to-SQL 就知：LLM 寫 SQL 嘅語法好少錯，錯嘅係**意思**。問「上季收入幾多」，佢要估：邊 張 table？包唔包退款？季度係財政年度定曆年？每一個估錯都會出一個睇落完全合理嘅錯數字，而且冇人會發現。\n\nGoogle 嘅兩條路其實係同一個答案：\n\n- **Looker 嘅 Conversational Analytics**：問題經 LookML 解析，join、metric 同 permission 全部由 model 嚟，LLM 只係揀「邊個 metric、邊個維度」。一個 data agent 最多跨 5 個 Explore。[!fact]\n- **BigQuery 嘅 data agent**：冇 LookML，所以要你提供替代品：表同欄嘅描述、指示、**verified queries**（前稱 golden queries）同詞彙表。文件自己都講明：唔經 agent 直接對表傾偈「可能冇咁準」。[!fact]\n\n即係話：對話式分析項目嘅工作量，大部分唔係 AI，而係將 metric 定義寫清楚。呢個亦係點解第 2 節嗰個「收入」爭拗要先解決。',
+      zh: '你做過 text-to-SQL 就知：LLM 寫 SQL 嘅語法好少錯，錯嘅係**意思**。問「上季收入幾多」，佢要估：邊張 table？包唔包退款？季度係財政年度定曆年？每一個估錯都會出一個睇落完全合理嘅錯數字，而且冇人會發現。\n\nGoogle 嘅兩條路其實係同一個答案：\n\n- **Looker 嘅 Conversational Analytics**：問題經 LookML 解析，join、metric 同 permission 全部由 model 嚟，LLM 只係揀「邊個 metric、邊個維度」。一個 data agent 最多跨 5 個 Explore。[!fact]\n- **BigQuery 嘅 data agent**：冇 LookML，所以要你提供替代品：表同欄嘅描述、指示、**verified queries**（前稱 golden queries）同詞彙表。文件自己都講明：唔經 agent 直接對表傾偈「可能冇咁準」。[!fact]\n\n即係話：對話式分析項目嘅工作量，大部分唔係 AI，而係將 metric 定義寫清楚。呢個亦係點解第 2 節嗰個「收入」爭拗要先解決。',
       en: 'Anyone who has built text-to-SQL knows: an LLM rarely gets SQL syntax wrong; it gets the **meaning** wrong. Asked "what was revenue last quarter", it must guess: which table? including refunds? fiscal or calendar quarter? Each wrong guess yields a perfectly plausible wrong number that nobody notices.\n\nGoogle\'s two routes are the same answer:\n\n- **Conversational Analytics in Looker**: questions resolve through LookML, so joins, metrics and permissions come from the model and the LLM only picks a metric and a dimension. A data agent spans up to 5 Explores. [!fact]\n- **Data agents in BigQuery**: there is no LookML, so you supply the substitute: table and column descriptions, instructions, **verified queries** (formerly golden queries) and glossary terms. The docs themselves say that chatting directly with tables, without an agent, "can be less accurate". [!fact]\n\nSo most of the work in a conversational-analytics project is not AI; it is writing the metric definitions down. That is also why the "revenue" argument in section 2 has to be settled first.',
     } },
     { t: 'cards', cols: 2, items: [

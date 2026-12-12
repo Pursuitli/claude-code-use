@@ -63,7 +63,7 @@ export const terms: GlossaryTerm[] = [
     zh: '將大量細 data file 同 delete file 重寫成少量大 file 嘅維護工作，令 query 保持快、metadata 保持細。',
     en: 'The maintenance job that rewrites many small data and delete files into fewer large ones, keeping queries fast and metadata small.' } },
   { id: 'table-catalog', en: 'Table catalog', zh: '表目錄（catalog）', mod: 'foundations', see: ST, def: {
-    zh: '記住每 張 table 現行 metadata 位置嘅服務，並提供原子切換；通常亦係 permission 控制點。Iceberg 定義咗一套 REST catalog API。',
+    zh: '記住每張 table 現行 metadata 位置嘅服務，並提供原子切換；通常亦係 permission 控制點。Iceberg 定義咗一套 REST catalog API。',
     en: 'The service that records each table’s current metadata location and provides the atomic swap; usually also the access-control point. Iceberg defines a REST catalog API.' } },
   { id: 'separation-of-storage-and-compute', en: 'Separation of storage and compute', zh: '儲存與運算分離', mod: 'foundations', see: ST, def: {
     zh: 'Data 放喺共用 storage，compute 係可以獨立擴縮甚至熄晒嘅無狀態節點；兩樣分開 billing。節省主要嚟自唔使為閒置 compute 俾錢。',
@@ -150,7 +150,7 @@ export const cards: Flashcard[] = [
     back: { zh: '負載接近 24×7 而且穩定嘅時候：節省嚟自閒置時間，冇閒置就只係俾咗彈性嘅溢價。呢類負載應該買 reservation／承諾 capacity。', en: 'When load is steady and near 24×7: the saving is idle time, and with none you only pay the elasticity premium. Such workloads should buy reserved or committed capacity.' } },
   { id: 'f2-cdc-vs-poll', mod: 'foundations',
     front: { zh: 'Log-based CDC 比定時 `WHERE updated_at > …` 輪詢好喺邊四點？', en: 'Name four ways log-based CDC beats polling with `WHERE updated_at > …`.' },
-    back: { zh: '捉到 delete；捉到兩次輪詢之間嘅中間狀態；唔靠每 張 table 有可靠嘅 updated_at；唔使喺 production 上面行 query。', en: 'It captures deletes; it captures intermediate states between polls; it does not rely on a trustworthy updated_at on every table; it runs no queries on production.' } },
+    back: { zh: '捉到 delete；捉到兩次輪詢之間嘅中間狀態；唔靠每張 table 有可靠嘅 updated_at；唔使喺 production 上面行 query。', en: 'It captures deletes; it captures intermediate states between polls; it does not rely on a trustworthy updated_at on every table; it runs no queries on production.' } },
   { id: 'f2-exactly-once', mod: 'foundations',
     front: { zh: '「Exactly-once」實際保證乜，唔保證乜？', en: 'What does “exactly-once” actually guarantee, and what does it not?' },
     back: { zh: '保證：結果只提交一次（event 本身可能被處理多次）。唔保證：外部副作用（email、扣款）唔重複；亦唔保證完整，遲過容許範圍嘅 data 會被丟棄。', en: 'Guarantees: results are committed once (the event itself may be processed several times). Does not guarantee: that external side effects (emails, charges) are not repeated, or completeness, since data later than the allowed bound is dropped.' } },

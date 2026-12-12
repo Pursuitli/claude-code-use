@@ -40,7 +40,7 @@ export const terms: GlossaryTerm[] = [
     zh: '喺現有表上面定義節點同邊，用圖 query （GQL）問關係問題，唔使另起圖 database。2026-08-31 GA；2027-04-26 起只限 Enterprise／Enterprise Plus。',
     en: 'Defines nodes and edges over existing tables and answers relationship questions in graph query language (GQL) without a separate graph database. GA 2026-08-31; Enterprise / Enterprise Plus only from 2027-04-26.' } },
   { id: 'row-level-security', en: 'Row-level security', zh: 'Row-level security（行級權限）', mod: 'bigquery', see: L, def: {
-    zh: '用 row access policy 令唔同 identity 喺同一 張 table 見到唔同嘅行。表一有 policy，唔喺任何名單嘅人見到 0 行而唔係報錯。',
+    zh: '用 row access policy 令唔同 identity 喺同一張 table 見到唔同嘅行。表一有 policy，唔喺任何名單嘅人見到 0 行而唔係報錯。',
     en: 'Using row access policies so different identities see different rows of the same table. Once a table has a policy, anyone on no grantee list sees 0 rows rather than an error.' } },
   { id: 'column-level-security', en: 'Column-level security', zh: 'Column-level security（欄級權限）', mod: 'bigquery', see: L, def: {
     zh: '將欄貼上 policy tag，只有喺個 tag 有 Fine-Grained Reader 角色嘅人先讀到；其他人 `SELECT *` 會報錯並列出唔准讀嘅欄。',

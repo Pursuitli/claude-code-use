@@ -268,7 +268,7 @@ const TYPES: Record<TT, TypeInfo> = {
     meta: { zh: 'BigQuery 管理，並輸出 Iceberg V2 metadata 俾其他 engine 讀。', en: 'Managed by BigQuery, which publishes Iceberg V2 metadata for other engines to read.' },
     engines: [
       { name: 'BigQuery', r: 'yes', w: 'yes', note: { zh: 'DML、streaming 寫入、自動 compaction', en: 'DML, streaming writes, automatic compaction' } },
-      { name: 'Spark / Flink / Trino', r: 'yes', w: 'no', note: { zh: '可以讀；寫入只可以經 BigQuery，喺外面改 file 會整壞 張 table', en: 'Read-only; all writes must go through BigQuery, and changing files outside it can break the table' } },
+      { name: 'Spark / Flink / Trino', r: 'yes', w: 'no', note: { zh: '可以讀；寫入只可以經 BigQuery，喺外面改 file 會整壞張 table', en: 'Read-only; all writes must go through BigQuery, and changing files outside it can break the table' } },
     ],
     best: { zh: '想要 BigQuery 嘅操作體驗，但 data 要以 open format 留喺自己 bucket。', en: 'You want the BigQuery operating experience but need the data in an open format in your own bucket.' },
   },
@@ -283,7 +283,7 @@ const TYPES: Record<TT, TypeInfo> = {
     best: { zh: '多 engine 團隊（Spark 做工程、BigQuery 做分析），一份 data、一個 catalog。', en: 'Multi-engine teams (Spark for engineering, BigQuery for analytics) on one copy of data and one catalog.' },
   },
   external: {
-    name: { zh: 'External table（external table）', en: 'External table' },
+    name: { zh: 'External table', en: 'External table' },
     bytes: { zh: '原地不動：Cloud Storage 嘅 CSV / JSON / Parquet / ORC / Avro（亦可以係 Bigtable、Google Drive；經 Omni 可以係 S3 / Azure）。', en: 'Left where they are: CSV / JSON / Parquet / ORC / Avro in Cloud Storage (also Bigtable, Google Drive; S3 / Azure through Omni).' },
     meta: { zh: 'BigQuery 只存一個「指去 file 嘅 schema 定義」。file 由邊個寫、幾時變，BigQuery 唔控制。', en: 'BigQuery stores only a schema definition that points at the files. It does not control who writes them or when they change.' },
     engines: [
@@ -295,7 +295,7 @@ const TYPES: Record<TT, TypeInfo> = {
 };
 
 const FEATS: { f: { zh: string; en: string }; v: Record<TT, [Lvl, { zh: string; en: string }?]> }[] = [
-  { f: { zh: '由 BigQuery 做 DML（UPDATE / MERGE）', en: 'DML from BigQuery (UPDATE / MERGE)' }, v: { native: ['yes'], managed: ['part', { zh: '每 張 table 同一時間一條改動 DML，其餘排隊', en: 'one mutating DML per table at a time; others queue' }], rest: ['part', { zh: 'Preview', en: 'Preview' }], external: ['no', { zh: '唯讀', en: 'read-only' }] } },
+  { f: { zh: '由 BigQuery 做 DML（UPDATE / MERGE）', en: 'DML from BigQuery (UPDATE / MERGE)' }, v: { native: ['yes'], managed: ['part', { zh: '每張 table 同一時間一條改動 DML，其餘排隊', en: 'one mutating DML per table at a time; others queue' }], rest: ['part', { zh: 'Preview', en: 'Preview' }], external: ['no', { zh: '唯讀', en: 'read-only' }] } },
   { f: { zh: 'Streaming 寫入', en: 'Streaming ingestion' }, v: { native: ['yes'], managed: ['yes', { zh: 'Iceberg metadata 可能遲最多約 90 分鐘先反映', en: 'Iceberg metadata may lag streamed data by up to ~90 min' }], rest: ['part', { zh: '由 open source engine 寫；Storage Write API 屬 Preview', en: 'via open engines; Storage Write API is Preview' }], external: ['no'] } },
   { f: { zh: 'Partition 同 clustering', en: 'Partitioning and clustering' }, v: { native: ['yes'], managed: ['part', { zh: 'Partition 只限日期時間類欄', en: 'partition columns must be date / time types' }], rest: ['yes', { zh: 'Iceberg 自己嘅 partition', en: 'Iceberg\'s own partitioning' }], external: ['part', { zh: '唔支援 clustering；partition 有限制', en: 'no clustering; limited partitioning' }] } },
   { f: { zh: 'Time travel', en: 'Time travel' }, v: { native: ['yes'], managed: ['yes'], rest: ['yes', { zh: 'Iceberg snapshot', en: 'Iceberg snapshots' }], external: ['no'] } },
@@ -420,7 +420,7 @@ FROM ML.EVALUATE(
   {
     key: 'predict', fn: 'ML.PREDICT',
     t: { zh: '3. 預測', en: '3. Predict' },
-    d: { zh: '對新 transaction 打分，結果直接寫返一 張 table，downstream dashboard、風控規則、agent 即刻用得。全程冇任何一行 data 離開 BigQuery。', en: 'Score new transactions and write the result straight into a table that dashboards, risk rules and agents can use at once. Not one row left BigQuery.' },
+    d: { zh: '對新 transaction 打分，結果直接寫返一張 table，downstream dashboard、風控規則、agent 即刻用得。全程冇任何一行 data 離開 BigQuery。', en: 'Score new transactions and write the result straight into a table that dashboards, risk rules and agents can use at once. Not one row left BigQuery.' },
     sql: `CREATE OR REPLACE TABLE risk.txn_scores AS
 SELECT txn_id,
        predicted_is_fraud,
@@ -558,7 +558,7 @@ const PERSONAS: Record<Persona, { name: { zh: string; en: string }; rows: (c: st
   ds: { name: { zh: '新加坡 data scientist', en: 'SG data scientist' }, rows: (c) => c === 'SG', col: 'last4',
     why: { zh: '同香港 analyst 一樣嘅機制，不過佢個 group 喺 `sg_only` policy。兩個人行同一條 SQL，見到唔同嘅行。', en: 'The same mechanism as the HK analyst, but their group is in the `sg_only` policy. Two people run the same SQL and see different rows.' } },
   intern: { name: { zh: '實習生（只有 dataViewer）', en: 'Intern (dataViewer only)' }, rows: () => false, col: 'deny',
-    why: { zh: '佢喺 張 table 有讀權，但喺 policy tag 上面冇任何角色，SELECT * 會直接報錯並列出唔准讀嘅欄。就算改用 SELECT * EXCEPT (card_number)，因為佢唔喺任何 row access policy 嘅名單，結果係 0 行。', en: 'They can read the table but hold no role on the policy tag, so SELECT * fails with an error naming the column. Even with SELECT * EXCEPT (card_number) they get 0 rows, because they are in no row access policy\'s grantee list.' } },
+    why: { zh: '佢喺張 table 有讀權，但喺 policy tag 上面冇任何角色，SELECT * 會直接報錯並列出唔准讀嘅欄。就算改用 SELECT * EXCEPT (card_number)，因為佢唔喺任何 row access policy 嘅名單，結果係 0 行。', en: 'They can read the table but hold no role on the policy tag, so SELECT * fails with an error naming the column. Even with SELECT * EXCEPT (card_number) they get 0 rows, because they are in no row access policy\'s grantee list.' } },
 };
 
 function AccessSim() {
@@ -592,7 +592,7 @@ function AccessSim() {
       </div>
       <div className="mt-2.5 rounded-lg bg-well px-3 py-2 text-[12.5px] leading-[1.6] text-fg2"><span className="font-semibold text-fg">{zh ? '點解：' : 'Why: '}</span>{me.why[lang].replace(/`/g, '')}</div>
       <div className="mt-2 text-[11.5px] leading-snug text-fg3">
-        {zh ? '底層表有齊 5 行原值。冇人改過條 SQL，亦冇開過第二 張 table；差別全部嚟自 query 嗰刻 BigQuery 睇你係邊個。'
+        {zh ? '底層表有齊 5 行原值。冇人改過條 SQL，亦冇開過第二張 table；差別全部嚟自 query 嗰刻 BigQuery 睇你係邊個。'
           : 'The underlying table holds all 5 rows in clear. Nobody rewrote the SQL and no second table exists; every difference comes from BigQuery checking who you are at query time.'}
       </div>
     </Panel>
