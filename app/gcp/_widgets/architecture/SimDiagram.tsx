@@ -27,13 +27,19 @@ function fit(s: string, size: number, max: number, min = 9.6) {
   return w <= max ? size : Math.max(min, (size * max) / w);
 }
 
-/** Break a label into at most two lines at a space or between CJK characters. */
+/** Break a label into at most two balanced lines, preferring spaces over a split inside CJK text. */
 function wrap2(s: string, size: number, max: number): string[] {
   if (textW(s, size) <= max) return [s];
   const cjk = (ch: string) => /[⺀-￯]/.test(ch);
-  let best = -1;
+  const noStart = '）)，、。：／·'; const noEnd = '（(';
+  let best = -1; let bestScore = Infinity;
   for (let i = 1; i < s.length; i++) {
-    if ((s[i] === ' ' || cjk(s[i]) || cjk(s[i - 1])) && textW(s.slice(0, i), size) <= max) best = i;
+    const atSpace = s[i] === ' ';
+    if (!atSpace && !((cjk(s[i]) || cjk(s[i - 1])) && s[i - 1] !== ' ' && !noStart.includes(s[i]) && !noEnd.includes(s[i - 1]))) continue;
+    const w1 = textW(s.slice(0, i).trim(), size); const w2 = textW(s.slice(i).trim(), size);
+    const lead = '·+→'.includes(s.slice(i).trim()[0] ?? '');
+    const score = Math.max(w1, w2) + (atSpace ? 0 : 14) + (lead ? 30 : 0) + (w1 > max ? 1000 : 0) + (w2 > max ? 200 : 0);
+    if (score < bestScore) { bestScore = score; best = i; }
   }
   return best < 0 ? [s] : [s.slice(0, best).trim(), s.slice(best).trim()];
 }
@@ -145,7 +151,7 @@ export const SimDiagram = forwardRef<SVGSVGElement, Props>(function SimDiagram({
       aria-label={lang === 'zh' ? `${sc.name.zh}數據架構圖` : `${sc.name.en} data architecture`}
       style={{ minWidth: 1040, width: '100%', display: 'block' }}>
       <defs>
-        <marker id="arch-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <marker id="arch-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
           <path d="M0 0.8 L7 4 L0 7.2 Z" fill="var(--color-fg3)" />
         </marker>
       </defs>

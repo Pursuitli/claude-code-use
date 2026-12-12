@@ -84,7 +84,7 @@ export function Dashboard({ recs = false }: { recs?: boolean }) {
         <Tile label="Pilot → production" value={f.pct(p2p)} d={prev ? <Delta value={p2p - p2pPrev} text={f.signedPts(p2p - p2pPrev)} /> : undefined} sub={`${now.goLives} / ${now.pilots}`} />
         <Tile label={L('資助投入', 'Funded investment')} value={f.usd(now.invest)} d={d(now.invest, prev?.invest, 'none')} sub={L(`每個 go-live ${f.usd(ratio(now.invest, now.goLives))}`, `${f.usd(ratio(now.invest, now.goLives))} per go-live`)} />
         <Tile label={L('認證人數（期末）', 'Certified headcount (period end)')} value={f.num(cap.certified)} d={d(cap.certified, capPrev?.certified)} sub={L(`Bench ${cap.bench} 人`, `Bench ${cap.bench}`)} />
-        <Tile label={L('CSAT（按問卷數加權）', 'CSAT (response-weighted)')} value={f.num(cap.csat, 2)} d={capPrev ? <Delta value={cap.csat - capPrev.csat} text={`${cap.csat - capPrev.csat >= 0 ? '+' : '−'}${Math.abs(cap.csat - capPrev.csat).toFixed(2)}`} /> : undefined}
+        <Tile label={L('CSAT（按問卷數加權）', 'CSAT (response-weighted)')} value={f.num(cap.csat, 2)} d={capPrev ? <Delta value={cap.csat - capPrev.csat} text={`${Math.abs(cap.csat - capPrev.csat) < 0.005 ? '' : cap.csat > capPrev.csat ? '+' : '−'}${Math.abs(cap.csat - capPrev.csat).toFixed(2)}`} /> : undefined}
           sub={L(`${cap.csatN} 份問卷 · deal reg 回覆 ${f.num(cap.regHours)} 小時`, `${cap.csatN} responses · deal-reg response ${f.num(cap.regHours)}h`)} />
       </div>
       {filters.industry !== 'ALL' && <p className="text-[11.5px] text-fg3">{L('留意：認證人數、bench、回覆時間同 CSAT 係按 partner × 市場記錄，唔分行業，所以行業篩選對呢幾項冇影響。', 'Note: certified headcount, bench, response time and CSAT are recorded per partner × market, not per industry, so the industry filter does not change them.')}</p>}

@@ -87,8 +87,8 @@ export const chapter: Chapter = {
     } },
     { t: 'steps', items: [
       { title: { zh: '1. 評估（Assess）', en: '1. Assess' }, body: {
-        zh: '由舊系統抽取 metadata 同查詢日誌，交俾 **BigQuery migration assessment** 分析：有幾多張表、幾多條查詢、邊啲 SQL 翻譯唔到、邊啲表根本冇人用、工作負載點分佈。產出：一份清單同複雜度分級。\n\n最有價值嘅發現通常係「三成表同報表已經冇人用」。唔搬嘅嘢係最平嘅遷移。[!conv]',
-        en: 'Extract metadata and query logs from the old system and feed them to the **BigQuery migration assessment**: how many tables, how many queries, which SQL will not translate, which tables nobody uses, how the workload is distributed. Output: an inventory with complexity grades.\n\nThe most valuable finding is usually "30% of tables and reports are no longer used". What you do not move is the cheapest migration. [!conv]',
+        zh: '由舊系統抽取 metadata 同查詢日誌，交俾 [[bigquery-migration-service|BigQuery Migration Service]] 嘅 migration assessment 分析：有幾多張表、幾多條查詢、邊啲 SQL 翻譯唔到、邊啲表根本冇人用、工作負載點分佈。產出：一份清單同複雜度分級。\n\n最有價值嘅發現通常係「三成表同報表已經冇人用」。唔搬嘅嘢係最平嘅遷移。[!conv]',
+        en: 'Extract metadata and query logs from the old system and feed them to the migration assessment of the [[bigquery-migration-service|BigQuery Migration Service]]: how many tables, how many queries, which SQL will not translate, which tables nobody uses, how the workload is distributed. Output: an inventory with complexity grades.\n\nThe most valuable finding is usually "30% of tables and reports are no longer used". What you do not move is the cheapest migration. [!conv]',
       } },
       { title: { zh: '2. 規劃（Plan）', en: '2. Plan' }, body: {
         zh: '決定：lift-and-shift 定重新設計（見下表）；分幾波（wave）搬，每波係一組互相依賴嘅表、pipeline 同報表；目標架構（dataset 點分、edition、reservation、權限）；以及舊系統合約幾時到期（通常係成個計劃嘅硬期限）。',
@@ -103,8 +103,8 @@ export const chapter: Chapter = {
         en: 'The **batch translator** converts thousands of scripts at once; the **interactive translator** lets engineers inspect and fix one statement at a time in the console; the **Translation API** is for a partner\'s own toolchain. Automation handles most standard queries; the long tail (stored procedures, proprietary functions, dynamic SQL) is manual, and that tail sets the length of the project. [!conv]',
       } },
       { title: { zh: '5. 驗證（Validate）', en: '5. Validate' }, body: {
-        zh: '證明新舊兩邊數字一樣：行數、每欄嘅總和／最大最小值、逐行 hash 比對。工具：Migration Service 嘅數據驗證（Preview）同開源嘅 Data Validation Tool。之後係 **dual-run**：兩邊同時行真實工作一段時間，逐張報表對數。',
-        en: 'Prove both sides give the same numbers: row counts, per-column sums and min / max, row-level hash comparison. Tools: the Migration Service\'s data validation (Preview) and the open-source Data Validation Tool. Then comes the **dual-run**: both systems run real workloads for a period and each report is reconciled.',
+        zh: '證明新舊兩邊數字一樣：行數、每欄嘅總和／最大最小值、逐行 hash 比對。工具：Migration Service 嘅數據驗證（Preview）同開源嘅 Data Validation Tool。之後係 [[dual-run]]：兩邊同時行真實工作一段時間，逐張報表對數。',
+        en: 'Prove both sides give the same numbers: row counts, per-column sums and min / max, row-level hash comparison. Tools: the Migration Service\'s data validation (Preview) and the open-source Data Validation Tool. Then comes the [[dual-run|dual-run]]: both systems run real workloads for a period and each report is reconciled.',
       } },
       { title: { zh: '6. 切換（Cut over）', en: '6. Cut over' }, body: {
         zh: '逐波將用戶同下游系統轉去 BigQuery，舊系統轉做唯讀，過咗保留期先關機。要有寫明嘅回滾條件。只有舊系統真係關咗，客戶先慳到錢；好多項目卡喺「最後 10% 永遠搬唔完，兩邊都要俾錢」。',

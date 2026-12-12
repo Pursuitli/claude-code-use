@@ -6,7 +6,7 @@
    here, so the text can never drift from the dashboard.
 ------------------------------------------------------------------- */
 import {
-  ALL, ASEAN, CAPS, INDUSTRIES, LAST_Q, MARKETS, MODEL, PARTNERS, PARTNER_BY_ID, QUARTERS, ROWS, SLIP,
+  ALL, ASEAN, INDUSTRIES, LAST_Q, MARKETS, PARTNERS, PARTNER_BY_ID, QUARTERS, ROWS, SLIP,
   agg, capAgg, delta, isNewPartner, ratio, select, type Bi, type MarketId, type Row,
 } from './data';
 
@@ -276,5 +276,3 @@ function recForecast(): Rec {
 let cache: Rec[] | null = null;
 export function buildRecs(): Rec[] { return (cache ??= [recBottleneck(), recBench(), recShift(), recCut(), recForecast()]); }
 
-/* touch unused imports that document the model for readers of this file */
-export const RECS_MODEL_NOTE = { caps: CAPS.length, pilotUnit: MODEL.pilotUnit };

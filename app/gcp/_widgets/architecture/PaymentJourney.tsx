@@ -59,7 +59,7 @@ function Diagram({ step, decision, reduced }: { step: number; decision: Decision
         const d = edgePath(f, t);
         const c = state === 'active' ? 'brand' : state === 'done' ? 'fg2' : 'fg4';
         return (
-          <g key={`${f}-${t}`} opacity={state === 'future' ? 0.4 : 1}>
+          <g key={`${f}-${t}`} opacity={state === 'future' ? 0.55 : 1}>
             <path d={d} fill="none" stroke={`var(--color-${c})`} strokeWidth={state === 'active' ? 2.2 : 1.3} strokeDasharray={state === 'future' ? '3 4' : undefined} markerEnd={`url(#pj-arrow-${c})`} />
             {state === 'active' && !reduced && (
               <circle key={`${step}-${decision}`} r={4.5} fill="var(--color-brand)"><animateMotion dur="1.6s" repeatCount="indefinite" path={d} /></circle>
@@ -73,7 +73,7 @@ function Diagram({ step, decision, reduced }: { step: number; decision: Decision
         const active = s === step; const future = s > step;
         const c = KIND_VAR[n.kind];
         return (
-          <g key={n.id} transform={`translate(${x} ${y})`} opacity={future ? 0.42 : 1}>
+          <g key={n.id} transform={`translate(${x} ${y})`} opacity={future ? 0.5 : 1}>
             <rect width={NW} height={NH} rx={8} fill={active ? 'var(--color-brandsoft)' : 'var(--color-canvas)'} stroke={active ? 'var(--color-brand)' : 'var(--color-rule)'} strokeWidth={active ? 2.2 : 1} />
             <rect x={0} y={8} width={4} height={NH - 16} rx={2} fill={c} />
             <text x={13} y={22} fontSize={12} fontWeight={600} fill="var(--color-fg)">{n.label}</text>
