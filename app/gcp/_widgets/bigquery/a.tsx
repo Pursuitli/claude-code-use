@@ -22,7 +22,7 @@ const TX = ALL_TABLES.find((t) => t.schema === 'bank' && t.name === 'transaction
 const TX_ROW_BYTES = TX.columns.reduce((a, c) => a + c.bytes, 0);
 const TX_DAYS = 181; // 2026-01-01 .. 2026-06-30, one partition per day
 const usdOf = (bytes: number) => (bytes / TIB) * ON_DEMAND_USD_PER_TIB;
-const money = (v: number) => (v < 10 ? fmt.usd(v, v < 0.1 ? 4 : 2) : fmt.usd(v, 0));
+const money = (v: number) => (v > 0 && v < 0.0001 ? '< $0.0001' : v < 10 ? fmt.usd(v, v < 0.1 ? 4 : 2) : fmt.usd(v, 0));
 
 function Formula({ children }: { children: React.ReactNode }) {
   return <div className="gc-mono rounded-lg bg-well px-3 py-2 text-[11.5px] leading-[1.7] text-fg2">{children}</div>;
@@ -402,7 +402,7 @@ function PartitionCluster() {
         <Stat label={l('掃描量', 'Bytes scanned')} value={fmt.bytes(est.bytes)} sub={l(`冇分區冇分群：${fmt.bytes(base.bytes)}`, `With neither: ${fmt.bytes(base.bytes)}`)} tone={est.bytes < base.bytes * 0.5 ? 'ok' : undefined} />
         <Stat label={l('On-demand 每次', 'On-demand, per run')} value={money(est.usd)} sub={`$${ON_DEMAND_USD_PER_TIB} / TiB`} />
         <Stat label={l('節省', 'Saved')} value={fmt.pct(base.bytes ? 1 - est.bytes / base.bytes : 0, est.bytes / base.bytes < 0.01 ? 2 : 0)} sub={l('對比同一句查詢喺原始表', 'versus the same query on the raw table')} />
-        <Stat label={l(`每月（每日 ${runs} 次）`, `Monthly (${runs} runs/day)`)} value={fmt.usd(est.usd * runs * 30)} sub={l(`原始表：${fmt.usd(base.usd * runs * 30)}`, `Raw table: ${fmt.usd(base.usd * runs * 30)}`)} />
+        <Stat label={l(`每月（每日 ${runs} 次）`, `Monthly (${runs} runs/day)`)} value={money(est.usd * runs * 30)} sub={l(`原始表：${money(base.usd * runs * 30)}`, `Raw table: ${money(base.usd * runs * 30)}`)} />
       </div>
       <div className="mt-3"><Slider label={l('呢句查詢每日行幾多次（dashboard 每次刷新都係一次）', 'Runs per day (every dashboard refresh is one run)')} value={runs} onChange={setRuns} min={1} max={2000} step={1} format={(v) => fmt.num(v)} /></div>
       <div className="mt-3"><Formula>

@@ -167,7 +167,7 @@ export const chapter: Chapter = {
       t: 'steps',
       items: [
         { title: { zh: '分段', en: 'Segment' }, body: { zh: '將市場切成唔重疊嘅幾份（[[mece|MECE]]）：按國家、行業、客戶類型（digital native 對傳統企業）。講明你揀邊個切法同點解。', en: `Cut the market into non-overlapping parts: by country, industry, or customer type (digital native versus traditional enterprise). Say which cut you chose and why.` } },
-        { title: { zh: '[[driver-tree|Driver tree]]', en: 'Driver tree' }, body: { zh: 'Consumption = 活躍客戶數 × 每客 production workload 數 × 每個 workload 嘅用量。每個分支問：邊個槓桿推得郁？', en: `Consumption = active customers × production workloads per customer × usage per workload. For each branch ask which lever moves it.` } },
+        { title: { zh: 'Driver tree（驅動因素樹）', en: 'Driver tree' }, body: { zh: '將結果拆成相乘嘅因素（[[driver-tree|driver tree]]）。Consumption = 活躍客戶數 × 每客 production workload 數 × 每個 workload 嘅用量。每個分支問：邊個槓桿推得郁？', en: `Consumption = active customers × production workloads per customer × usage per workload. For each branch ask which lever moves it.` } },
         { title: { zh: '限制', en: 'Constraints' }, body: { zh: '邊個國家有 region、監管要求、partner 有幾多識做嘅人、對手喺邊度根深蒂固。', en: `Which countries have a region, regulatory requirements, partner delivery capacity, where competitors are entrenched.` } },
         { title: { zh: '三個押注', en: 'Three bets' }, body: { zh: '唔多過三個。每個講明推動邊個分支、喺邊個市場、搵邊類 partner。', en: `No more than three. For each: which branch it moves, in which market, with which type of partner.` } },
         { title: { zh: '指標', en: 'Metrics' }, body: { zh: '每個押注一個 [[leading-indicator|leading 指標]]同一個 lagging 指標，再加檢討日期。', en: `One leading and one lagging metric per bet, plus a review date.` } },
@@ -183,7 +183,7 @@ export const chapter: Chapter = {
         { title: { zh: '選項', en: 'Options' }, body: { zh: '列出三至五個可以使錢嘅地方：workshop、pilot、partner 人員培訓、聯合市場活動、共同交付。', en: `List three to five places the money can go: workshops, pilots, partner enablement, joint marketing, co-delivery.` } },
         { title: { zh: '期望值同見效時間', en: 'Expected value and time-to-impact' }, body: { zh: '每個選項估：成功機會 × 成功時嘅回報（[[expected-value|期望值]]），同埋幾耐見效（[[time-to-impact]]）。講明啲數係假設。\n\n例子：一個 4 萬美元嘅 pilot，三成機會轉 production，轉咗每年 30 萬 consumption，期望值係 9 萬 [!illus]。', en: `For each option estimate probability × pay-off and how long it takes to show. Label the numbers as assumptions.\n\nExample: a $40K pilot with a 30% chance of reaching production worth $300K a year has an expected value of $90K [!illus].` } },
         { title: { zh: '組合同護欄', en: 'Portfolio and guardrails' }, body: { zh: '大部分放喺有證據嘅做法，一部分放喺建立能力，一小部分做實驗。護欄：單一 partner 唔多過某個比例；冇書面成功標準嘅 pilot 唔批。', en: `Most on what has evidence, some on building capability, a little on experiments. Guardrails: a cap per partner; no pilot funded without written success criteria.` } },
-        { title: { zh: '[[kill-criteria|停損條件]]', en: 'Kill criteria' }, body: { zh: '使錢之前寫低：到邊日、達唔到邊個數，就停同調走。完整例子見[案例 6](/gcp/interview/cases/)。', en: `Written before the money moves: by which date, missing which number, the funding stops and moves. A full example is in [case 6](/gcp/interview/cases/).` } },
+        { title: { zh: '停損條件', en: 'Kill criteria' }, body: { zh: '[[kill-criteria|停損條件]]要喺使錢之前寫低：到邊日、達唔到邊個數，就停同調走。完整例子見[案例 6](/gcp/interview/cases/)。', en: `Written before the money moves: by which date, missing which number, the funding stops and moves. A full example is in [case 6](/gcp/interview/cases/).` } },
       ],
     },
 
