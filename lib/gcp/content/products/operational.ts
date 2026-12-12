@@ -587,12 +587,12 @@ const quiz: QuizQ[] = [
   {
     q: { zh: '一個初創做緊手機 app 連 AI agent，三個工程師，流量完全估唔到，要離線支援同即時同步，暫時每日幾千個用戶。', en: 'A start-up is building a mobile app with an AI agent: three engineers, unpredictable traffic, offline support and live sync required, a few thousand users a day for now.' },
     options: [
-      { zh: 'Spanner 100 PU', en: 'Spanner at 100 PU' },
-      { zh: 'Bigtable 一個 node', en: 'Bigtable with one node' },
       { zh: 'Firestore', en: 'Firestore' },
+      { zh: 'Bigtable 一個 node', en: 'Bigtable with one node' },
+      { zh: 'Spanner 100 PU', en: 'Spanner at 100 PU' },
       { zh: 'AlloyDB HA', en: 'AlloyDB HA' },
     ],
-    answer: 2,
+    answer: 0,
     explain: { zh: 'Real-time sync 同離線支援係 Firestore client SDK 內置嘅，其他四個都要自己寫。Serverless 加每日免費額度，細流量幾乎零成本。要提醒佢哋：按操作計費，要由第一日開始計每個活躍用戶嘅讀寫次數；將來要關係型交易或者分析先再加其他數據庫。', en: 'Real-time sync and offline support are built into Firestore’s client SDKs; with the other four you write them yourself. Serverless with a daily free quota costs almost nothing at low traffic. The warning to give: billing is per operation, so model reads and writes per active user from day one, and add other databases later when relational transactions or analytics are needed.' },
   },
   {
@@ -610,11 +610,11 @@ const quiz: QuizQ[] = [
     q: { zh: '一個零售客人問：「我哋已經將所有數據放晒入 BigQuery，可唔可以畀個 app 直接由 BigQuery 讀每個客嘅推薦？」', en: 'A retailer asks: “All our data is already in BigQuery. Can the app read each customer’s recommendations straight from BigQuery?”' },
     options: [
       { zh: '可以，BigQuery 夠快', en: 'Yes, BigQuery is fast enough' },
-      { zh: '唔建議；喺 BigQuery 計，再用 reverse ETL 或者 continuous query 寫入 Bigtable 或 Spanner 做 serving', en: 'Not advised; compute in BigQuery, then write to Bigtable or Spanner with reverse ETL or continuous queries for serving' },
-      { zh: '可以，只要買多啲 slot', en: 'Yes, with more slots' },
       { zh: '唔可以，要將所有數據搬去 Cloud SQL', en: 'No; move all the data to Cloud SQL' },
+      { zh: '可以，只要買多啲 slot', en: 'Yes, with more slots' },
+      { zh: '唔建議；喺 BigQuery 計，再用 reverse ETL 或者 continuous query 寫入 Bigtable 或 Spanner 做 serving', en: 'Not advised; compute in BigQuery, then write to Bigtable or Spanner with reverse ETL or continuous queries for serving' },
     ],
-    answer: 1,
+    answer: 3,
     explain: { zh: 'BigQuery 係為大範圍 scan 而設，唔係為每秒幾千次嘅逐行低延遲讀取：延遲係秒級，仲有 quota。Google 自己嘅文件都建議將 serving 推去 Spanner／Bigtable。正確架構係「BigQuery 計、營運數據庫 serve」。呢個亦係一個 cross-sell 位：分析客人順理成章多一個營運數據庫。', en: 'BigQuery is built for wide scans, not thousands of low-latency row reads a second: latency is seconds and quotas apply. Google’s own documentation points serving out to Spanner / Bigtable. The right architecture is “compute in BigQuery, serve from an operational database”. It is also a cross-sell point: an analytics customer naturally adds an operational database.' },
   },
 ];
@@ -674,7 +674,7 @@ export const chapter: Chapter = {
     { t: 'p', body: { zh: '營運數據庫答「而家呢一單」，BigQuery 答「所有單加埋」。企業嘅價值喺兩者之間嘅流動：交易數據去分析，分析結果返去 serve 用戶。有三種方向：**複製一份過去**（Datastream）、**就地讀**（federated query、external dataset／table，配 Data Boost）、**寫返出嚟**（reverse ETL、continuous query）。', en: 'Operational databases answer “this one order, right now”; BigQuery answers “all orders together”. The enterprise value is in the flow between them: transactions out to analytics, and results back to serve users. There are three directions: **replicate a copy** (Datastream), **read in place** (federated queries, external datasets / tables, with Data Boost), and **write results back** (reverse ETL, continuous queries).' } },
     { t: 'flow', d: bqPaths },
     { t: 'callout', kind: 'tip', title: { zh: '點揀：複製定就地讀？', en: 'Choosing: replicate or read in place?' }, body: { zh: '經驗法則 [!conv]：\n\n- 查詢**頻密**、要**歷史**、要同好多其他數據 join：用 Datastream **複製**入 BigQuery。多一份 storage 同 CDC 費用，但查詢快而且唔掂來源庫。\n- 查詢**偶然**、要**最新**、數據量細：**就地讀**。冇 pipeline 要管，但每次查詢都用來源庫（或者 Data Boost）嘅資源。\n- App 要毫秒級攞分析結果：喺 BigQuery 計，**寫返**去 Spanner 或者 Bigtable。\n\n對 partner：每條路都係一個小型數據工程專案，亦係由「數據庫遷移」延伸去「數據平台」嘅自然下一步。', en: 'Rules of thumb [!conv]:\n\n- **Frequent** queries, **history** needed, many joins with other data: **replicate** into BigQuery with Datastream. You pay for another copy and CDC, but queries are fast and never touch the source.\n- **Occasional** queries that need the **freshest** data on small volumes: **read in place**. No pipeline to run, but every query uses the source’s resources (or Data Boost).\n- The app needs analytical results in milliseconds: compute in BigQuery and **write back** to Spanner or Bigtable.\n\nFor a partner, each path is a small data-engineering project and the natural next step from “database migration” to “data platform”.' } },
-    { t: 'say', audience: { zh: '同 CDO 講營運同分析點接', en: 'To a CDO, on joining operational and analytical data' }, en: "Your operational databases and BigQuery should not be two islands joined by a nightly batch. Datastream replicates changes into BigQuery within seconds to minutes, so analytics is current. Where you only need an occasional look at live data, BigQuery can query Spanner, AlloyDB or Cloud SQL in place, and Spanner's Data Boost does that without touching transaction capacity. And when a model or a dashboard produces something the application needs, like a risk score or a recommendation, BigQuery writes it back into Spanner or Bigtable so the app can read it in milliseconds.", zh: '營運數據庫同 BigQuery 唔應該係兩個靠每晚 batch 連住嘅孤島。Datastream 可以喺幾秒至幾分鐘內將改動複製入 BigQuery，分析就係最新嘅。只係偶然要睇即時數據嘅話，BigQuery 可以就地查 Spanner、AlloyDB 或者 Cloud SQL，Spanner 嘅 Data Boost 仲唔會用到交易嘅容量。當模型或者 dashboard 計出 app 需要嘅嘢，例如風險分數或者推薦，BigQuery 可以寫返入 Spanner 或者 Bigtable，app 就可以毫秒級讀到。' },
+    { t: 'say', audience: { zh: '同 CDO 講營運同分析點接', en: 'To a CDO, on joining operational and analytical data' }, en: "Your operational databases and BigQuery should not be two islands joined by a nightly batch. Datastream replicates changes into BigQuery in near real time, so analytics is current. Where you only need an occasional look at live data, BigQuery can query Spanner, AlloyDB or Cloud SQL in place, and Spanner's Data Boost does that without touching transaction capacity. And when a model or a dashboard produces something the application needs, like a risk score or a recommendation, BigQuery writes it back into Spanner or Bigtable so the app can read it in milliseconds.", zh: '營運數據庫同 BigQuery 唔應該係兩個靠每晚 batch 連住嘅孤島。Datastream 可以近乎實時咁將改動複製入 BigQuery，分析就係最新嘅。只係偶然要睇即時數據嘅話，BigQuery 可以就地查 Spanner、AlloyDB 或者 Cloud SQL，Spanner 嘅 Data Boost 仲唔會用到交易嘅容量。當模型或者 dashboard 計出 app 需要嘅嘢，例如風險分數或者推薦，BigQuery 可以寫返入 Spanner 或者 Bigtable，app 就可以毫秒級讀到。' },
 
     { t: 'h', id: 'check', text: { zh: '選型練習', en: 'Selection practice' } },
     { t: 'quiz', id: 'quiz:products/operational', title: { zh: '八個選型情境', en: 'Eight selection scenarios' }, questions: quiz },

@@ -337,7 +337,7 @@ function TrueTime() {
           {tt && <rect x={x(t1)} y={yA + 13} width={x(ack) - x(t1)} height={7} rx={3} fill={cStore} opacity={0.6} />}
           {tt && <text x={x(t1)} y={yA + 32} fontSize={10} fill="var(--color-fg2)">{L(`commit wait ${f1(2 * eps)} ms`, `commit wait ${f1(2 * eps)} ms`)}</text>}
           <circle cx={x(t1)} cy={yA} r={4.5} fill={cStore} />
-          <text x={x(t1)} y={yA - 15} textAnchor="middle" fontSize={10} fill="var(--color-fg2)">{L('① T1 commit', '① T1 commits')}</text>
+          <text x={x(t1) - 3} y={yA - 15} textAnchor="end" fontSize={10} fill="var(--color-fg2)">{L('① T1 commit', '① T1 commits')}</text>
           <line x1={x(ack)} x2={x(ack)} y1={yA - 10} y2={yA + 10} stroke="var(--color-fg)" strokeWidth={1.6} />
           <text x={x(ack) + 4} y={yA - 15} fontSize={10} fill="var(--color-fg2)">{L('② 回覆 client', '② ack to client')}</text>
 
@@ -349,8 +349,8 @@ function TrueTime() {
           {tt && <rect x={x(bClock - eps)} y={yB - 9} width={x(bClock + eps) - x(bClock - eps)} height={18} rx={4} fill={cIngest} opacity={0.22} />}
           <circle cx={x(t2)} cy={yB} r={4.5} fill={cIngest} />
           <text x={x(t2)} y={yB + 24} textAnchor="middle" fontSize={10} fill="var(--color-fg2)">{L('③ T2 開始', '③ T2 starts')}</text>
-          {!tt && <line x1={x(bClock)} x2={x(bClock)} y1={yB - 9} y2={yB + 9} stroke={cIngest} strokeWidth={1.6} strokeDasharray="3 2" />}
-          {!tt && skew > 0 && <text x={x(bClock)} y={yB - 13} textAnchor="middle" fontSize={10} fill="var(--color-fg2)">{L('B 嘅鐘以為', 'B’s clock says')}</text>}
+          {!tt && <line x1={x(bClock)} x2={x(bClock)} y1={yB - 9} y2={yB + 28} stroke={cIngest} strokeWidth={1.6} strokeDasharray="3 2" />}
+          {!tt && skew > 0 && <text x={x(bClock)} y={yB + 38} textAnchor="middle" fontSize={10} fill="var(--color-fg2)">{L('B 嘅鐘以為', 'B’s clock says')}</text>}
 
           {/* timestamps */}
           <line x1={x(s1)} x2={x(s1)} y1={yA + (tt ? 9 : 5)} y2={yT} stroke={cStore} strokeWidth={1} strokeDasharray="2 3" />
