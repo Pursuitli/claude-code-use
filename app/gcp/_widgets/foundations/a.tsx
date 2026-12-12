@@ -3,12 +3,23 @@ import React, { useMemo, useState } from 'react';
 import type { ComponentType } from 'react';
 import Link from 'next/link';
 import { useLang } from '@/lib/gcp/store';
-import { Button, Eyebrow, Segmented, SimBadge, Slider, Stat, cx, fmt } from '../../_components/ui';
+import { Eyebrow, Segmented, SimBadge, Slider, Stat, cx, fmt } from '../../_components/ui';
 import { KIND_VAR } from '../../_components/Flow';
 import type { Kind } from '@/lib/gcp/types';
 
 type B = { zh: string; en: string };
 const useL = () => { const lang = useLang(); return (b: B) => b[lang]; };
+
+/** Toggle chip whose height follows its label (labels wrap on narrow screens). */
+function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button type="button" onClick={onClick} aria-pressed={on}
+      className={cx('rounded-lg px-2.5 py-1.5 text-left text-[12.5px] leading-snug font-medium transition-colors',
+        on ? 'bg-brand text-onbrand' : 'border border-rule bg-canvas text-fg hover:bg-panel')}>
+      {children}
+    </button>
+  );
+}
 
 /* =====================================================================
    map — the seven-stage map used across the whole portal
@@ -206,7 +217,7 @@ function RowCol() {
         <SimBadge>{t({ zh: '簡化模型 · 8 行 × 6 欄', en: 'Simplified model · 8 rows × 6 columns' })}</SimBadge>
       </div>
       <div className="mt-2.5 flex flex-wrap gap-1.5">
-        {QS.map((x) => <Button key={x.id} size="sm" variant={q === x.id ? 'primary' : 'soft'} onClick={() => setQ(x.id)}>{t(x.label)}</Button>)}
+        {QS.map((x) => <Chip key={x.id} on={q === x.id} onClick={() => setQ(x.id)}>{t(x.label)}</Chip>)}
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <code className="gc-mono rounded bg-well px-2 py-1 text-[11.5px] text-fg">{qd.sql}</code>
@@ -343,7 +354,7 @@ function OltpOlap() {
         <SimBadge>{t({ zh: '經驗法則 · 門檻係示意', en: 'Rule of thumb · thresholds are illustrative' })}</SimBadge>
       </div>
       <div className="mt-2 flex flex-wrap gap-1.5">
-        {PRESETS.map((p) => <Button key={p.id} size="sm" variant={pid === p.id ? 'primary' : 'soft'} onClick={() => { setPid(p.id); setW(p.w); }}>{t(p.name)}</Button>)}
+        {PRESETS.map((p) => <Chip key={p.id} on={pid === p.id} onClick={() => { setPid(p.id); setW(p.w); }}>{t(p.name)}</Chip>)}
       </div>
 
       <div className="mt-3 grid gap-4 lg:grid-cols-2">
@@ -507,7 +518,7 @@ function DataTypes() {
       <div className="mt-3 rounded-lg border border-rule2 bg-canvas p-3">
         <Eyebrow>{t({ zh: '問一條業務問題，睇邊種形態答到', en: 'Ask a business question and see which form can answer it' })}</Eyebrow>
         <div className="mt-2 flex flex-wrap gap-1.5">
-          {QUESTIONS.map((x, i) => <Button key={i} size="sm" variant={qi === i ? 'primary' : 'soft'} className="h-auto min-h-8 py-1 text-left" onClick={() => setQi(i)}>{t(x.q)}</Button>)}
+          {QUESTIONS.map((x, i) => <Chip key={i} on={qi === i} onClick={() => setQi(i)}>{t(x.q)}</Chip>)}
         </div>
         <div className="mt-2.5 grid gap-2 md:grid-cols-3">
           {FORMS.map((x) => (

@@ -137,8 +137,9 @@ export const chapter: Chapter = {
           { label: { zh: '問', en: 'Ask' }, nodes: [
             { id: 'q', label: 'SQL', sub: { zh: '分析師、BI、agent', en: 'analyst, BI, agent' }, kind: 'analytics', note: { zh: '例如：SELECT region, SUM(amount) FROM txns WHERE txn_date >= \'2026-01-01\' GROUP BY region。查詢係即興嘅，事前估唔到，所以唔可以靠預先起 index。', en: 'For example: SELECT region, SUM(amount) FROM txns WHERE txn_date >= \'2026-01-01\' GROUP BY region. Queries are ad hoc and unpredictable, so the engine cannot rely on indexes prepared in advance.' } },
           ] },
-          { label: { zh: '計劃', en: 'Plan' }, nodes: [
+          { label: { zh: '計劃 + 儲存', en: 'Plan + storage' }, nodes: [
             { id: 'plan', label: { zh: '查詢優化器', en: 'Query planner' }, sub: { zh: '揀要讀乜', en: 'decides what to read' }, kind: 'transform', note: { zh: '決定讀邊啲分區、邊啲欄，點樣拆成幾個階段。喺度已經剪走大部分數據：唔啱日期嘅分區成個跳過。', en: 'Decides which partitions and columns to read and how to split the work into stages. Most data is eliminated here: partitions outside the date range are skipped whole.' } },
+            { id: 'store', label: { zh: '列式檔案', en: 'Columnar files' }, sub: { zh: '同運算分開', en: 'separate from compute' }, kind: 'store', note: { zh: '數據以壓縮嘅列式檔放喺平價嘅分佈式儲存。儲存同運算分開擴展、分開計錢：放低平，掃先貴。', en: 'Data sits as compressed columnar files on cheap distributed storage. Storage and compute scale and bill separately: keeping data is cheap, scanning it is what costs.' } },
           ] },
           { label: { zh: '掃', en: 'Scan' }, nodes: [
             { id: 'w1', label: 'Worker 1', sub: { zh: '讀 region、amount', en: 'reads region, amount' }, kind: 'transform', note: { zh: '每個 worker 讀一部分數據塊，而且只讀需要嘅兩三欄，就地做篩選同局部加總。', en: 'Each worker reads some of the data blocks, only the two or three needed columns, and filters and partially aggregates in place.' } },
@@ -148,17 +149,14 @@ export const chapter: Chapter = {
           { label: { zh: '合', en: 'Merge' }, nodes: [
             { id: 'shuffle', label: { zh: 'Shuffle + 聚合', en: 'Shuffle + aggregate' }, sub: { zh: '同 key 送去同一處', en: 'same key, same place' }, kind: 'transform', note: { zh: '將同一個 region 嘅局部結果送去同一個 worker 加埋。JOIN 同 GROUP BY 都要 shuffle，佢通常係分析查詢最貴嘅一步，亦係數據傾斜（一個 key 佔晒）出事嘅地方。', en: 'Partial results for the same region are sent to the same worker and combined. JOINs and GROUP BYs both need a shuffle; it is usually the most expensive step and where data skew (one key dominating) causes trouble.' } },
           ] },
-          { label: { zh: '儲存', en: 'Storage' }, nodes: [
-            { id: 'store', label: { zh: '列式檔案', en: 'Columnar files' }, sub: { zh: '同運算分開', en: 'separate from compute' }, kind: 'store', note: { zh: '數據以壓縮嘅列式檔放喺平價嘅分佈式儲存。儲存同運算分開擴展、分開計錢：放低平，掃先貴。', en: 'Data sits as compressed columnar files on cheap distributed storage. Storage and compute scale and bill separately: keeping data is cheap, scanning it is what costs.' } },
-          ] },
         ],
         edges: [
           { from: 'q', to: 'plan' },
           { from: 'plan', to: 'w1' }, { from: 'plan', to: 'w2' }, { from: 'plan', to: 'w3' },
           { from: 'w1', to: 'shuffle', animated: true }, { from: 'w2', to: 'shuffle', animated: true }, { from: 'w3', to: 'shuffle', animated: true },
-          { from: 'store', to: 'shuffle', dashed: true, label: { zh: 'worker 由呢度讀', en: 'workers read here' } },
+          { from: 'store', to: 'w1', dashed: true }, { from: 'store', to: 'w2', dashed: true }, { from: 'store', to: 'w3', dashed: true },
         ],
-        caption: { zh: '示意圖：真實引擎有多個 shuffle 階段，worker 直接由儲存層讀數據。[!illus]', en: 'A sketch: real engines have several shuffle stages and workers read straight from the storage layer. [!illus]' },
+        caption: { zh: '示意圖：實線係工作分派同結果，虛線係 worker 由儲存層讀數據。真實引擎有多個 shuffle 階段。[!illus]', en: 'A sketch: solid lines are work being assigned and results returned, dashed lines are workers reading from storage. Real engines have several shuffle stages. [!illus]' },
       },
       example: {
         zh: '一間支付公司 [!illus] 每月要向每個商戶出結算報告，同時財務要睇「各國、各支付方式嘅手續費收入對比上年」。交易表有幾十億行、幾十欄。喺分析型數據庫，呢條查詢只讀 country、method、fee、date 四欄，一百幾個 worker 平行掃，十幾秒出結果。喺營運庫跑，要以小時計，仲會拖慢支付。',
@@ -343,10 +341,10 @@ export const chapter: Chapter = {
       },
       say: 'A row store keeps each record together, so fetching or updating one transaction is a single read. A column store keeps each column together, so a query that sums one column over a billion rows reads only that column, compressed. That physical difference is the whole reason we run transactions and analytics on different engines.',
       check: {
-        q: { zh: '一張有 200 欄嘅列式表，分析師跑 `SELECT * FROM t LIMIT 10` 嚟「睇下啲數據」，喺按掃描量收費嘅引擎度收到一張好貴嘅單。點解？', en: 'On a 200-column columnar table an analyst runs `SELECT * FROM t LIMIT 10` "just to look at the data" and gets a large bill from an engine that charges per byte scanned. Why?' },
+        q: { zh: '一張有 200 欄嘅列式表，分析師跑 SELECT * FROM t LIMIT 10 嚟「睇下啲數據」，喺按掃描量收費嘅引擎度收到一張好貴嘅單。點解？', en: 'On a 200-column columnar table an analyst runs SELECT * FROM t LIMIT 10 "just to look at the data" and gets a large bill from an engine that charges per byte scanned. Why?' },
         options: [
           { zh: '因為 LIMIT 10 要先排序成張表', en: 'Because LIMIT 10 has to sort the whole table first' },
-          { zh: '因為 `SELECT *` 要讀晒 200 欄，放棄咗列式最大嘅著數；而 LIMIT 只係限制返回幾多行，唔一定減少掃描量', en: 'Because `SELECT *` reads all 200 columns and throws away the main advantage of columnar storage, while LIMIT only caps the rows returned and does not necessarily reduce what is scanned' },
+          { zh: '因為 SELECT * 要讀晒 200 欄，放棄咗列式最大嘅著數；而 LIMIT 只係限制返回幾多行，唔一定減少掃描量', en: 'Because SELECT * reads all 200 columns and throws away the main advantage of columnar storage, while LIMIT only caps the rows returned and does not necessarily reduce what is scanned' },
           { zh: '因為列式表唔支援 LIMIT', en: 'Because columnar tables do not support LIMIT' },
           { zh: '因為數據未壓縮', en: 'Because the data is not compressed' },
         ],
@@ -516,10 +514,10 @@ export const chapter: Chapter = {
       },
       say: 'I read SQL in its logical order: which tables are joined, which rows are kept, how they are grouped, and what is computed per group. The two things I check first are the grain of the join, because that is where double counting comes from, and how many columns and partitions the query touches, because that is where the cost comes from.',
       check: {
-        q: { zh: '`bank.customers` JOIN `bank.accounts`（一個客可以有幾個戶口）之後 `COUNT(*)` 計「客戶數」，結果比真實客戶數多。點解，點修正？', en: 'After joining `bank.customers` to `bank.accounts` (a customer may hold several accounts), `COUNT(*)` is used as "number of customers" and comes out higher than the true count. Why, and what is the fix?' },
+        q: { zh: 'bank.customers JOIN bank.accounts（一個客可以有幾個戶口）之後 COUNT(*) 計「客戶數」，結果比真實客戶數多。點解，點修正？', en: 'After joining bank.customers to bank.accounts (a customer may hold several accounts), COUNT(*) is used as "number of customers" and comes out higher than the true count. Why, and what is the fix?' },
         options: [
           { zh: '數據庫有 bug；重跑一次', en: 'A database bug; run it again' },
-          { zh: 'JOIN 之後粒度變咗做「一行一個戶口」，有多個戶口嘅客重複出現；用 `COUNT(DISTINCT c.customer_id)`', en: 'After the join the grain is "one row per account", so customers with several accounts repeat; use `COUNT(DISTINCT c.customer_id)`' },
+          { zh: 'JOIN 之後粒度變咗做「一行一個戶口」，有多個戶口嘅客重複出現；用 COUNT(DISTINCT c.customer_id)', en: 'After the join the grain is "one row per account", so customers with several accounts repeat; use COUNT(DISTINCT c.customer_id)' },
           { zh: '應該用 LEFT JOIN', en: 'It should be a LEFT JOIN' },
           { zh: '應該加 LIMIT', en: 'Add a LIMIT' },
         ],
@@ -539,7 +537,7 @@ WHERE direction = 'debit'
   AND amount > 5000
 ORDER BY amount DESC
 LIMIT 10;`,
-      caption: { zh: '**揀欄、篩行、排序。** 留意只叫咗 5 欄：喺列式引擎，其餘 5 欄完全唔會讀。將 `SELECT` 改做 `*` 結果多幾欄，掃描量就多一倍。', en: '**Pick columns, filter rows, sort.** Only 5 columns are named: in a columnar engine the other 5 are never read. Change the `SELECT` to `*` and you get a few more columns for double the scan.' } },
+      caption: { zh: '**揀欄、篩行、排序。** 呢張表有 10 欄，查詢只掂 6 欄（SELECT 嘅 5 欄加 WHERE 用嘅 `direction`）：喺列式引擎，其餘 4 欄完全唔會讀。將 `SELECT` 改做 `*` 就要讀晒 10 欄。', en: '**Pick columns, filter rows, sort.** The table has 10 columns and the query touches 6 (the 5 selected plus `direction` in WHERE): in a columnar engine the other 4 are never read. Change the `SELECT` to `*` and all 10 are read.' } },
     { t: 'code', lang: 'sql', code: `-- 2. GROUP BY + aggregates + HAVING
 --    Spending by category since March: how many, how much, average size.
 SELECT category,
@@ -550,9 +548,9 @@ FROM bank.transactions
 WHERE direction = 'debit'
   AND txn_date >= DATE '2026-03-01'
 GROUP BY category
-HAVING COUNT(*) >= 50
+HAVING COUNT(*) >= 300
 ORDER BY total_spend DESC;`,
-      caption: { zh: '**分組同聚合。** `WHERE` 喺分組之前篩行（只要 3 月之後嘅支出），`HAVING` 喺分組之後篩組（只要有 50 筆以上嘅類別）。幾千行摺成每個類別一行：呢個就係 OLAP 查詢嘅典型形狀。', en: '**Group and aggregate.** `WHERE` filters rows before grouping (spending since March only); `HAVING` filters groups after it (categories with at least 50 transactions). Thousands of rows fold into one per category: the typical shape of an OLAP query.' } },
+      caption: { zh: '**分組同聚合。** `WHERE` 喺分組之前篩行（只要 3 月之後嘅支出），`HAVING` 喺分組之後篩組（只要有 300 筆以上嘅類別）。幾千行摺成每個類別一行：呢個就係 OLAP 查詢嘅典型形狀。', en: '**Group and aggregate.** `WHERE` filters rows before grouping (spending since March only); `HAVING` filters groups after it (categories with at least 300 transactions). Thousands of rows fold into one per category: the typical shape of an OLAP query.' } },
     { t: 'code', lang: 'sql', code: `-- 3. JOIN across three tables
 --    Spending by customer segment and city.
 SELECT c.segment,
@@ -599,9 +597,9 @@ LIMIT 50;`,
         explain: { zh: '加大機係用錢買時間，報表繼續同交易搶資源。分開工作形狀先係結構性解決。NoSQL 同報表慢冇關係。', en: 'A bigger machine buys time with money while reports keep competing with transactions. Separating the shapes of work is the structural fix. NoSQL has nothing to do with slow reports.' },
       },
       {
-        q: { zh: '一張列式表有 100 欄、每欄大細相若。查詢 `SELECT region, SUM(revenue) FROM t WHERE year = 2026 GROUP BY region`，未計分區同壓縮，大約要讀成張表幾多數據？', en: 'A columnar table has 100 columns of similar size. For `SELECT region, SUM(revenue) FROM t WHERE year = 2026 GROUP BY region`, before partitioning and compression, roughly what share of the table is read?' },
-        options: ['100%', '~50%', '~3%', '~0.03%'],
-        answer: 2,
+        q: { zh: '一張列式表有 100 欄、每欄大細相若。查詢 SELECT region, SUM(revenue) FROM t WHERE year = 2026 GROUP BY region，未計分區同壓縮，大約要讀成張表幾多數據？', en: 'A columnar table has 100 columns of similar size. For SELECT region, SUM(revenue) FROM t WHERE year = 2026 GROUP BY region, before partitioning and compression, roughly what share of the table is read?' },
+        options: ['~0.03%', '~3%', '~50%', '100%'],
+        answer: 1,
         explain: { zh: '查詢提到 3 欄：region、revenue、year。3 ÷ 100 = 3%。行式要讀 100%。如果表再按 year 分區，仲可以再剪走其他年份。', en: 'The query names 3 columns: region, revenue, year. 3 ÷ 100 = 3%. A row store reads 100%. If the table is also partitioned by year, the other years are pruned as well.' },
       },
       {
@@ -628,12 +626,12 @@ LIMIT 50;`,
       },
       {
         q: { zh: '一間遊戲公司要儲玩家嘅即時 session 狀態：每次請求按 player_id 攞，要 1 ms 左右，數據幾個鐘就過期。最啱係：', en: 'A game company needs to store live player session state: fetched by player_id on every request, in about 1 ms, expiring within hours. The best fit is:' },
-        options: [{ zh: 'Graph 數據庫', en: 'A graph database' }, { zh: '列式數據倉', en: 'A columnar warehouse' }, { zh: 'Key-value 儲存', en: 'A key-value store' }, { zh: '關聯式數據庫加十個 JOIN', en: 'A relational database with ten JOINs' }],
-        answer: 2,
+        options: [{ zh: 'Key-value 儲存', en: 'A key-value store' }, { zh: '列式數據倉', en: 'A columnar warehouse' }, { zh: 'Graph 數據庫', en: 'A graph database' }, { zh: '關聯式數據庫加十個 JOIN', en: 'A relational database with ten JOINs' }],
+        answer: 0,
         explain: { zh: '存取模式係「永遠按一個 key 攞一嚿值」，要極低延遲，數據短命。呢個正正係 key-value 嘅本業；用關聯式都做到，但係大材小用同慢啲。', en: 'The access pattern is "always fetch one value by one key", with very low latency and short-lived data. That is exactly what key-value is for; relational would work but is overkill and slower.' },
       },
       {
-        q: { zh: '以下 SQL 想計「每個客戶分層嘅平均戶口結餘」，但結果偏高。問題最可能喺邊？\n\nSELECT c.segment, AVG(a.balance) FROM bank.customers c JOIN bank.accounts a ON a.customer_id = c.customer_id JOIN bank.transactions t ON t.account_id = a.account_id GROUP BY c.segment', en: 'This SQL is meant to compute "average account balance per customer segment" but the result is skewed high. Where is the most likely problem?\n\nSELECT c.segment, AVG(a.balance) FROM bank.customers c JOIN bank.accounts a ON a.customer_id = c.customer_id JOIN bank.transactions t ON t.account_id = a.account_id GROUP BY c.segment' },
+        q: { zh: '以下 SQL 想計「每個客戶分層嘅平均戶口結餘」，但結果偏高。問題最可能喺邊？ SELECT c.segment, AVG(a.balance) FROM bank.customers c JOIN bank.accounts a ON a.customer_id = c.customer_id JOIN bank.transactions t ON t.account_id = a.account_id GROUP BY c.segment', en: 'This SQL is meant to compute "average account balance per customer segment" but the result is skewed high. Where is the most likely problem? SELECT c.segment, AVG(a.balance) FROM bank.customers c JOIN bank.accounts a ON a.customer_id = c.customer_id JOIN bank.transactions t ON t.account_id = a.account_id GROUP BY c.segment' },
         options: [
           { zh: 'AVG 唔可以同 GROUP BY 一齊用', en: 'AVG cannot be used with GROUP BY' },
           { zh: '多餘咗 JOIN 交易表：每個戶口嘅 balance 按佢有幾多筆交易重複咗，交易多嘅戶口比重變大，冇交易嘅戶口仲會消失', en: 'The join to transactions is unnecessary: each account\'s balance is repeated once per transaction, so busy accounts are over-weighted and accounts with no transactions disappear' },
@@ -645,8 +643,8 @@ LIMIT 50;`,
       },
       {
         q: { zh: '你要喺每筆交易旁邊顯示「呢筆佔該戶口當月總支出嘅百分比」，同時保留每一筆交易。應該用乜？', en: 'You need to show, beside every transaction, "this payment as a percentage of the account\'s spending that month", keeping every transaction. What should you use?' },
-        options: [{ zh: 'GROUP BY account_id', en: 'GROUP BY account_id' }, { zh: 'Window function：SUM(amount) OVER (PARTITION BY account_id, 月份)', en: 'A window function: SUM(amount) OVER (PARTITION BY account_id, month)' }, { zh: 'HAVING', en: 'HAVING' }, { zh: 'LIMIT', en: 'LIMIT' }],
-        answer: 1,
+        options: [{ zh: 'GROUP BY account_id', en: 'GROUP BY account_id' }, { zh: 'HAVING', en: 'HAVING' }, { zh: 'LIMIT', en: 'LIMIT' }, { zh: 'Window function：SUM(amount) OVER (PARTITION BY account_id, 月份)', en: 'A window function: SUM(amount) OVER (PARTITION BY account_id, month)' }],
+        answer: 3,
         explain: { zh: 'GROUP BY 會將交易摺成每個戶口一行，個別交易就冇咗。Window function 計到組嘅總數，同時保留每一行。', en: 'GROUP BY folds the transactions into one row per account and the individual payments are gone. A window function computes the group total while keeping every row.' },
       },
       {

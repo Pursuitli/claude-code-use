@@ -44,7 +44,6 @@ const S = {
   frontier: s('OpenAI Frontier', 'https://openai.com/business/frontier/'),
   chatgpt: s('ChatGPT pricing page', 'https://chatgpt.com/pricing/'),
   claudePrice: s('Claude pricing (Enterprise seats)', 'https://claude.com/pricing'),
-  kbg: s('Killed by Google', 'https://killedbygoogle.com/'),
 };
 
 export const chapter: Chapter = {
@@ -387,8 +386,8 @@ export const chapter: Chapter = {
         { name: 'AWS Quick / Glean', note: t('AWS 嘅對應產品；Glean 係獨立廠商，雲中立。', 'The AWS counterpart; Glean is the independent, cloud-neutral vendor.') },
       ],
       pricing: t(
-        '**現行 Gemini for business plan** [!fact]：\n\n- **Team Standard** 由 $20／seat／月（30 日試用，最多 5 seat 試用）；**Team Premium** 由 $100，5 倍用量；Team 最多 200 seat\n- **Enterprise** 由 $30／seat／月：pooled quota、residency 同合規、seat 數無上限\n- **Pay-as-you-go**：$0 seat 費，按用量；有 Flexible Savings Plan\n- Workspace 客戶喺 Workspace plan 入面已有 Gemini agent\n\n**Classic 版本**（大部分現有客戶持有）：Business、Standard、Plus、Frontline（add-on，要有 ≥150 個 Standard／Plus 用戶）。第三方 agent、Agent Marketplace、Data Insights 要 Standard／Plus。Classic 嘅 $21／$30 list price 只喺搜尋摘要見過，未核實。[!assume]',
-        '**Current Gemini for business plans** [!fact]:\n\n- **Team Standard** from $20 per seat per month (30-day trial, up to 5 seats on trial); **Team Premium** from $100 with 5x usage; Team plans up to 200 seats\n- **Enterprise** from $30 per seat per month: pooled quota, residency and compliance, unlimited seats\n- **Pay-as-you-go**: $0 seat fee, consumption billed; Flexible Savings Plans\n- Workspace customers get the Gemini agent in their Workspace plan\n\n**Classic editions** (what most existing customers hold): Business, Standard, Plus, Frontline (an add-on needing ≥150 Standard / Plus users). Third-party agents, Agent Marketplace and Data Insights need Standard / Plus. Classic list prices of $21 / $30 were seen only in search snippets and are unverified. [!assume]',
+        '**現行 Gemini for business plan** [!fact]：\n\n- **Team Standard** 由 $20／seat／月（30 日試用，最多 5 seat）；**Team Premium** 由 $100，5 倍用量；Team 最多 200 seat\n- **Enterprise** 由 $30／seat／月：pooled quota、residency 同合規、seat 數無上限\n- **Pay-as-you-go**：$0 seat 費，按用量；有 Flexible Savings Plan\n- Workspace 客戶喺 Workspace plan 入面已有 Gemini agent\n\n**Classic 版本**（大部分現有客戶持有）：Business、Standard、Plus、Frontline（add-on，要有 ≥150 個 Standard／Plus 用戶）。第三方 agent、Agent Marketplace、Data Insights 要 Standard／Plus。Classic 嘅 $21／$30 list price 只喺搜尋摘要見過，未核實。[!assume]',
+        '**Current Gemini for business plans** [!fact]:\n\n- **Team Standard** from $20 per seat per month (30-day trial, up to 5 seats); **Team Premium** from $100 with 5x usage; Team plans up to 200 seats\n- **Enterprise** from $30 per seat per month: pooled quota, residency and compliance, unlimited seats\n- **Pay-as-you-go**: $0 seat fee, consumption billed; Flexible Savings Plans\n- Workspace customers get the Gemini agent in their Workspace plan\n\n**Classic editions** (what most existing customers hold): Business, Standard, Plus, Frontline (an add-on needing ≥150 Standard / Plus users). Third-party agents, Agent Marketplace and Data Insights need Standard / Plus. Classic list prices of $21 / $30 were seen only in search snippets and are unverified. [!assume]',
       ),
       googleMoney: t('Seat 訂閱（可預測嘅經常性收入）加 Pay-as-you-go 用量。策略價值大過 seat 本身：佢係員工嘅入口同 agent 嘅分銷渠道，亦拉動 BigQuery 同平台用量。Google 話接近九成 Fortune 100 用緊 Gemini Enterprise（廠商數字，「用緊」嘅定義冇講）。[!fact]', 'Seat subscriptions (predictable recurring revenue) plus pay-as-you-go usage. The strategic value exceeds the seat: it is the employee front door and the distribution channel for agents, and it pulls BigQuery and platform consumption. Google says nearly 90% of the Fortune 100 use Gemini Enterprise (a vendor figure; "use" is not defined). [!fact]'),
       partnerMoney: t(
@@ -510,6 +509,6 @@ export const chapter: Chapter = {
         options: [t('好事，因為工程師快咗', 'Good, because engineers are faster'), t('壞事，因為人日少咗', 'Bad, because there are fewer person-days'), t('睇商業模式：對賣人日嘅係壓力，對賣成果同資產嘅係槓桿；partner manager 要幫 SI 轉型', 'It depends on the commercial model: pressure on those selling person-days, leverage for those selling outcomes and assets; the partner manager helps SIs make the shift'), t('冇影響，SI 主要做項目管理', 'No effect; SIs mostly do project management')],
         answer: 2, explain: t('交付成本下降，本身係中性；佢點影響 SI 取決於定價模式。識得講呢層，先顯示你明 partner 嘅 P&L。', 'Falling delivery cost is neutral in itself; its effect on an SI depends on the pricing model. Saying so shows you understand the partner\'s P&L.') },
     ] },
-    { t: 'sources', items: [S.pillars, S.names, S.overview, S.platform, S.intro, S.relnotes, S.cloudPrice, S.models, S.adk, S.search, S.gePrice, S.geFaq, S.whatsNew, S.plugins, S.wrap, S.next26, S.agy2, S.agyPrice, S.agyEnt, S.a2a, S.mcp, S.menlo, S.m365, S.frontier, S.kbg] },
+    { t: 'sources', items: [S.pillars, S.names, S.overview, S.platform, S.intro, S.relnotes, S.cloudPrice, S.models, S.adk, S.search, S.gePrice, S.geFaq, S.whatsNew, S.plugins, S.wrap, S.next26, S.agy2, S.agyPrice, S.agyEnt, S.a2a, S.mcp, S.menlo, S.m365, S.frontier] },
   ],
 };

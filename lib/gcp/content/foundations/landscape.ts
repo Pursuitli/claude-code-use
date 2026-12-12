@@ -310,8 +310,8 @@ export const chapter: Chapter = {
     { t: 'quiz', id: 'quiz:foundations/landscape', title: { zh: '章節測驗：全景', en: 'Chapter quiz: the landscape' }, questions: [
       {
         q: { zh: '一間零售商嘅 GenAI 客服 demo 好成功，但六個月後仲未上線。最可能卡喺七個階段嘅邊度？', en: 'A retailer\'s GenAI service demo was a success, yet six months later it is still not live. Where in the seven stages is it most likely stuck?' },
-        options: [{ zh: 'AI 階段：模型唔夠叻', en: 'The AI stage: the model is not good enough' }, { zh: '數據源、攝取同管治：攞唔到訂單同客戶數據，或者權限未批', en: 'Sources, ingestion and governance: order and customer data cannot be reached, or access is not approved' }, { zh: '應用階段：UI 未設計好', en: 'The application stage: the UI is not designed' }, { zh: '分析階段：dashboard 未做', en: 'The analytics stage: the dashboards are missing' }],
-        answer: 1,
+        options: [{ zh: '數據源、攝取同管治：攞唔到訂單同客戶數據，或者權限未批', en: 'Sources, ingestion and governance: order and customer data cannot be reached, or access is not approved' }, { zh: 'AI 階段：模型唔夠叻', en: 'The AI stage: the model is not good enough' }, { zh: '應用階段：UI 未設計好', en: 'The application stage: the UI is not designed' }, { zh: '分析階段：dashboard 未做', en: 'The analytics stage: the dashboards are missing' }],
+        answer: 0,
         explain: { zh: 'Demo 用樣本數據，所以證明到模型得。上生產要接真實系統紀錄同過合規，呢啲喺地圖左邊同底層。「痛喺右邊，樽頸喺左邊」係最常見嘅模式。[!conv]', en: 'A demo runs on sample data, which proves the model works. Production needs real systems of record and compliance sign-off, which sit on the left and underneath. "Pain on the right, constraint on the left" is the usual pattern. [!conv]' },
       },
       {
@@ -322,8 +322,8 @@ export const chapter: Chapter = {
       },
       {
         q: { zh: '客人話想「即時」分析。喺答應之前，你最應該先問乜？', en: 'A customer says they want "real-time" analytics. What should you ask before agreeing?' },
-        options: [{ zh: '你哋用邊個牌子嘅數據庫？', en: 'Which brand of database do you use?' }, { zh: '邊個決定需要數據新鮮到秒級，定係 15 分鐘、一個鐘都得？因為成本同複雜度差好遠', en: 'Which decision needs data fresh to the second, and would 15 minutes or an hour do? The cost and complexity differ greatly' }, { zh: '你哋有幾多個 dashboard？', en: 'How many dashboards do you have?' }, { zh: '預算有幾多？', en: 'What is the budget?' }],
-        answer: 1,
+        options: [{ zh: '你哋用邊個牌子嘅數據庫？', en: 'Which brand of database do you use?' }, { zh: '預算有幾多？', en: 'What is the budget?' }, { zh: '你哋有幾多個 dashboard？', en: 'How many dashboards do you have?' }, { zh: '邊個決定需要數據新鮮到秒級，定係 15 分鐘、一個鐘都得？因為成本同複雜度差好遠', en: 'Which decision needs data fresh to the second, and would 15 minutes or an hour do? The cost and complexity differ greatly' }],
+        answer: 3,
         explain: { zh: '新鮮度係攝取階段最主要嘅成本槓桿。欺詐攔截真係要毫秒；管理層報表好少需要。由**決定**倒推新鮮度，而唔係由技術出發。', en: 'Freshness is the main cost lever of the ingestion stage. Fraud interception really needs milliseconds; management reporting rarely does. Work back from the **decision** to the freshness, not forward from the technology.' },
       },
       {
@@ -340,14 +340,14 @@ export const chapter: Chapter = {
       },
       {
         q: { zh: '一間 SI 報價做數據平台項目，POC 用客人提供嘅 CSV 樣本兩星期做完。估生產項目工作量時，邊個因素最可能令估算錯得最離譜？', en: 'An SI is pricing a data-platform project after a two-week POC on CSV samples from the customer. Which factor is most likely to wreck the production estimate?' },
-        options: [{ zh: 'Dashboard 嘅數目', en: 'The number of dashboards' }, { zh: '真實數據源嘅數目同種類（主機、SaaS API、event），同埋邊個擁有佢哋', en: 'The number and kind of real sources (mainframe, SaaS APIs, events) and who owns them' }, { zh: '雲區域嘅選擇', en: 'The choice of cloud region' }, { zh: '用邊種程式語言', en: 'The programming language' }],
-        answer: 1,
+        options: [{ zh: '真實數據源嘅數目同種類（主機、SaaS API、event），同埋邊個擁有佢哋', en: 'The number and kind of real sources (mainframe, SaaS APIs, events) and who owns them' }, { zh: 'Dashboard 嘅數目', en: 'The number of dashboards' }, { zh: '雲區域嘅選擇', en: 'The choice of cloud region' }, { zh: '用邊種程式語言', en: 'The programming language' }],
+        answer: 0,
         explain: { zh: 'CSV 樣本跳過咗成個「數據源 + 攝取」階段。接主機、處理 SaaS rate limit、等其他 team 批權限，先係時間同成本嘅主要來源。[!conv]', en: 'A CSV sample skips the whole "sources + ingestion" stage. Connecting a mainframe, working within SaaS rate limits and waiting for other teams to grant access are where the time and money go. [!conv]' },
       },
       {
         q: { zh: '管治喺七階段地圖入面點解畫成墊喺下面嘅一層，而唔係第八個階段？', en: 'Why is governance drawn as a layer under the seven-stage map and not as an eighth stage?' },
-        options: [{ zh: '因為佢最唔重要', en: 'Because it matters least' }, { zh: '因為佢喺最後先做', en: 'Because it is done last' }, { zh: '因為每個階段都要做：源頭定擁有權、攝取時遮罩、儲存時分權限、分析同 AI 時審計', en: 'Because every stage must do it: ownership at the source, masking at ingestion, access control in storage, auditing in analytics and AI' }, { zh: '因為佢只關法律部事', en: 'Because it concerns only the legal department' }],
-        answer: 2,
+        options: [{ zh: '因為佢最唔重要', en: 'Because it matters least' }, { zh: '因為佢喺最後先做', en: 'Because it is done last' }, { zh: '因為佢只關法律部事', en: 'Because it concerns only the legal department' }, { zh: '因為每個階段都要做：源頭定擁有權、攝取時遮罩、儲存時分權限、分析同 AI 時審計', en: 'Because every stage must do it: ownership at the source, masking at ingestion, access control in storage, auditing in analytics and AI' }],
+        answer: 3,
         explain: { zh: '當管治係「最後一步」嘅項目，通常喺上線前被合規擋住。佢係橫切面，唔係一站。', en: 'Projects that treat governance as "the last step" are usually stopped by compliance just before go-live. It is a cross-cutting concern, not a station.' },
       },
     ] },
