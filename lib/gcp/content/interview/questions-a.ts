@@ -503,4 +503,169 @@ export const questions: InterviewQ[] = [
       { zh: 'Spanner 細規模其實唔貴。咁「太貴」呢個講法邊度啱、邊度唔啱？', en: 'Spanner is not actually expensive at small scale. Where is "too expensive" right and where is it wrong?' },
     ],
   },
+  {
+    id: 'prod-realtime-fraud-streaming',
+    cat: 'product',
+    q: {
+      en: "A payments company wants to score every transaction for fraud in under 100 milliseconds, and also report on fraud trends. Which Google Cloud products would you use, and is real-time actually worth it here?",
+      zh: '一間支付公司想喺 100 毫秒內為每筆交易做 fraud scoring，同時要做 fraud 趨勢報表。你會用邊啲 Google Cloud 產品？呢度做 real-time 又值唔值？',
+    },
+    assessing: {
+      zh: '面試官想睇你分唔分到 serving path 同 analytics path，知唔知 BigQuery 唔係用嚟做毫秒級 serving，同埋識唔識判斷幾時值得俾 streaming 嘅額外成本。識講「同步評分唔可以行 message queue」係 L300 嘅訊號。',
+      en: 'Whether you separate the serving path from the analytics path, know BigQuery is not a millisecond serving store, and can judge when streaming is worth its extra cost. Saying that synchronous scoring cannot go through a message queue is the L300 signal.',
+    },
+    framework: {
+      zh: '1. 先問 latency 預算係邊個定嘅、遲咗會點（決定嘅價值幾快消失）。\n2. 將需求分做同步路徑（要即刻答）同非同步路徑（可以遲啲）。\n3. 每條路揀儲存：按 key 毫秒讀 → serving store；大範圍掃描 → warehouse。\n4. 揀搬運同運算：message bus、stream processing、定係 batch。\n5. 講 real-time 嘅代價（長開嘅 compute、on-call），同埋邊部分其實 batch 就夠。',
+      en: '1. Ask who set the latency budget and what lateness costs (how fast the value of the decision decays).\n2. Split the need into a synchronous path (must answer now) and an asynchronous path (can be later).\n3. Choose storage per path: millisecond reads by key → serving store; wide scans → warehouse.\n4. Choose transport and compute: message bus, stream processing or batch.\n5. State the price of real-time (always-on compute, on-call) and which parts are fine as batch.',
+    },
+    strong: {
+      en: "Real-time is worth it for the scoring and not for the reporting, so I'd build two paths that share the same events.\n\nFraud is the textbook case for real-time because the value of the decision disappears in seconds: once the payment is authorised, the money has gone. But a hundred milliseconds end to end means the scoring call has to be synchronous. It can't sit behind a message queue, because Pub/Sub's typical latency alone is around a hundred milliseconds.\n\nSo on the hot path, the payment service calls a model endpoint directly, and the model reads precomputed features, like 'transactions on this card in the last ten minutes', from Bigtable, which returns a row by key in single-digit milliseconds. Those features are kept fresh asynchronously: every transaction is published to Pub/Sub, Dataflow computes the rolling aggregates, and writes them to Bigtable. Ravelin runs fraud detection on Bigtable in this pattern.\n\nOn the cold path, the same Pub/Sub events land in BigQuery for trend reporting and for training the next model. BigQuery answers in seconds, which is right for analysts and wrong for authorisation.\n\nThe cost to be honest about is that streaming means always-on workers and someone on call at three in the morning, and Bigtable starts at roughly 475 dollars a month per node at list before storage. If the customer only needed hourly dashboards, I'd tell them batch loads into BigQuery are free and they should skip all of this.",
+      zh: 'Real-time 用喺 scoring 係值得嘅，用喺報表就唔值，所以我會起兩條路，共用同一批 events。\n\nFraud 係 real-time 嘅教科書例子，因為個決定嘅價值幾秒內就消失：筆錢一授權就已經走咗。但係端到端一百毫秒，代表 scoring 嗰個 call 一定要同步，唔可以擺喺 message queue 後面，因為單係 Pub/Sub 嘅典型 latency 已經係一百毫秒左右。\n\n所以 hot path 上面，支付服務直接 call 一個 model endpoint，個 model 由 Bigtable 讀預先計好嘅 features，例如「呢張卡過去十分鐘嘅交易次數」，Bigtable 按 key 讀一行只需要個位數毫秒。呢啲 features 係用非同步方式保持新鮮：每筆交易 publish 去 Pub/Sub，Dataflow 計滾動嘅 aggregate，再寫入 Bigtable。Ravelin 就係用呢個模式喺 Bigtable 上面做 fraud detection。\n\nCold path 上面，同一批 Pub/Sub events 落去 BigQuery，做趨勢報表同訓練下一個 model。BigQuery 係秒級回應，對分析師啱，對授權就唔啱。\n\n要老實講嘅成本係：streaming 即係有長開嘅 workers，同埋半夜三點有人要 on call；Bigtable 按 list price 每個 node 每月大約 475 美元起，未計 storage。如果客戶只係要每小時更新嘅 dashboard，我會同佢講 batch load 入 BigQuery 係免費嘅，以上嘢全部唔使起。',
+    },
+    weak: {
+      en: "I'd use Pub/Sub to ingest the transactions in real time, Dataflow to process the stream, and BigQuery to store everything, because BigQuery supports streaming inserts and real-time analytics. Then we run the fraud model with BigQuery ML or Gemini directly on the data and show the results in Looker. Real-time is always better than batch because the business gets fresher insights, and with serverless products there's no operational overhead.",
+      why: {
+        zh: '產品名全部啱，但砌出嚟嘅架構達唔到 100 毫秒：scoring 行 Pub/Sub 再由 BigQuery 讀，latency 係秒級。佢將「real-time analytics」同「real-time serving」混為一談，完全冇 serving store。「Real-time 一定好過 batch」同「serverless 冇營運負擔」兩句都係面試官等緊你避開嘅陷阱。',
+        en: 'Every product name is right, yet the assembled design cannot hit 100 milliseconds: scoring through Pub/Sub and reading from BigQuery is seconds. It confuses real-time analytics with real-time serving and has no serving store at all. "Real-time is always better than batch" and "serverless means no operational overhead" are both traps the interviewer was waiting for you to avoid.',
+      },
+    },
+    followups: [
+      { zh: '點解唔用 Spanner 或者 Memorystore 做 feature store，而用 Bigtable？', en: 'Why Bigtable for the feature store rather than Spanner or Memorystore?' },
+      { zh: '客戶已經用緊 Kafka，你會唔會叫佢轉 Pub/Sub？', en: 'The customer already runs Kafka. Do you tell them to switch to Pub/Sub?' },
+      { zh: 'BigQuery continuous queries 可唔可以取代 Dataflow 呢一步？有咩限制？', en: 'Could BigQuery continuous queries replace the Dataflow step, and with what limits?' },
+      { zh: '你點樣同 CFO 解釋 streaming 貴過 batch 幾多、值唔值？', en: 'How do you explain to a CFO how much more streaming costs than batch and whether it pays?' },
+    ],
+  },
+  {
+    id: 'prod-nightly-pipeline-simplest-stack',
+    cat: 'product',
+    q: {
+      en: "A manufacturer wants daily finance reporting in BigQuery from Oracle ERP and Salesforce. Their team has drawn an architecture with Dataflow, Cloud Composer and Spark. What would you actually use?",
+      zh: '一間製造商想將 Oracle ERP 同 Salesforce 嘅數據放入 BigQuery 做每日財務報表。佢哋團隊畫咗一個用 Dataflow、Cloud Composer 同 Spark 嘅架構。你實際會用乜？',
+    },
+    assessing: {
+      zh: '考你會唔會跟住客戶一齊過度設計，定係識得揀最少組件嘅方案。面試官想聽到每個工具「幾時先需要」嘅界線，同埋你記唔記得 Cloud Composer 同 Dataproc 而家嘅名。',
+      en: 'Whether you over-engineer along with the customer or pick the design with the fewest parts. The interviewer wants the boundary for when each tool is actually needed, and whether you know the current names of Cloud Composer and Dataproc.',
+    },
+    framework: {
+      zh: '1. 由需求出發：幾新鮮先夠？數據幾大？團隊識咩（SQL 定 Java／Spark）？\n2. 預設 ELT：先原樣落地，再喺 warehouse 入面用 SQL 轉換。\n3. 每加一個組件都要答到「冇佢會點」。\n4. 逐個工具講佢嘅正當用途，即係幾時應該加返。\n5. 講總擁有成本：唔止 list price，仲有要人去養。',
+      en: '1. Start from the need: how fresh, how big, and what the team knows (SQL or Java/Spark).\n2. Default to ELT: land the data as is, then transform in the warehouse with SQL.\n3. Each added component must answer "what happens without it?".\n4. For each tool state its legitimate use, meaning when to add it back.\n5. Talk total cost of ownership: not only list price but people to run it.',
+    },
+    strong: {
+      en: "Much less than that. For daily finance reporting from two sources I'd use three things, and none of them is Dataflow or Spark.\n\nTo get data in: Datastream. It does change data capture from Oracle by reading the redo log, so the ERP isn't loaded with extract queries, and it has a Salesforce source as well. It lands the changes in BigQuery as raw tables.\n\nTo transform: SQL, managed in Dataform. That gives the team version control, dependencies between tables and data-quality assertions, and Dataform itself is free. You pay only for the BigQuery compute it uses. Finance logic is joins and aggregations, which is what SQL is for.\n\nTo schedule: the built-in scheduling in BigQuery pipelines is enough when everything runs inside BigQuery.\n\nThen I'd say when the other tools earn their place. Managed Service for Apache Airflow, which is the new name for Cloud Composer, is for orchestrating across many systems, for example waiting for an SAP job, then a file drop, then BigQuery. Dataflow is for genuine streaming or for transforming data before it lands. Managed Service for Apache Spark, formerly Dataproc, is for existing Spark code or heavy non-SQL processing. This customer has none of those.\n\nOne cost point to check: Datastream bills per gigabyte processed, two dollars at the first tier, and processed bytes can be several times the source size. For a truly once-a-day need, a scheduled batch load is free and might be enough. Every extra component is also a skill the team has to hire for.",
+      zh: '少好多。兩個來源嘅每日財務報表，我會用三樣嘢，入面冇 Dataflow 亦冇 Spark。\n\n入數：Datastream。佢讀 Oracle 嘅 redo log 做 change data capture，所以 ERP 唔使捱 extract query，而且佢亦有 Salesforce source。變更會落入 BigQuery 做 raw tables。\n\n轉換：用 SQL，由 Dataform 管理。團隊因此有 version control、tables 之間嘅 dependency 同數據質素 assertions，而 Dataform 本身免費，只係俾佢用到嘅 BigQuery compute。財務邏輯就係 join 同 aggregation，正正係 SQL 嘅本行。\n\n排程：如果所有嘢都喺 BigQuery 入面行，BigQuery pipelines 內置嘅排程已經夠。\n\n然後我會講其他工具幾時先值得用。Managed Service for Apache Airflow（即 Cloud Composer 嘅新名）係用嚟跨多個系統做 orchestration，例如等一個 SAP job、再等一個檔案、再行 BigQuery。Dataflow 係用喺真正嘅 streaming，或者數據落地之前要先轉換。Managed Service for Apache Spark（前稱 Dataproc）係用喺現有嘅 Spark code，或者重型嘅非 SQL 處理。呢個客戶一樣都冇。\n\n有一點成本要查：Datastream 按處理咗幾多 GB 收費，第一級每 GB 兩美元，而處理嘅 bytes 可以係源數據嘅幾倍。如果真係一日一次就夠，排程 batch load 係免費嘅，可能已經足夠。每多一個組件，亦都係團隊要請人去識嘅一樣技能。',
+    },
+    weak: {
+      en: "Their architecture sounds right to me. Dataflow is Google's unified batch and streaming engine, so it's future-proof if they want real-time later. Cloud Composer is the standard for orchestration, and Dataproc gives them Spark for heavy transformations. I'd add Dataplex for governance and Looker for the dashboards. That's the Google Cloud reference architecture for a modern data platform, and a partner can deliver it end to end.",
+      why: {
+        zh: '附和客戶嘅過度設計，仲加多兩個產品。每日報表唔需要 streaming engine，亦唔需要 Spark；「future-proof」唔係理由。產品名係舊嘅（Cloud Composer、Dataproc、Dataplex 都改咗名）。冇講 Datastream 同 Dataform 呢兩個最直接嘅答案。面試官會懷疑你係想幫 partner 賣多啲人日，而唔係幫客戶。',
+        en: 'It endorses the customer\'s over-engineering and adds two more products. Daily reporting needs neither a streaming engine nor Spark, and "future-proof" is not a reason. The product names are old (Cloud Composer, Dataproc and Dataplex have all been renamed). Datastream and Dataform, the most direct answers, are missing. The interviewer suspects you are selling partner days rather than helping the customer.',
+      },
+    },
+    followups: [
+      { zh: '客戶團隊已經識 dbt，你會叫佢轉 Dataform 咩？', en: 'The team already knows dbt. Do you tell them to switch to Dataform?' },
+      { zh: '財務話個數要同 ERP 對得上。你點樣保證同證明？', en: 'Finance says the numbers must reconcile with the ERP. How do you ensure and prove that?' },
+      { zh: '一年後佢哋想加 IoT sensor 數據，你個架構邊度要改？', en: 'A year later they want to add IoT sensor data. What changes in your design?' },
+      { zh: '作為 partner，一個咁簡單嘅架構你點賺錢？', en: 'As a partner, how do you make money on an architecture this simple?' },
+    ],
+  },
+  {
+    id: 'prod-hadoop-spark-estate',
+    cat: 'product',
+    q: {
+      en: "A telco has about 2,000 Spark and Hive jobs on an on-premises Hadoop cluster that goes out of support in 18 months. Do you rewrite everything into BigQuery, or move to Managed Service for Apache Spark?",
+      zh: '一間電訊商喺 on-premises 嘅 Hadoop cluster 上面有大約 2,000 個 Spark 同 Hive job，個 cluster 18 個月後冇 support。你會全部重寫入 BigQuery，定係搬去 Managed Service for Apache Spark？',
+    },
+    assessing: {
+      zh: '面試官想睇你處理 migration 嘅判斷力：識唔識將一個大 estate 分類處理、識唔識用死線去排次序，同埋知唔知 Lakehouse 令「先搬後改」行得通。答「全部重寫」或者「全部照搬」都係警號。',
+      en: 'Your judgement on migrations: can you segment a large estate, let the deadline set the sequence, and do you know the Lakehouse makes move-first-convert-later workable? "Rewrite all" and "lift all" are both warning signs.',
+    },
+    framework: {
+      zh: '1. 搵出硬限制（死線、凍結期、團隊技能）。\n2. 將 estate 分類：冇人用嘅、SQL 形狀嘅、真係需要 Spark 嘅。\n3. 每類配一個處理方法：退役、轉換、原樣搬。\n4. 設計一個中間狀態，令兩個引擎可以讀同一批數據，咁就唔使一次過切換。\n5. 講風險同驗證方法（新舊並行、對數）。\n6. 講對手方案幾時合理。',
+      en: '1. Find the hard constraints (deadline, freeze periods, team skills).\n2. Segment the estate: unused, SQL-shaped, genuinely needs Spark.\n3. Assign a treatment to each: retire, convert, move as is.\n4. Design an intermediate state where two engines read the same data, so there is no single cutover.\n5. Name the risk and the validation method (parallel run, reconciliation).\n6. Say when a competitor\'s option is reasonable.',
+    },
+    strong: {
+      en: "Neither as a blanket answer. With an 18-month deadline I'd segment the estate and let the deadline decide the order.\n\nStep one is an inventory. In estates like this a meaningful share of jobs turn out to feed nothing anyone uses, and those get retired, not migrated. BigQuery Migration Service has an assessment for Hive and Spark that helps with that.\n\nStep two, to get off the cluster safely: move the Spark jobs that work to Managed Service for Apache Spark, formerly Dataproc, with minimal code change, and put the data on Cloud Storage as Iceberg tables registered in the Lakehouse catalog. That matters because BigQuery and Spark can then read the same tables, so I'm not forcing a single cutover.\n\nStep three, over time: convert the Hive and Spark SQL jobs that are really just joins and aggregations into BigQuery SQL. The translation tooling does a first pass, and people validate by running old and new in parallel and comparing results. Jobs that are genuinely procedural or machine learning stay in Spark.\n\nOn cost, serverless Spark is six cents per DCU-hour at list, and clusters add about one cent per vCPU-hour on top of the VMs. Google claims its Lightning Engine is several times faster than open-source Spark, and I'd test that on their own jobs before using it in a business case.\n\nIf this team were deeply invested in Databricks already, Databricks on Google Cloud would be a reasonable landing zone too. What I'd resist is a rewrite-everything programme. Those miss deadlines.",
+      zh: '兩個都唔可以一刀切。有 18 個月死線，我會將個 estate 分類，由條死線決定次序。\n\n第一步係盤點。呢類 estate 通常有相當一部分 job，原來冇人用佢嘅產出，呢啲係退役，唔係搬。BigQuery Migration Service 有針對 Hive 同 Spark 嘅 assessment 幫到手。\n\n第二步，為咗安全離開個 cluster：將行得好嘅 Spark job 用最少嘅 code 改動搬去 Managed Service for Apache Spark（前稱 Dataproc），數據就以 Iceberg tables 形式放喺 Cloud Storage，登記喺 Lakehouse 嘅 catalog。呢點重要，因為咁樣 BigQuery 同 Spark 可以讀同一批 tables，我就唔使逼一次過切換。\n\n第三步，慢慢嚟：將本質上只係 join 同 aggregation 嘅 Hive 同 Spark SQL job 轉成 BigQuery SQL。Translation 工具做第一轉，再由人用新舊並行、對結果嘅方法去驗證。真係屬於 procedural 或者 machine learning 嘅 job 就留喺 Spark。\n\n成本方面，serverless Spark 嘅 list price 係每 DCU-hour 六仙，clusters 就喺 VM 之上每 vCPU-hour 加大約一仙。Google 聲稱佢嘅 Lightning Engine 快過開源 Spark 幾倍，我會先用客戶自己嘅 job 測過，先至擺入 business case。\n\n如果呢個團隊本身已經深度投資喺 Databricks，Databricks on Google Cloud 都係一個合理嘅落腳點。我會頂住嘅係「全部重寫」呢種計劃，呢類計劃會過咗死線都未完。',
+    },
+    weak: {
+      en: "I would recommend modernizing fully to BigQuery. Hadoop is legacy technology, and lifting and shifting it to the cloud just moves the technical debt. BigQuery is serverless, so they eliminate cluster management completely and get much better performance and built-in AI. Google has automated migration tools that convert Hive and Spark to BigQuery SQL, so with the right partner it can be done well within 18 months.",
+      why: {
+        zh: '聽落好「現代化」，但係冇做盤點就承諾 2,000 個 job 喺 18 個月內重寫，正正係 migration 失敗嘅典型開頭。佢高估咗自動轉換（Spark 嘅程式邏輯唔係全部變得做 SQL），冇中間狀態，冇驗證方法。面試官會覺得呢個人未孭過一個大型 migration 嘅交付責任。',
+        en: 'It sounds modern, but promising to rewrite 2,000 jobs in 18 months without an inventory is the classic start of a failed migration. It over-trusts automated conversion (not all Spark program logic becomes SQL), has no intermediate state and no validation method. The interviewer concludes this person has never carried delivery accountability for a large migration.',
+      },
+    },
+    followups: [
+      { zh: '客戶問：「點解唔直接去 Databricks？」你點答？', en: 'The customer asks why not simply go to Databricks. What do you say?' },
+      { zh: 'Clusters 模式同 serverless 模式，你會點揀？', en: 'Cluster mode or serverless mode: how do you choose?' },
+      { zh: '你點樣證明新平台出嘅數同舊嗰個一樣？', en: 'How do you prove the new platform produces the same numbers as the old one?' },
+      { zh: '呢個項目你會點樣向客戶報價：固定價、按人日，定係按成果？', en: 'How would you price this project: fixed, time and materials, or by outcome?' },
+    ],
+  },
+  {
+    id: 'prod-looker-data-studio-agents',
+    cat: 'product',
+    q: {
+      en: "A regional bank has forty analysts building dashboards in a free tool, three different definitions of 'active customer', and a CEO who now wants to 'chat with the data'. Looker, Data Studio, or BigQuery conversational analytics?",
+      zh: '一間區域銀行有四十個分析師用免費工具整 dashboard，「active customer」有三個唔同定義，而 CEO 而家想「同數據傾偈」。Looker、Data Studio，定係 BigQuery conversational analytics？',
+    },
+    assessing: {
+      zh: '面試官想睇你會唔會睇穿問題其實唔係工具，而係指標定義。佢亦考你識唔識三個產品嘅分工，同埋肯唔肯講「如果你哋用 Power BI，就留低」。',
+      en: 'Whether you see that the problem is metric definitions, not tooling. Also whether you know how the three products divide the work, and whether you will say "if you are on Power BI, keep it".',
+    },
+    framework: {
+      zh: '1. 先診斷：症狀（三個定義）背後係乜問題？工具定係治理？\n2. 講 AI 會放大定係解決呢個問題。\n3. 逐個選項講佢喺邊度定義指標、邊個維護、點收費。\n4. 按客戶嘅規模同預算俾一個最細可行嘅做法，同一個升級路徑。\n5. 尊重現有投資：唔好為咗賣工具而叫人換 BI。',
+      en: '1. Diagnose first: what problem sits behind the symptom (three definitions)? Tooling or governance?\n2. Say whether AI amplifies or solves that problem.\n3. For each option say where metrics are defined, who maintains them and how it is charged.\n4. Give the smallest workable approach for this customer\'s size and budget, and an upgrade path.\n5. Respect existing investment: do not make people change BI tools to sell one.',
+    },
+    strong: {
+      en: "I'd tell the CEO that the three definitions of 'active customer' are the real problem, and a chat interface will make it worse before it makes it better. Today three dashboards disagree quietly. With a chatbot, the CEO gets a confident answer and has no idea which definition produced it.\n\nSo the choice is really about where the definition lives. Data Studio, which is Looker Studio renamed back, is free and good for personal exploration, but each report carries its own logic. That's how they got here. Looker puts the definition in one governed model, LookML, and every dashboard and every conversational question resolves through it, with permissions. It's the strongest answer, and it's a platform contract priced through sales, typically one to three years, plus modelling work. BigQuery conversational analytics sits in between: you build a data agent over chosen tables with verified queries and glossary terms, and publish it into Data Studio or Gemini Enterprise.\n\nFor a bank this size I'd start small. Agree the twenty metrics the executive committee actually uses, with finance as owner. Implement them as governed views and verified queries in BigQuery, and give the CEO a data agent limited to those. If governed BI then spreads to hundreds of users or gets embedded in customer products, that's the case for Looker.\n\nAnd if the analysts are really a Power BI shop, I'd leave the BI tool alone and connect it to BigQuery. The definitions matter far more than whose charts they are.",
+      zh: '我會同 CEO 講：「active customer」有三個定義先係真正嘅問題，而一個 chat 介面會令佢先變差、後變好。今日係三個 dashboard 靜靜雞唔一致。有咗 chatbot，CEO 會收到一個好有信心嘅答案，但完全唔知係用邊個定義計出嚟。\n\n所以要揀嘅其實係：個定義擺喺邊。Data Studio（即係 Looker Studio 改返舊名）免費，做個人探索好好，但每份報表帶住自己嘅邏輯，佢哋就係咁樣去到今日呢個局面。Looker 將定義放入一個受管治嘅 model，即 LookML，每個 dashboard 同每條對話式問題都經佢解析，連埋權限。呢個係最強嘅答案，但佢係一份經 sales 報價嘅平台合約，通常一至三年，另加 modelling 嘅功夫。BigQuery conversational analytics 喺兩者中間：你喺揀定嘅 tables 上面起一個 data agent，配 verified queries 同 glossary terms，再發佈去 Data Studio 或者 Gemini Enterprise。\n\n以呢間銀行嘅規模，我會由細做起。同管理委員會傾好佢哋真係用嘅二十個指標，由財務部做 owner。喺 BigQuery 用受管治嘅 views 同 verified queries 實現，再俾 CEO 一個只限於呢啲指標嘅 data agent。之後如果受管治嘅 BI 擴展到幾百個用戶，或者要嵌入客戶產品，嗰陣就係上 Looker 嘅理由。\n\n如果啲分析師其實係用開 Power BI，我唔會掂個 BI 工具，直接將佢接去 BigQuery。定義遠比啲圖表係邊個牌子重要。',
+    },
+    weak: {
+      en: "I'd recommend Looker with Gemini. Looker is Google's enterprise BI platform with a semantic layer, and with conversational analytics the CEO can ask questions in natural language and get instant answers, with no need to wait for analysts. Gemini understands the data automatically. Data Studio is only for basic dashboards, so a bank should be on Looker. We can migrate their existing dashboards and have the CEO chatting with data in a few weeks.",
+      why: {
+        zh: '直接賣最貴嘅選項，冇診斷。「Gemini 自動明白啲數據」正正係錯嘅：三個定義嘅問題要人去決定，唔係 model 去估。「幾個星期」冇計 modelling 同傾定義嘅時間。冇提成本、冇提 BigQuery data agents 呢個中間選項、冇問佢哋而家用緊乜。面試官聽到嘅係一個 pitch，唔係一個建議。',
+        en: 'It sells the most expensive option with no diagnosis. "Gemini understands the data automatically" is exactly wrong: three definitions is a problem people must decide, not one a model guesses. "A few weeks" ignores modelling and agreeing definitions. No cost, no mention of BigQuery data agents as a middle option, no question about what they use today. The interviewer hears a pitch, not advice.',
+      },
+    },
+    followups: [
+      { zh: '邊個應該擁有「active customer」個定義？IT、財務定係業務？', en: 'Who should own the definition of "active customer": IT, finance or the business?' },
+      { zh: 'Conversational analytics 點收費？客戶會唔會有 bill shock？', en: 'How is conversational analytics charged, and could the customer get bill shock?' },
+      { zh: 'CEO 問咗一條 verified queries 覆蓋唔到嘅問題，個 agent 應該點？', en: 'The CEO asks something the verified queries do not cover. What should the agent do?' },
+      { zh: 'LookML 同 dbt 嘅 semantic layer 有咩重疊？', en: 'How does LookML overlap with a dbt semantic layer?' },
+    ],
+  },
+  {
+    id: 'prod-superapp-three-databases',
+    cat: 'product',
+    q: {
+      en: "A Southeast Asian super-app is launching a wallet. It has three kinds of data: balances and transfers across three countries, user profiles and settings that sync to the phone offline, and about 50,000 clickstream events a second for personalisation. One database or several, and which?",
+      zh: '一個東南亞 super-app 要推出電子錢包。佢有三類數據：跨三個國家嘅結餘同轉帳、要離線同步去手機嘅用戶 profile 同設定、同埋每秒大約 50,000 個用嚟做個人化嘅 clickstream events。用一個資料庫定幾個？邊幾個？',
+    },
+    assessing: {
+      zh: '考你識唔識按「數據嘅形狀同保證」而唔係按品牌去揀 operational database，同埋講唔講得出每個選擇嘅硬限制。面試官亦會留意你有冇提跨國寫入 latency 同 residency，呢啲係 ASEAN 嘅現實。',
+      en: 'Whether you choose operational databases by the shape of the data and the guarantee it needs rather than by brand, and can state the hard limit of each choice. The interviewer also listens for cross-country write latency and residency, which are ASEAN realities.',
+    },
+    framework: {
+      zh: '1. 每類數據問三條：要唔要跨行 transaction？按乜嘢存取（key、document、relational）？寫入量同增長幾大？\n2. 配引擎，並講「點解唔係另一個」。\n3. 講最細嘅成本同最大嘅限制。\n4. 加地理因素：邊度寫、邊度讀、數據可唔可以出境。\n5. 講幾時一個資料庫其實夠（唔好過早複雜化）。',
+      en: '1. Ask three questions per dataset: does it need multi-row transactions, how is it accessed (key, document, relational), how large are writes and growth?\n2. Match an engine and say why not the alternative.\n3. Give the cost floor and the main limit.\n4. Add geography: where writes happen, where reads happen, whether data may leave the country.\n5. Say when one database would in fact be enough (avoid premature complexity).',
+    },
+    strong: {
+      en: "Several, because those are three different shapes of data, and each one fails if you force it into the wrong engine.\n\nBalances and transfers need multi-row transactions that can never be wrong, and no lost data if a zone or region fails. That's Spanner. The property that matters is external consistency: if one transfer finishes before another starts, every reader everywhere sees them in that order. Spanner gets that by using very accurate clocks and briefly waiting out the clock uncertainty before a commit becomes visible. Two cautions. A multi-region setup needs the top edition and costs roughly three times a regional one, and writes still go through a leader region, so distant users pay latency. And three countries may mean three residency rules, so this could be three regional instances rather than one.\n\nProfiles and settings with offline sync are documents accessed from a mobile client. Firestore does that natively: real-time listeners, a local cache, no servers, pay per read and write.\n\nClickstream at fifty thousand writes a second is high-volume, key-based and doesn't need transactions. That's Bigtable. At around fourteen thousand writes a second per node, that's four or five nodes, and the design work is the row key. From there it flows to BigQuery for analysis.\n\nWhat I wouldn't do is put clickstream in Spanner or balances in Bigtable, which only has single-row transactions. And if this were one country at modest volume, I'd say AlloyDB or Cloud SQL for the wallet and add the others when the load demands it.",
+      zh: '幾個，因為嗰三類數據係三種唔同形狀，夾硬塞入錯嘅引擎，每一類都會出事。\n\n結餘同轉帳需要永遠唔可以錯嘅跨行 transaction，而且一個 zone 或者 region 壞咗都唔可以唔見數據。呢個係 Spanner。關鍵嘅特性叫 external consistency：如果一筆轉帳喺另一筆開始之前完成，任何地方嘅讀者都會見到佢哋係呢個次序。Spanner 嘅做法係用非常準確嘅時鐘，喺 commit 俾人見到之前，等埋時鐘嘅誤差範圍過咗先。兩個提醒。Multi-region 設定要用最高嘅 edition，成本大約係 regional 嘅三倍，而且寫入仍然要經 leader region，離得遠嘅用戶要捱 latency。另外，三個國家可能代表三套 residency 規則，所以有可能係三個 regional instance，而唔係一個。\n\nProfile 同設定要離線同步，即係由手機 client 存取嘅 documents。Firestore 原生就做到：real-time listeners、本地 cache、冇 server、按讀寫次數收費。\n\n每秒五萬次寫入嘅 clickstream 係高流量、按 key 存取、唔需要 transaction。呢個係 Bigtable。每個 node 大約每秒一萬四千次寫入，即係四至五個 node，設計功夫在於 row key。之後再流去 BigQuery 做分析。\n\n我唔會做嘅係將 clickstream 放入 Spanner，或者將結餘放入 Bigtable，因為 Bigtable 只有 single-row transaction。如果只係一個國家、流量一般，我會話錢包用 AlloyDB 或者 Cloud SQL，其他嘅等負載去到先加。',
+    },
+    weak: {
+      en: "I'd keep it simple and use Spanner for everything. Spanner is Google's flagship database: it's relational, globally distributed and scales infinitely, and now it's multi-model with graph, vector and search, so it can handle transactions, profiles and events in one place. One database means less complexity and lower cost. With multi-region configuration users in all three countries get low latency and 99.999 percent availability.",
+      why: {
+        zh: '「一個資料庫搞掂晒」聽落簡單，但每一類都用錯咗：clickstream 放 Spanner 貴而冇必要，離線同步 Spanner 冇，multi-region 唔會令三個國家嘅寫入都低 latency（寫入要經 leader region）。完全冇諗 residency。「Multi-model」被當成萬能。面試官嘅結論：識背 Spanner 嘅賣點，唔識佢嘅限制。',
+        en: '"One database for everything" sounds simple but misplaces each dataset: clickstream in Spanner is costly and unnecessary, Spanner has no offline sync, and multi-region does not give low-latency writes in all three countries (writes go through a leader region). Residency is not considered. "Multi-model" is treated as universal. The interviewer concludes: knows Spanner\'s selling points, not its limits.',
+      },
+    },
+    followups: [
+      { zh: '其中一個國家規定金融數據唔可以出境，你個 Spanner 設計點改？', en: 'One country requires financial data to stay in-country. How does your Spanner design change?' },
+      { zh: 'Bigtable 個 row key 你會點設計？設計錯咗會點？', en: 'How would you design the Bigtable row key, and what happens if it is wrong?' },
+      { zh: '初創階段得一萬個用戶，你仲會唔會咁砌？', en: 'At launch with ten thousand users, would you still build it this way?' },
+      { zh: '錢包結餘可唔可以用 Firestore？點解得或者唔得？', en: 'Could wallet balances live in Firestore? Why or why not?' },
+    ],
+  },
 ];
