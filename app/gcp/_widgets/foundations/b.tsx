@@ -447,7 +447,7 @@ const EVENTS: [number, number][] = [
   [17.4, 17.41], [18.2, 18.21], [18.8, 18.81], [19.4, 25.0], [19.7, 19.71],
 ];
 const T0 = 8; const T1 = 26; const DAY_END = 20; const NIGHTLY = 24;
-const hh = (h: number) => { const x = ((h % 24) + 24) % 24; const m = Math.round((x - Math.floor(x)) * 60); return `${String(Math.floor(x)).padStart(2, '0')}:${String(m).padStart(2, '0')}${h >= 24 ? ' +1d' : ''}`; };
+const hh = (h: number) => { const m = Math.round(h * 60); const d = ((m % 1440) + 1440) % 1440; return `${String(Math.floor(d / 60)).padStart(2, '0')}:${String(d % 60).padStart(2, '0')}${m >= 1440 ? ' +1d' : ''}`; };
 
 type BMode = 'batch' | 'micro' | 'stream';
 
