@@ -15,3 +15,6 @@ tsconfig.tsbuildinfo
 # Third-party figure images are fetched, not committed (scripts/fetch-figures.mjs)
 public/figures/*
 !public/figures/CREDITS.md
+
+# DuckDB-WASM runtime is copied from node_modules at build time (scripts/copy-duckdb.mjs)
+public/gcp/duckdb/
