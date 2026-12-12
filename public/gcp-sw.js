@@ -1,6 +1,7 @@
 /* Offline support for /gcp. Registered with scope /gcp/; the "download for offline"
    button fills the cache, and this worker answers from it when the network is gone. */
 const CACHE = 'gcp-offline-v1';
+// v2 2026-12-12: assets keyed by path
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
@@ -35,7 +36,9 @@ self.addEventListener('fetch', (e) => {
   if (url.searchParams.has('_rsc') || req.headers.get('RSC')) return;
 
   if (isAsset(url)) {
-    e.respondWith(fromCache(req).then((hit) => hit || fetch(req).then((res) => save(req, res))));
+    // Hashed files never change, and the host appends a deployment tag (?dpl=...) to their
+    // URLs, so they are stored and looked up by path alone.
+    e.respondWith(fromCache(url.pathname).then((hit) => hit || fetch(req).then((res) => save(url.pathname, res))));
     return;
   }
   if (url.pathname === '/gcp' || url.pathname.startsWith('/gcp/')) {
