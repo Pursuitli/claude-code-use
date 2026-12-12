@@ -1,0 +1,495 @@
+import type { Chapter } from '../../types';
+
+export const chapter: Chapter = {
+  id: 'foundations/governance',
+  title: { zh: '管治：目錄、血緣、質量、主權', en: 'Governance: catalog, lineage, quality, sovereignty' },
+  summary: {
+    zh: '數據平台起好之後，企業要答到五條問題：我哋有咩數據？呢個數由邊度嚟？邊個可以睇？可以放喺邊、受邊個法律管？信唔信得過？以前呢啲係合規部嘅事；而家 AI agent 要靠同一套答案先至唔會答錯。',
+    en: 'Once the platform exists, an enterprise must answer five questions: what data do we have, where did this number come from, who may see it, where may it live and under whose law, and can we trust it? These used to belong to compliance; now AI agents depend on the same answers to avoid being wrong.',
+  },
+  minutes: 30,
+  outcomes: [
+    { zh: '分清 technical metadata 同 business metadata，並解釋點解 AI agent 需要目錄做 context', en: 'Separate technical from business metadata and explain why AI agents need the catalog as context' },
+    { zh: '用 column-level 血緣做影響分析，並同銀行客人講清楚佢同 BCBS 239 嘅關係', en: 'Use column-level lineage for impact analysis and explain its link to BCBS 239 to a bank' },
+    { zh: '用 RBAC、ABAC、row-level、column-level 同 masking 設計一張表嘅權限', en: 'Design access to one table with RBAC, ABAC, row-level and column-level security and masking' },
+    { zh: '分清 residency、sovereignty 同 localisation，並識得問「條 key 喺邊個手」', en: 'Tell residency, sovereignty and localisation apart, and know to ask who holds the keys' },
+    { zh: '將「數據質量」拆成六個可以量度嘅維度，並連返去 AI 答案嘅可信度', en: 'Break “data quality” into six measurable dimensions and connect it to the reliability of AI answers' },
+  ],
+  blocks: [
+    { t: 'p', body: {
+      zh: '你喺 fintech 見過審計：審計師指住報表上一個數，問「呢個數點計出嚟、邊個改過、邊個睇過」。數據管治就係令呢三條問題可以喺幾分鐘內答到，而唔係幾個星期。呢章五個概念係同一套系統嘅五個面。',
+      en: 'You have sat through audits in fintech: the auditor points at one number on a report and asks how it was calculated, who changed it and who has seen it. Data governance is what makes those three questions answerable in minutes rather than weeks. The five concepts here are five faces of one system.',
+    } },
+    { t: 'flow', d: {
+      title: { zh: '管治唔係一個步驟，係橫跨成條數據流嘅一層', en: 'Governance is not a step; it is a layer across the whole data flow' },
+      cols: [
+        { label: { zh: '數據流', en: 'Data flow' }, nodes: [
+          { id: 'src', label: { zh: '來源系統', en: 'Sources' }, kind: 'source' },
+          { id: 'pipe', label: { zh: '管道', en: 'Pipelines' }, kind: 'transform' },
+          { id: 'wh', label: { zh: '倉／湖倉', en: 'Warehouse' }, kind: 'store' },
+          { id: 'use', label: { zh: 'BI 同 AI agent', en: 'BI and AI agents' }, kind: 'ai' },
+        ] },
+        { label: { zh: '管治層收集', en: 'Governance collects' }, nodes: [
+          { id: 'cat', label: { zh: '目錄', en: 'Catalog' }, sub: { zh: '有咩、咩意思', en: 'what exists, what it means' }, kind: 'gov', note: { zh: '由每個系統自動收集 schema 同統計，再加上人寫嘅定義同負責人。', en: 'Harvests schemas and statistics from every system automatically, then adds human-written definitions and owners.' } },
+          { id: 'lin', label: { zh: '血緣', en: 'Lineage' }, sub: { zh: '由邊度嚟、去邊', en: 'where from, where to' }, kind: 'gov', note: { zh: '由管道同查詢 log 推導出「邊個欄位由邊個欄位計出嚟」。', en: 'Derived from pipeline and query logs: which column was computed from which.' } },
+          { id: 'dq', label: { zh: '質量', en: 'Quality' }, sub: { zh: '信唔信得過', en: 'can it be trusted' }, kind: 'gov', note: { zh: '對數據行規則同異常偵測，結果寫返入目錄。', en: 'Runs rules and anomaly detection on the data and writes results back to the catalog.' } },
+        ] },
+        { label: { zh: '管治層執行', en: 'Governance enforces' }, nodes: [
+          { id: 'acc', label: { zh: '存取政策', en: 'Access policy' }, sub: { zh: '邊個睇到咩', en: 'who sees what' }, kind: 'gov', note: { zh: '按分類同身份屬性決定 row、欄位、遮罩。喺查詢嗰一刻執行。', en: 'Decides rows, columns and masking from classification and identity attributes. Enforced at query time.' } },
+          { id: 'sov', label: { zh: '地點同密鑰', en: 'Location and keys' }, sub: { zh: '放喺邊、邊個解到密', en: 'where it sits, who can decrypt' }, kind: 'gov', note: { zh: '限制數據同處理留喺指定地區，並控制加密密鑰由邊個持有。', en: 'Keeps data and processing in permitted regions and controls who holds the encryption keys.' } },
+          { id: 'aud', label: { zh: '審計紀錄', en: 'Audit log' }, sub: { zh: '邊個做過咩', en: 'who did what' }, kind: 'gov', note: { zh: '每次存取同每次政策改動都留紀錄，審計時攞得出。', en: 'Every access and every policy change is recorded and can be produced on demand.' } },
+        ] },
+      ],
+      edges: [
+        { from: 'src', to: 'cat', dashed: true }, { from: 'pipe', to: 'lin', dashed: true }, { from: 'wh', to: 'dq', dashed: true },
+        { from: 'cat', to: 'acc' }, { from: 'lin', to: 'aud' }, { from: 'dq', to: 'acc' }, { from: 'cat', to: 'sov' },
+        { from: 'use', to: 'cat', dashed: true, label: { zh: 'agent 讀 context', en: 'agents read context' } },
+      ],
+      caption: { zh: '左邊係前四章講過嘅數據流。中間係管治層**知道**嘅嘢，右邊係佢**執行**嘅嘢。你會喺 Module 2 見到 Knowledge Catalog（前稱 Dataplex Universal Catalog）做中間嗰一欄。', en: 'On the left is the data flow from the first four chapters. In the middle is what the governance layer **knows**; on the right, what it **enforces**. In Module 2 you will meet Knowledge Catalog (formerly Dataplex Universal Catalog) in the middle column.' },
+    } },
+
+    { t: 'h', id: 'catalog', text: { zh: '一、數據目錄', en: '1. Data catalog' } },
+    { t: 'concept', c: {
+      id: 'data-catalog',
+      title: { zh: '數據目錄', en: 'Data catalog' },
+      en: 'Data catalog',
+      oneLine: { zh: '一個可以搜尋嘅清單，記低公司有咩數據、每樣係咩意思、邊個負責、信唔信得過。', en: 'A searchable inventory of what data the company has, what each item means, who owns it and whether it can be trusted.' },
+      plain: {
+        zh: '目錄存嘅係 **[[metadata|metadata]]（關於數據嘅數據）**，分兩種：\n\n- **Technical metadata**：機器知道嘅嘢。表名、欄位、類型、分區、大細、幾時更新、邊個查過。可以自動收集。\n- **Business metadata**：人先知道嘅嘢。「`cust_stat = 3` 即係休眠戶口」、呢張表嘅負責人係邊個、呢個欄位係個人資料、「活躍客戶」嘅官方定義係過去 90 日有交易。要人寫，或者而家越來越多由 AI 起稿、人審批。\n\n**[[business-glossary|Business glossary]]** 係入面最值錢嘅部分：全公司對一個詞嘅統一定義，再連去實際嘅表同欄位。冇咗佢，財務同市場部各有一個「收入」，會議就用嚟拗數。\n\n**點解 AI agent 而家需要佢**：一個 agent 接到「上季活躍客戶有幾多？」，佢要知道用邊張表（有十七張都叫 customer）、邊個欄位、「活躍」點定義、數據夠唔夠新。呢啲答案唔喺數據入面，喺 metadata 入面。目錄由「俾人搵數據嘅工具」變成「俾 agent 嘅 context 來源」，呢個係近兩年最大嘅定位轉變。',
+        en: 'A catalog stores **[[metadata|metadata]] (data about data)**, of two kinds:\n\n- **Technical metadata**: what machines know. Table names, columns, types, partitioning, size, last update, who queried it. Harvested automatically.\n- **Business metadata**: what only people know. “`cust_stat = 3` means a dormant account”, who owns this table, that this column is personal data, that the official definition of “active customer” is a transaction in the past 90 days. Written by people, or increasingly drafted by AI and approved by people.\n\nThe **[[business-glossary|business glossary]]** is the most valuable part: one agreed definition per term for the whole company, linked to the actual tables and columns. Without it finance and marketing each have their own “revenue” and meetings are spent arguing about numbers.\n\n**Why AI agents now need it**: an agent asked “how many active customers last quarter?” must know which table to use (seventeen are called customer), which column, how “active” is defined, and whether the data is fresh enough. None of that is in the data; it is in the metadata. The catalog has moved from “a tool for people to find data” to “the context source for agents”, the biggest repositioning of the past two years.',
+      },
+      analogy: {
+        zh: '圖書館目錄。書架上嘅書係數據；目錄卡係 metadata：書名、作者、放喺邊個架。冇目錄嘅圖書館，藏書再多都係廢。\n\n比喻唔準嘅地方：圖書館嘅書唔會自己改內容，亦唔會每晚多幾千本。數據目錄一定要自動同步，人手維護嘅目錄幾個月就過時，然後冇人再信。',
+        en: 'A library catalogue. The books on the shelves are the data; the catalogue cards are metadata: title, author, shelf location. A library without a catalogue is useless however large the collection.\n\nWhere the analogy breaks: library books do not rewrite themselves, and thousands do not arrive every night. A data catalog must synchronise automatically; a hand-maintained one is stale within months and then nobody trusts it.',
+      },
+      bridge: {
+        zh: '你寫過 function calling 嘅 tool description 同 system prompt：模型揀啱工具、填啱參數，全靠嗰幾句描述寫得好。數據目錄之於 data agent，就係 tool description 之於 LLM。一張表嘅欄位叫 `c1`、`c2`、`flg_x`，冇描述，agent 就只可以估，而佢估錯嗰陣會講得好有信心。',
+        en: 'You have written tool descriptions and system prompts for function calling: the model picks the right tool and fills in the right arguments only because those few sentences are good. A data catalog is to a data agent what a tool description is to an LLM. A table whose columns are `c1`, `c2`, `flg_x` with no descriptions leaves the agent guessing, and it guesses with great confidence.',
+      },
+      flow: {
+        title: { zh: '一個 agent 答數據問題之前要查嘅嘢', en: 'What an agent looks up before answering a data question' },
+        cols: [
+          { label: { zh: '問題', en: 'Question' }, nodes: [{ id: 'u', label: { zh: '用戶', en: 'User' }, sub: { zh: '「活躍客戶幾多？」', en: '“active customers?”' }, kind: 'app' }] },
+          { label: 'Agent', nodes: [{ id: 'ag', label: 'Data agent', kind: 'ai', note: { zh: '唔係直接寫 SQL，而係先去目錄搵 context。', en: 'Does not write SQL straight away; it fetches context from the catalog first.' } }] },
+          { label: { zh: '目錄提供', en: 'Catalog supplies' }, nodes: [
+            { id: 'g', label: 'Glossary', sub: { zh: '「活躍」嘅定義', en: 'definition of “active”' }, kind: 'gov', note: { zh: '官方定義：過去 90 日有至少一筆已結算交易。', en: 'Official definition: at least one settled transaction in the past 90 days.' } },
+            { id: 't', label: { zh: '認證表', en: 'Certified table' }, sub: { zh: '用邊張', en: 'which one to use' }, kind: 'gov', note: { zh: '十七張 customer 表入面，只有一張標記咗「已認證、可用於對外報告」。', en: 'Of seventeen customer tables only one is marked “certified, fit for external reporting”.' } },
+            { id: 'fq', label: { zh: '新鮮度同質量', en: 'Freshness, quality' }, sub: { zh: '信唔信得過', en: 'can it be trusted' }, kind: 'gov', note: { zh: '最後更新時間同最近一次質量檢查結果。唔合格就應該講出嚟，而唔係照答。', en: 'Last refresh time and the latest quality check result. If it failed, the agent should say so rather than answer anyway.' } },
+            { id: 'pol', label: { zh: '政策', en: 'Policy' }, sub: { zh: '呢個用戶睇得咩', en: 'what this user may see' }, kind: 'gov', note: { zh: 'Agent 用用戶嘅身份查詢，所以只見到用戶本身有權見嘅 row 同欄位。', en: 'The agent queries as the user, so it sees only the rows and columns the user is entitled to.' } },
+          ] },
+          { label: { zh: '執行', en: 'Execute' }, nodes: [{ id: 'sql', label: 'SQL', sub: { zh: '行喺數據倉', en: 'runs on the warehouse' }, kind: 'store' }] },
+          { label: { zh: '答案', en: 'Answer' }, nodes: [{ id: 'ans', label: { zh: '答案 + 出處', en: 'Answer + provenance' }, kind: 'analytics', note: { zh: '好嘅答案會附上用咗邊張表、邊個定義、數據幾時更新。', en: 'A good answer states which table, which definition and how fresh the data is.' } }] },
+        ],
+        edges: [
+          { from: 'u', to: 'ag' }, { from: 'ag', to: 'g', dashed: true }, { from: 'ag', to: 't', dashed: true }, { from: 'ag', to: 'fq', dashed: true }, { from: 'ag', to: 'pol', dashed: true },
+          { from: 'g', to: 'sql' }, { from: 't', to: 'sql' }, { from: 'sql', to: 'ans', animated: true },
+        ],
+      },
+      example: {
+        zh: '[!illus] 一間保險公司有 4,200 張表，三個團隊各自計「續保率」，三個答案：81%、84%、78%。分別在於計唔計寬限期內嘅保單。佢哋推出一個內部 agent 俾管理層問數，第一個星期就被 CFO 發現同一條問題兩日有兩個答案。修正方法唔係換模型，而係喺 glossary 定義一個官方「續保率」，連去一張認證表，並令 agent 只可以用認證資產回答指標類問題。',
+        en: '[!illus] An insurer has 4,200 tables and three teams each computing “renewal rate”, with three answers: 81%, 84%, 78%. The difference is whether policies inside the grace period count. They launch an internal agent for executives and within a week the CFO gets two answers to one question on two days. The fix was not a different model: define one official “renewal rate” in the glossary, link it to a certified table, and restrict the agent to certified assets for metric questions.',
+      },
+      why: {
+        zh: '三個原因：分析師花喺「搵數據同確認信唔信得過」嘅時間通常多過分析本身；監管要求你知道個人資料喺邊；而家再加一個：冇 metadata 嘅數據，AI 用唔到，或者用錯。',
+        en: 'Three reasons: analysts typically spend more time finding data and checking whether to trust it than analysing it; regulators require you to know where personal data sits; and now a third: data without metadata is unusable, or misused, by AI.',
+      },
+      relates: [
+        { label: { zh: '血緣（下一節）', en: 'Lineage (next section)' }, note: { zh: '目錄講「有咩」，血緣講「點樣連埋」。通常係同一個產品嘅兩個功能。', en: 'The catalog says what exists; lineage says how it connects. Usually two functions of one product.' } },
+        { label: { zh: 'Semantic layer', en: 'Semantic layer' }, note: { zh: 'Glossary 用文字定義指標；semantic layer 將定義變成可以執行嘅計算邏輯。', en: 'A glossary defines a metric in words; a semantic layer turns the definition into executable logic.' } },
+        { label: { zh: 'Module 5：AI 數據就緒度', en: 'Module 5: AI data readiness' }, note: { zh: 'Agent 項目失敗，好多時係 metadata 未準備好，唔係模型唔夠好。', en: 'Agent projects often fail because the metadata is not ready, not because the model is weak.' }, href: '/gcp/ai/governance/' },
+      ],
+      misconceptions: [
+        { wrong: { zh: '買咗目錄工具，就有咗數據目錄。', en: 'Buying a catalog tool gives you a data catalog.' }, right: { zh: '工具只會自動填 technical metadata。Business metadata（定義、負責人、認證）係組織工作，冇人負責就永遠係空嘅。大部分目錄項目死喺呢度。', en: 'The tool fills in technical metadata automatically. Business metadata (definitions, owners, certification) is organisational work, and with no one accountable it stays empty. Most catalog projects die here.' } },
+        { wrong: { zh: '有咗 LLM，agent 睇 schema 就識寫啱嘅 SQL，唔使目錄。', en: 'With an LLM the agent can write correct SQL from the schema alone; no catalog needed.' }, right: { zh: 'Schema 話你知有咩欄位，冇話你知邊張表先係官方、「活躍」點定義、邊個欄位已經停用。SQL 語法啱同答案啱係兩回事。', en: 'A schema tells you which columns exist, not which table is official, how “active” is defined, or which column is deprecated. Syntactically valid SQL and a correct answer are different things.' } },
+        { wrong: { zh: '目錄係 IT 嘅文件工作。', en: 'A catalog is IT documentation work.' }, right: { zh: '定義「收入」同「活躍客戶」係業務決定。IT 可以營運個工具，但內容要業務負責人簽名。', en: 'Defining “revenue” and “active customer” is a business decision. IT can run the tool, but the content needs a business owner’s signature.' } },
+      ],
+      levels: {
+        l100: { zh: '數據目錄就係公司數據嘅搜尋引擎加字典：搵到數據、知道佢咩意思、知道搵邊個問。', en: 'A data catalog is a search engine plus a dictionary for company data: find it, know what it means, know whom to ask.' },
+        l200: { zh: '兩層：自動收集嘅 technical metadata（schema、統計、使用量、血緣），同人手或者 AI 輔助嘅 business metadata（描述、glossary、負責人、分類、認證狀態）。價值來自將兩層連埋：一個業務詞連去實際欄位，一個分類標籤觸發存取政策。取捨：收集範圍越闊越有用，但跨雲、跨工具嘅 connector 質素參差。', en: 'Two layers: automatically harvested technical metadata (schema, statistics, usage, lineage) and human or AI-assisted business metadata (descriptions, glossary, owners, classification, certification status). The value comes from linking the layers: a business term points at real columns, and a classification tag triggers an access policy. Trade-off: the wider the harvesting the more useful it is, but connectors across clouds and tools vary in quality.' },
+        l300: { zh: '失敗模式：(1) **metadata 腐爛**：描述寫完冇人更新，比冇描述更危險，因為 agent 會信；要有「最後驗證日期」同負責人。(2) **AI 生成嘅描述**：可以大規模補空白，但係由欄位名同樣本數據推斷出嚟，可能自信地錯；應該標記為未經審核。(3) **重複資產**：同一個概念有十幾張近似嘅表，搜尋排序同「認證」標記先至係真正幫到手嘅功能。(4) **agent 存取方式**：語義搜尋加結構化查詢 API，而家亦有經 MCP server 暴露目錄；要留意 agent 攞到嘅 metadata 本身都可能敏感（欄位名會洩漏業務）。[!fact] Knowledge Catalog 嘅自動收集涵蓋 BigQuery、AlloyDB、Spanner、Cloud Storage 同 Looker 等，並提供 MCP server 俾 agent 用。', en: 'Failure modes: (1) **metadata rot**: descriptions written once and never updated are more dangerous than none, because an agent believes them; keep a last-verified date and an owner. (2) **AI-generated descriptions** fill gaps at scale but are inferred from column names and sample data and can be confidently wrong; mark them as unreviewed. (3) **Duplicate assets**: a dozen near-identical tables for one concept, where search ranking and a “certified” flag are the features that really help. (4) **How agents get access**: semantic search plus a structured lookup API, and now catalogs exposed through an MCP server; note that the metadata itself can be sensitive (column names leak business facts). [!fact] Knowledge Catalog harvests automatically from BigQuery, AlloyDB, Spanner, Cloud Storage and Looker among others, and offers an MCP server for agents.' },
+      },
+      money: {
+        google: { zh: '[!fact] 目錄本身收費好低（Knowledge Catalog 嘅搜尋同 API call 免費，自動收集嘅 technical metadata 免費儲存）。[!assume] 佢嘅商業作用係令更多數據用得著，推動倉同 AI 嘅消耗，並提高客人搬走嘅成本。', en: '[!fact] The catalog itself is cheap (Knowledge Catalog search and API calls are free; auto-harvested technical metadata is stored free). [!assume] Its commercial role is to make more data usable, driving warehouse and AI consumption, and to raise the cost of leaving.' },
+        partner: { zh: '[!conv] 工具平，但填內容貴：glossary 工作坊、數據負責人制度、分類同認證流程，係以人日計嘅顧問服務，亦係 SI 行業知識最有用嘅地方。', en: '[!conv] The tool is cheap but filling it is not: glossary workshops, an ownership model, classification and certification processes are advisory work billed in days, and where an SI’s industry knowledge counts most.' },
+      },
+      say: 'A catalog used to be a search tool for analysts. Its job now is to be the context layer for agents: which table is authoritative, what the business terms mean, and whether the data is fresh. If that metadata is missing, the agent will still answer, and that is the problem.',
+      check: {
+        q: { zh: '客人個 data agent 對「上月收入」嘅答案同財務報表差 6%。模型同 SQL 語法都冇問題。你最先查咩？', en: 'A customer’s data agent gives a “last month’s revenue” figure 6% away from the finance report. The model and the SQL syntax are fine. What do you check first?' },
+        options: [
+          { zh: '換一個更大嘅模型', en: 'Switch to a larger model' },
+          { zh: 'Agent 用咗邊張表同邊個「收入」定義，同財務嘅官方定義係咪同一個', en: 'Which table and which definition of “revenue” the agent used, and whether it matches finance’s official one' },
+          { zh: '數據倉嘅 CPU 夠唔夠', en: 'Whether the warehouse has enough CPU' },
+          { zh: '將 temperature 調到 0', en: 'Set the temperature to 0' },
+        ],
+        answer: 1,
+        explain: { zh: '6% 呢種穩定嘅差距幾乎一定係定義問題（含唔含退款、稅、未結算交易），唔係模型隨機性。呢個係 metadata 問題：glossary 要有官方定義，並指去一張認證表。', en: 'A steady 6% gap is almost always a definition problem (refunds, tax, unsettled transactions included or not), not model randomness. It is a metadata problem: the glossary needs the official definition and a pointer to one certified table.' },
+      },
+    } },
+
+    { t: 'h', id: 'lineage', text: { zh: '二、數據血緣', en: '2. Data lineage' } },
+    { t: 'concept', c: {
+      id: 'data-lineage',
+      title: { zh: '數據血緣', en: 'Data lineage' },
+      en: 'Data lineage',
+      oneLine: { zh: '一張圖，記低每份數據由邊度嚟、經過咩轉換、去咗邊。', en: 'A map of where every piece of data came from, what transformed it and where it went.' },
+      plain: {
+        zh: '血緣有兩個精細度：\n\n- **Table-level**：表 A 餵表 B。容易收集，但太粗：改咗 A 入面一個欄位，佢會話 B 成張表、同 B 下游所有嘢都受影響。\n- **Column-level**：`mart.net_revenue` 係由 `stg.amount_hkd` 同 `stg.status` 計出嚟。精確好多，但要解析每一句 SQL 同每個管道嘅邏輯先做到。\n\n兩個方向，兩種用途：\n\n- **向下游（[[impact-analysis|impact analysis]]）**：我改呢個欄位，邊啲報表、模型、agent 會壞？\n- **向上游（溯源／provenance）**：呢個報表上嘅數，係由邊啲來源系統嘅邊啲欄位計出嚟？\n\n**監管可追溯性**：[!fact] 巴塞爾委員會 2013 年 1 月發表嘅 [[bcbs-239|BCBS 239]]（《有效風險數據匯總同風險報告原則》）有 14 條原則，要求銀行嘅風險數據準確、完整、及時、可以適應新要求，最初針對全球系統重要性銀行。[!conv] 文件本身冇用「lineage」呢個字，但業界同監管機構普遍認為：要證明一個風險數字準確同完整，你就要示範到佢由來源到報告嘅完整路徑，所以血緣成為咗 BCBS 239 項目嘅標準交付物。',
+        en: 'Lineage comes at two levels of detail:\n\n- **Table-level**: table A feeds table B. Easy to capture but coarse: change one column in A and it says all of B, and everything downstream of B, is affected.\n- **Column-level**: `mart.net_revenue` is computed from `stg.amount_hkd` and `stg.status`. Far more precise, but it requires parsing every SQL statement and every pipeline’s logic.\n\nTwo directions, two uses:\n\n- **Downstream ([[impact-analysis|impact analysis]])**: if I change this column, which reports, models and agents break?\n- **Upstream (provenance)**: which columns in which source systems produced this number on the report?\n\n**Regulatory traceability**: [!fact] [[bcbs-239|BCBS 239]] (“Principles for effective risk data aggregation and risk reporting”), published by the Basel Committee in January 2013, sets 14 principles requiring banks’ risk data to be accurate, complete, timely and adaptable, aimed first at global systemically important banks. [!conv] The text does not use the word “lineage”, but industry and supervisors broadly take the view that proving a risk number is accurate and complete means demonstrating its full path from source to report, which is why lineage became a standard deliverable of BCBS 239 programmes.',
+      },
+      analogy: {
+        zh: '食物溯源。超市一包沙律出事，要答兩條問題：呢包嘅菜嚟自邊個農場（向上游）？同一個農場嘅菜仲去咗邊啲產品、邊啲分店（向下游）？有溯源，回收一個批次；冇溯源，全部下架。\n\n比喻唔準嘅地方：食物只係搬運同混合；數據喺每一步都會被**計算**，所以血緣唔只要記「由邊度嚟」，仲要記「點計出嚟」。',
+        en: 'Food traceability. A bag of salad is contaminated and two questions follow: which farm did these leaves come from (upstream), and which other products and stores received leaves from that farm (downstream)? With traceability you recall one batch; without it you clear the shelves.\n\nWhere the analogy breaks: food is only moved and mixed; data is **computed** at every step, so lineage must record not only where it came from but how it was calculated.',
+      },
+      bridge: {
+        zh: '你用過 stack trace 同 dependency graph。血緣就係數據嘅 dependency graph：`npm why <package>` 話你知點解有呢個依賴，向上游血緣話你知點解有呢個數。改一個共用 library 之前你會睇邊個 service 用緊佢，向下游血緣就係呢件事。對 LLM app 嚟講，佢等於 citation：答案引用邊份文件；血緣將呢條鏈再推上去，去到文件入面個數由邊度嚟。',
+        en: 'You have used stack traces and dependency graphs. Lineage is the dependency graph of data: `npm why <package>` tells you why a dependency exists, upstream lineage tells you why a number exists. Before changing a shared library you check which services use it; downstream lineage is that check. For LLM apps it is the equivalent of citations: the answer cites a document, and lineage pushes the chain further up to where the number in that document came from.',
+      },
+      widget: 'foundations/lineage',
+      example: {
+        zh: '[!illus] 一間銀行嘅核心系統升級，將交易狀態由 `SETTLED` 改名做 `COMPLETED`。冇人通知數據團隊。當晚所有管道照樣成功，但 mart 入面嘅 filter 仲搵緊 `SETTLED`，淨收入變咗零。第二朝 CFO 嘅 dashboard 同管理層個 agent 一齊報「收入跌 100%」。有 column-level 血緣嘅話，核心系統團隊改之前就會見到 `status` 下游有一個 mart 指標、兩個 dashboard 指標同兩條 agent 答案，知道要通知邊個。喺上面個圖撳 `status` 睇下。',
+        en: '[!illus] A bank’s core system upgrade renames the transaction status `SETTLED` to `COMPLETED`. Nobody tells the data team. That night every pipeline succeeds, but a filter in the mart still looks for `SETTLED` and net revenue becomes zero. Next morning the CFO’s dashboard and the executives’ agent both report “revenue down 100%”. With column-level lineage the core team would have seen, before the change, that `status` feeds a mart metric, two dashboard metrics and two agent answers, and whom to warn. Click `status` in the graph above.',
+      },
+      why: {
+        zh: '改動安全（改之前知道會影響咩）、出事時快啲搵到根源（由錯嘅數向上行）、合規（示範個人資料去咗邊、風險數字點計）、同埋慳錢（搵出冇下游、冇人用嘅表同管道）。',
+        en: 'Safe change (know the impact before you make it), faster root cause (walk upstream from the wrong number), compliance (show where personal data went and how a risk figure was built), and cost (find tables and pipelines with no downstream consumers).',
+      },
+      relates: [
+        { label: { zh: '管道同轉換', en: 'Pipelines and transformation' }, note: { zh: '血緣係由管道嘅 SQL 同 job 紀錄推導出嚟；轉換用 SQL 寫，血緣就越完整。', en: 'Lineage is derived from pipeline SQL and job records; the more transformation is written in SQL, the more complete it is.' }, href: '/gcp/foundations/pipelines/' },
+        { label: { zh: '數據分類', en: 'Data classification' }, note: { zh: '「個人資料」嘅標籤可以沿住血緣向下游傳，等衍生出嚟嘅表自動繼承保護。', en: 'A “personal data” tag can propagate downstream along lineage so derived tables inherit protection automatically.' } },
+        { label: { zh: '數據質量', en: 'Data quality' }, note: { zh: '質量檢查失敗時，血緣話你知下游邊啲資產要標記為「唔可信」。', en: 'When a quality check fails, lineage tells you which downstream assets to mark as untrusted.' } },
+      ],
+      misconceptions: [
+        { wrong: { zh: '有 table-level 血緣已經夠。', en: 'Table-level lineage is enough.' }, right: { zh: '對「邊張表可以刪」夠。對影響分析同個人資料追蹤唔夠：一張闊表有 200 個欄位，table-level 會話所有下游都受影響，結果冇人理個警告。喺模擬器切換兩個模式對比。', en: 'Enough for “which table can I delete”. Not enough for impact analysis or tracing personal data: with a 200-column wide table, table-level lineage flags everything downstream and the warning gets ignored. Switch between the two modes in the widget to compare.' } },
+        { wrong: { zh: '血緣係畫一次就完成嘅文件。', en: 'Lineage is a document you draw once.' }, right: { zh: '人手畫嘅血緣圖喺第一次管道改動之後就錯。有用嘅血緣係由執行紀錄自動擷取、持續更新嘅。', en: 'A hand-drawn lineage diagram is wrong after the first pipeline change. Useful lineage is captured automatically from execution records and kept current.' } },
+        { wrong: { zh: '自動血緣可以覆蓋所有嘢。', en: 'Automated lineage covers everything.' }, right: { zh: '佢睇唔到平台以外發生嘅事：有人匯出去 Excel 再上載返、Python 腳本入面嘅邏輯、第三方 SaaS。呢啲缺口正正係監管最鍾意問嘅地方。', en: 'It cannot see what happens outside the platform: an export to Excel that is re-uploaded, logic inside a Python script, a third-party SaaS. Those gaps are exactly where supervisors like to ask.' } },
+      ],
+      levels: {
+        l100: { zh: '血緣令你可以指住報表上任何一個數，答到「佢由邊度嚟」同「改咗上游，邊度會壞」。', en: 'Lineage lets you point at any number on a report and answer “where did it come from” and “what breaks if the source changes”.' },
+        l200: { zh: '擷取方法：解析查詢 log 同管道定義，建立「輸入 → 處理 → 輸出」嘅圖。Table-level 由 job 紀錄就得；column-level 要解析 SQL 表達式。用途分四類：影響分析、根源分析、合規舉證、清理冇人用嘅資產。取捨：column-level 精確但儲存同運算成本高，而且跨系統（例如由數據倉去 BI 工具再去 agent）要各個工具都肯報告血緣。', en: 'Capture works by parsing query logs and pipeline definitions into an “inputs → process → outputs” graph. Table-level comes from job records alone; column-level needs SQL expressions parsed. Four uses: impact analysis, root cause, compliance evidence, pruning unused assets. Trade-off: column-level is precise but costs more to store and compute, and crossing systems (warehouse to BI tool to agent) only works if each tool reports its lineage.' },
+        l300: { zh: '難處：(1) `SELECT *`、動態 SQL、UDF 同 stored procedure 令 column-level 解析唔完整；(2) 直接影響（計算用到）同間接影響（只用喺 `WHERE` 或者 `JOIN` 條件）要分開，否則圖會過度連接；(3) 血緣圖本身會好大，要有保留期；(4) 跨工具要靠開放標準（例如 OpenLineage）或者各家 connector；(5) AI 管道入面，embedding、prompt 同模型版本都應該係血緣節點，否則「agent 個答案由邊度嚟」只可以追到一半。[!fact] Knowledge Catalog 提供包括 column-level 嘅血緣；血緣屬於 premium 處理，按 DCU-hour 收費，而且血緣 metadata 嘅儲存唔係免費。', en: 'Hard parts: (1) `SELECT *`, dynamic SQL, UDFs and stored procedures leave column-level parsing incomplete; (2) direct influence (used in the calculation) must be separated from indirect (used only in a `WHERE` or `JOIN` condition) or the graph over-connects; (3) the lineage graph itself grows large and needs a retention period; (4) crossing tools depends on an open standard (OpenLineage, for example) or vendor connectors; (5) in AI pipelines, embeddings, prompts and model versions should be lineage nodes too, or “where did the agent’s answer come from” can only be traced halfway. [!fact] Knowledge Catalog offers lineage including column level; lineage is premium processing billed per DCU-hour, and lineage metadata storage is not free.' },
+      },
+      money: {
+        partner: { zh: '[!conv] 對銀行客人，BCBS 239 同類似嘅監管報告項目係長期、高預算嘅工作；血緣擷取、補缺口（Excel 同人手步驟）同舉證文件係典型 SI 範圍。', en: '[!conv] For banks, BCBS 239 and similar regulatory-reporting programmes are long-running and well funded; lineage capture, closing the gaps (Excel and manual steps) and evidence packs are typical SI scope.' },
+      },
+      say: 'Lineage answers two questions: where did this number come from, and what breaks if I change that source. For a bank I would connect it straight to BCBS 239, because proving a risk figure is accurate and complete in practice means showing its path from source system to report.',
+      check: {
+        q: { zh: '一間銀行準備將來源系統嘅 `currency` 欄位由三個字母代碼改做數字代碼。數據主管問：「我哋要通知邊個？」邊樣嘢最直接答到？', en: 'A bank plans to change the source column `currency` from three-letter codes to numeric codes. The head of data asks: “Whom do we need to tell?” What answers that most directly?' },
+        options: [
+          { zh: '數據目錄嘅全文搜尋「currency」', en: 'A full-text catalog search for “currency”' },
+          { zh: '由 `currency` 開始嘅 column-level 下游血緣，再睇返啲資產嘅負責人', en: 'Column-level downstream lineage from `currency`, then the owners of those assets' },
+          { zh: '審計紀錄入面過去一年查過嗰張表嘅所有人', en: 'Everyone in the audit log who queried that table in the past year' },
+          { zh: '數據質量報告', en: 'The data quality report' },
+        ],
+        answer: 1,
+        explain: { zh: '搜尋會漏咗已經改咗名嘅衍生欄位（例如 `amount_hkd`）。審計紀錄會搵到查過張表但冇用呢個欄位嘅人。只有 column-level 血緣可以沿住轉換一路跟到真正受影響嘅指標同 agent，再由目錄攞到負責人。', en: 'Search misses derived columns with different names (such as `amount_hkd`). The audit log returns people who queried the table without using this column. Only column-level lineage follows the transformations to the metrics and agents really affected; the catalog then gives you their owners.' },
+      },
+    } },
+
+    { t: 'h', id: 'governance', text: { zh: '三、數據管治', en: '3. Data governance' } },
+    { t: 'concept', c: {
+      id: 'data-governance',
+      title: { zh: '數據管治', en: 'Data governance' },
+      en: 'Data governance',
+      oneLine: { zh: '一套「邊個負責、邊個可以做咩、點樣證明」嘅規則，加埋自動執行呢啲規則嘅技術。', en: 'The rules for who is accountable, who may do what and how you prove it, plus the technology that enforces them automatically.' },
+      plain: {
+        zh: '管治有「人」同「機器」兩半。\n\n**人嗰半**：每份數據有一個 **owner**（業務上負責、有權決定邊個用得）同一個 **[[data-steward|steward]]**（日常維護定義、質量同分類）。冇 owner 嘅數據，冇人可以批准或者拒絕存取，於是要麼人人都睇到，要麼冇人敢用。\n\n**機器嗰半**，由粗到細：\n\n- **[[data-classification|分類（classification）]]**：先知道咩係敏感。將欄位標記做「公開／內部／機密／個人資料」。可以用掃描工具自動搵身份證號碼、信用卡號碼。\n- **[[rbac|RBAC]]（role-based）**：權限跟角色。「分析師」可以讀銷售數據集。簡單，但角色會爆炸：香港分析師、新加坡分析師、香港高級分析師……\n- **[[abac|ABAC]]（attribute-based）**：權限係一條喺查詢時先計嘅規則，用身份同數據嘅屬性。「用戶嘅 region 等於 row 嘅 region 先睇得」。一條規則取代幾十個角色。\n- **[[row-level-security|Row-level security]]**：同一張表，唔同人見到唔同嘅 row。\n- **[[column-level-security|Column-level security]]**：同一張表，某啲欄位某啲人完全睇唔到。\n- **[[data-masking|Masking]]**：睇到個欄位，但值被遮咗（只顯示尾四位、hash、或者 NULL）。分析師可以用嚟 join 同計數，但睇唔到真值。\n- **[[audit-log|Audit]]**：每次存取同每次改政策都有紀錄。\n\n**Data mesh 同 data product（一段講完）**：傳統做法係一個中央數據團隊負責所有數據，佢哋變成樽頸。[[data-mesh|Data mesh]] 係一個組織模式：由最熟悉數據嘅業務領域團隊擁有並發佈自己嘅數據，當佢係一件**產品**（有負責人、文件、質量承諾、存取條款），中央只提供自助平台同統一嘅管治規則。佢係組織設計，唔係一件買得到嘅產品；細公司通常唔需要。',
+        en: 'Governance has a human half and a machine half.\n\n**The human half**: every dataset has an **owner** (accountable in business terms, decides who may use it) and a **[[data-steward|steward]]** (maintains definitions, quality and classification day to day). Data with no owner has nobody to approve or refuse access, so either everyone sees it or nobody dares use it.\n\n**The machine half**, coarse to fine:\n\n- **[[data-classification|Classification]]**: first know what is sensitive. Tag columns as public / internal / confidential / personal data. Scanning tools can find ID numbers and card numbers automatically.\n- **[[rbac|RBAC]] (role-based)**: permissions follow a role. “Analysts” may read the sales dataset. Simple, but roles multiply: HK analyst, SG analyst, senior HK analyst…\n- **[[abac|ABAC]] (attribute-based)**: permission is a rule evaluated at query time from attributes of the identity and the data. “Visible only if the user’s region equals the row’s region.” One rule replaces dozens of roles.\n- **[[row-level-security|Row-level security]]**: one table, different rows for different people.\n- **[[column-level-security|Column-level security]]**: one table, some columns entirely invisible to some people.\n- **[[data-masking|Masking]]**: the column is visible but its values are obscured (last four characters, a hash, or NULL). Analysts can still join and count on it without seeing real values.\n- **[[audit-log|Audit]]**: every access and every policy change is recorded.\n\n**Data mesh and data products, in one paragraph**: traditionally one central data team owns all data and becomes the bottleneck. [[data-mesh|Data mesh]] is an organisational model: the business domain that knows the data best owns and publishes it as a **product** (with an owner, documentation, quality commitments and access terms), while the centre provides a self-service platform and common governance rules. It is organisational design, not something you can buy, and small companies rarely need it.',
+      },
+      analogy: {
+        zh: '一間銀行大廈。門口保安睇員工證（身份驗證）；員工證決定你上得邊層（RBAC）；金庫要兩個人同時在場先開得（職責分離）；櫃員見到客人戶口但睇唔到完整信用卡號（masking）；所有門都有出入紀錄（audit）。\n\n比喻唔準嘅地方：大廈嘅門係固定嘅。數據每日有新表、新欄位、新衍生版本，政策一定要可以**跟住數據走**（透過分類標籤同血緣自動繼承），而唔係逐道門設定。',
+        en: 'A bank building. Security at the door checks your badge (authentication); the badge decides which floors you reach (RBAC); the vault needs two people present (segregation of duties); a teller sees the customer’s account but not the full card number (masking); every door logs entries (audit).\n\nWhere the analogy breaks: a building’s doors are fixed. Data gains new tables, columns and derived copies every day, so policy must **travel with the data** (inherited automatically through classification tags and lineage) instead of being set door by door.',
+      },
+      bridge: {
+        zh: '你設計過 API 權限：OAuth scope（`payments:read`、`payments:write`）就係 RBAC，token 帶住一組預先定義嘅權限。「用戶只可以讀自己 `account_id` 嘅交易」呢條 middleware 檢查就係 ABAC 加 row-level security。分別在於：API 嘅權限檢查寫喺你嘅 app code 入面；數據平台嘅用戶直接寫 SQL，冇 app 層幫你擋，所以政策一定要由數據庫引擎自己執行。',
+        en: 'You have designed API permissions: OAuth scopes (`payments:read`, `payments:write`) are RBAC, a token carrying a predefined set of rights. The middleware check “a user may only read transactions for their own `account_id`” is ABAC plus row-level security. The difference: API checks live in your application code; on a data platform users write SQL directly with no application layer in between, so the database engine itself must enforce policy.',
+      },
+      widget: 'foundations/accesscontrol',
+      example: {
+        zh: '[!illus] 一間區域銀行將香港同新加坡嘅客戶數據放喺同一個數據倉，方便集團報告。一開始用最簡單嘅做法：分析師角色可以讀成張 `customers` 表。三個月後內部審計發現新加坡分析師可以睇到香港客人嘅身份證號碼。補救方法唔係拆成兩張表（集團報告會好難做），而係三條政策：row-level 按地區過濾、身份證同電郵做 masking、風險評級欄位用 policy tag 只開放俾風險部。喺上面個模擬器逐個開關，睇下每條政策擋住咩。',
+        en: '[!illus] A regional bank puts Hong Kong and Singapore customer data in one warehouse for group reporting. It starts with the simplest approach: the analyst role can read the whole `customers` table. Three months later internal audit finds that Singapore analysts can read Hong Kong customers’ ID numbers. The remedy is not two tables (group reporting would become painful) but three policies: a row-level filter by region, masking on ID number and email, and a policy tag restricting the risk rating column to the risk team. Toggle each one in the widget above to see what it blocks.',
+      },
+      why: {
+        zh: '冇管治嘅數據平台有兩種死法：鎖死（合規部乜都唔批，數據冇人用得）或者失控（人人都睇到所有嘢，直到出事）。細粒度政策令你可以開放多啲數據俾多啲人，而每個人只見到佢應該見嘅部分。對 AI 嚟講呢點更關鍵：agent 一秒可以查幾百次，一個權限過大嘅 agent 就係一個自動化嘅數據外洩工具。',
+        en: 'An ungoverned data platform dies in one of two ways: locked down (compliance approves nothing and nobody can use the data) or out of control (everyone sees everything until something goes wrong). Fine-grained policy lets you open more data to more people while each sees only their share. This matters even more for AI: an agent can issue hundreds of queries a second, and an over-privileged agent is an automated data-leak tool.',
+      },
+      relates: [
+        { label: { zh: '目錄同分類', en: 'Catalog and classification' }, note: { zh: '政策綁喺分類標籤度，標籤存喺目錄：冇目錄就冇得做「凡係個人資料都遮罩」。', en: 'Policies bind to classification tags and tags live in the catalog: without a catalog there is no “mask everything tagged personal data”.' } },
+        { label: { zh: '數據主權（下一節）', en: 'Data sovereignty (next section)' }, note: { zh: '存取控制管「公司入面邊個」；主權管「邊個國家同雲供應商」。', en: 'Access control governs who inside the company; sovereignty governs which country and what the cloud provider can reach.' } },
+        { label: { zh: 'Module 3：BigQuery 權限管治', en: 'Module 3: BigQuery access governance' }, note: { zh: '你會喺嗰度見到 row access policy、policy tag 同 dynamic masking 嘅實際做法。', en: 'There you will see row access policies, policy tags and dynamic masking in practice.' }, href: '/gcp/bigquery/lakehouse-ai/' },
+      ],
+      misconceptions: [
+        { wrong: { zh: '管治即係限制，會拖慢業務。', en: 'Governance means restriction and slows the business down.' }, right: { zh: '做得好嘅管治係加速：因為可以細粒度控制，合規部先肯批准開放數據。冇細粒度控制，答案只會係「唔得」。', en: 'Done well it accelerates: compliance will approve opening data precisely because control is fine-grained. Without that, the only answer available is “no”.' } },
+        { wrong: { zh: '用 view 或者喺 BI 工具入面過濾，就等於做咗 row-level security。', en: 'Filtering in a view or in the BI tool is row-level security.' }, right: { zh: '只要用戶仲有底層表嘅讀權限，佢繞過個 view 或者換個工具就睇晒。政策要喺儲存數據嘅引擎執行，並且收返底層表嘅直接權限。', en: 'As long as the user can read the underlying table, bypassing the view or using another tool reveals everything. Policy must be enforced in the engine that stores the data, with direct access to the base table removed.' } },
+        { wrong: { zh: 'Agent 用一個 service account 行就得，方便啲。', en: 'Running the agent as one service account is fine and simpler.' }, right: { zh: '咁樣所有用戶經 agent 都得到 service account 嘅權限，row-level 同 masking 全部失效。Agent 應該用提問者嘅身份查詢，或者將用戶屬性傳落去政策度。', en: 'Then every user gets the service account’s rights through the agent, and row-level security and masking are void. The agent should query as the person asking, or pass that person’s attributes down to the policy.' } },
+      ],
+      levels: {
+        l100: { zh: '數據管治即係：每份數據有人負責，每個人只見到佢應該見嘅，而且事後查得返邊個睇過咩。', en: 'Data governance means every dataset has an accountable owner, each person sees only what they should, and you can later show who looked at what.' },
+        l200: { zh: '設計次序：先分類（咩係敏感）→ 定 owner → 揀模型（RBAC 做粗粒度嘅數據集權限，ABAC 做 row 同欄位）→ 用 masking 取代「唔俾睇」（保留分析價值）→ 開 audit。原則係最小權限（least privilege）同「政策寫一次，跟標籤自動套用」。取捨：政策越細，查詢時嘅運算同管理複雜度越高；row-level 過濾亦會影響某啲查詢優化。', en: 'Design order: classify (what is sensitive) → assign owners → choose the model (RBAC for coarse dataset rights, ABAC for rows and columns) → prefer masking to denial (it keeps analytical value) → switch on audit. The principles are least privilege and “write the policy once, apply it by tag”. Trade-off: finer policy means more query-time work and more to administer, and row-level filters can interfere with some query optimisations.' },
+        l300: { zh: '失敗模式：(1) **推斷攻擊**：遮咗薪金，但俾人 `GROUP BY` 到得一個人嘅組別，就等於冇遮；彙總查詢要有最小人數門檻。(2) **Masking 種類要啱用途**：hash 保留 join 能力但低熵嘅值（例如電話號碼）可以被暴力還原；tokenisation 可逆但要管 token 庫；NULL 最安全但冇分析價值。(3) **衍生數據逃出政策**：有人 `CREATE TABLE AS SELECT` 咗一份冇標籤嘅副本；要靠血緣傳播標籤同限制匯出。(4) **Break-glass**：緊急存取要有時限、要審批、要留紀錄。(5) **ABAC 嘅屬性來源**：用戶屬性係由身份系統嚟，嗰邊錯咗（離職未刪、調職未改）政策就錯。[!fact] BigQuery 提供 column-level 同 row-level 存取控制同 data masking；[!assume] 具體係 row access policy、掛喺 policy tag 嘅 masking rule，呢部分研究冇即日核實到語法細節。', en: 'Failure modes: (1) **inference attacks**: salary is masked, but a `GROUP BY` that isolates a group of one reveals it anyway; aggregates need a minimum group size. (2) **The masking type must fit the use**: a hash preserves joins but low-entropy values (phone numbers) can be brute-forced; tokenisation is reversible but the token vault must be guarded; NULL is safest and analytically useless. (3) **Derived data escaping policy**: someone runs `CREATE TABLE AS SELECT` and makes an untagged copy; lineage-based tag propagation and export restrictions are the defence. (4) **Break-glass**: emergency access must be time-limited, approved and logged. (5) **Where ABAC attributes come from**: they come from the identity system, and if that is wrong (leavers not removed, movers not updated) the policy is wrong. [!fact] BigQuery provides column- and row-level access control and data masking; [!assume] specifically row access policies and masking rules bound to policy tags, whose syntax details the research did not verify on the day.' },
+      },
+      money: {
+        google: { zh: '[!fact] 細粒度管治係版本分級嘅賣點之一：BigQuery 嘅 row／column security 同 masking 喺 Standard edition 冇，要 Enterprise 或以上（或者 on-demand）先有。[!assume] 所以「客人需要 column-level security」可以係升級 edition 嘅理由。', en: '[!fact] Fine-grained governance is one of the edition differentiators: BigQuery row and column security and masking are absent from the Standard edition and need Enterprise or above (or on-demand). [!assume] So “the customer needs column-level security” can be a reason to move up an edition.' },
+        partner: { zh: '[!conv] 分類、權限模型設計、同現有身份系統整合、以及俾審計睇嘅舉證，係受監管行業每個數據平台項目都有嘅工作包。', en: '[!conv] Classification, access-model design, integration with the existing identity system and audit evidence form a work package in every data platform project for a regulated customer.' },
+      },
+      say: 'I describe governance as what lets you say yes. With row-level filters, masking and policy tags enforced in the engine, compliance can approve opening one shared table to three teams, because each team only sees its own slice. And the agent must run with the caller’s identity, otherwise all of that is bypassed.',
+      check: {
+        q: { zh: '客人想俾 500 個前線員工用一個 AI agent 查客戶數據。開發團隊建議 agent 用一個有全表讀權限嘅 service account，「快啲上線」。最大嘅問題係？', en: 'A customer wants 500 front-line staff to query customer data through an AI agent. The developers propose that the agent run as a service account with full read access to the table, “to launch faster”. The main problem?' },
+        options: [
+          { zh: 'Service account 嘅查詢會慢啲', en: 'Queries from a service account are slower' },
+          { zh: '所有 row-level 同 masking 政策都係按 service account 計，500 個人實際上得到全表存取，而 audit 只見到一個身份', en: 'All row-level and masking policies evaluate against the service account, so 500 people effectively get full-table access and the audit log shows a single identity' },
+          { zh: 'Service account 唔可以用嚟查數據倉', en: 'A service account cannot query a warehouse' },
+          { zh: '冇問題，agent 會自己判斷邊個睇得咩', en: 'No problem: the agent will judge for itself who may see what' },
+        ],
+        answer: 1,
+        explain: { zh: '政策係對「發出查詢嘅身份」執行。用共用 service account，等於將最高權限經聊天介面派俾所有人，而且事後查唔到邊個問過咩。唔可以靠 prompt 叫模型「唔好講敏感資料」：prompt 係請求，唔係存取控制。', en: 'Policy is enforced against the identity that issues the query. A shared service account hands the highest privilege to everyone through a chat box, and afterwards you cannot tell who asked what. Telling the model in the prompt “do not reveal sensitive data” does not help: a prompt is a request, not an access control.' },
+      },
+    } },
+
+    { t: 'h', id: 'sovereignty', text: { zh: '四、數據主權', en: '4. Data sovereignty' } },
+    { t: 'concept', c: {
+      id: 'data-sovereignty',
+      title: { zh: '數據主權', en: 'Data sovereignty' },
+      en: 'Data sovereignty',
+      oneLine: { zh: '數據放喺邊只係第一條問題；真正嘅問題係邊個有能力攞到佢、根據邊個國家嘅法律。', en: 'Where the data sits is only the first question; the real ones are who is able to reach it, and under which country’s law.' },
+      plain: {
+        zh: '三個成日被撈亂嘅詞：\n\n- **[[data-residency|Data residency]]（駐留）**：數據**實際儲存同處理嘅地理位置**。「我哋嘅數據喺香港 region。」呢個係一個技術同合約事實。\n- **[[data-sovereignty|Data sovereignty]]（主權）**：數據**受邊個司法管轄區嘅法律同機關管轄**。數據喺香港，但營運嘅雲供應商係美國公司，美國法院可唔可以要求佢交出？供應商嘅工程師可唔可以由海外登入睇到？Residency 係 sovereignty 嘅必要條件，但唔係充分條件。\n- **[[data-localisation|Data localisation]]（本地化）**：一條**法律要求**，規定某類數據（或者至少一份副本）一定要留喺境內，有時仲限制出境傳輸。\n\n所以要問四條問題，而唔係一條：(1) 數據同備份放喺邊？(2) **處理**喺邊度發生（包括 AI 模型推理、支援人員存取、日誌）？(3) 邊個營運呢個平台、佢嘅員工受邊國法律管？(4) **加密密鑰喺邊個手？**\n\n第四條係技術上最有力嘅槓桿。數據喺雲上一定係加密咗，分別在於條 key：\n\n- **供應商管理**：預設。供應商技術上解得開。\n- **[[cmek|客戶管理密鑰（CMEK）]]**：key 喺供應商嘅密鑰服務入面，但由你控制輪換同銷毀。你可以隨時令數據變成讀唔到。\n- **外部密鑰**：key 放喺雲供應商**以外**（你自己或者第三方嘅系統），供應商每次用都要問你攞，你可以拒絕。\n\n再上一級就唔係密鑰，而係營運者：由本地夥伴營運嘅主權雲，或者完全離線、放喺你自己機房嘅版本。越主權，功能越少、越貴、新功能越遲到。',
+        en: 'Three words that are constantly confused:\n\n- **[[data-residency|Data residency]]**: the **geographic location where data is physically stored and processed**. “Our data is in the Hong Kong region.” A technical and contractual fact.\n- **[[data-sovereignty|Data sovereignty]]**: **which jurisdiction’s laws and authorities have power over the data**. The data is in Hong Kong, but the cloud provider is a US company: can a US court compel it to hand the data over? Can the provider’s engineers reach it from overseas? Residency is necessary for sovereignty but not sufficient.\n- **[[data-localisation|Data localisation]]**: a **legal requirement** that certain data (or at least a copy) must stay in-country, sometimes with limits on transfers out.\n\nSo there are four questions, not one: (1) where do the data and its backups sit? (2) Where does **processing** happen (including AI model inference, support staff access, logs)? (3) Who operates the platform, and whose law binds their staff? (4) **Who holds the encryption keys?**\n\nThe fourth is the strongest technical lever. Cloud data is always encrypted; what differs is the key:\n\n- **Provider-managed**: the default. The provider is technically able to decrypt.\n- **[[cmek|Customer-managed keys (CMEK)]]**: the key lives in the provider’s key service but you control rotation and destruction, so you can make the data unreadable at any time.\n- **External keys**: the key is held **outside** the cloud provider (in your own or a third party’s system); the provider must ask for it on every use and you can refuse.\n\nOne step further it is no longer about keys but about the operator: a sovereign cloud run by a local partner, or a fully disconnected version in your own data centre. The more sovereign, the fewer features, the higher the cost and the later new capabilities arrive.',
+      },
+      analogy: {
+        zh: '銀行保管箱。Residency：個箱喺中環定係新加坡。Sovereignty：邊個國家嘅法院可以命令銀行開箱。密鑰控制：條鎖匙喺銀行度（佢開得），定係得你有（銀行被命令都開唔到，只可以交個鎖住嘅箱出嚟）。\n\n比喻唔準嘅地方：保管箱入面嘅嘢唔使「處理」。雲上嘅數據要被查詢、被模型讀，嗰一刻佢喺記憶體入面係解密咗嘅。所以「處理喺邊度發生」同「靜態儲存喺邊」同樣重要，而呢點最多人漏咗。',
+        en: 'A bank safe-deposit box. Residency: is the box in Central or in Singapore. Sovereignty: which country’s court can order the bank to open it. Key control: does the bank hold a key (it can open the box), or only you (even under an order, the bank can only hand over a locked box).\n\nWhere the analogy breaks: the contents of a box are never “processed”. Cloud data is queried and read by models, and at that moment it is decrypted in memory. So where processing happens matters as much as where the data rests, and that is the point most people miss.',
+      },
+      bridge: {
+        zh: '你做 OpenAI partner 業務時一定答過客人：「我哋嘅 prompt 會去邊？會唔會用嚟訓練？邊個睇到？」嗰三條就係 AI 版嘅主權問題。數據平台將同一套問題擴大到客人**所有**數據，而且由監管機構正式咁問。你已經識點樣答呢類問題：唔係講「放心」，而係逐項講清楚儲存位置、處理位置、存取路徑同合約條款。',
+        en: 'Running an OpenAI partner business you certainly fielded: “Where do our prompts go? Are they used for training? Who can see them?” Those three are the AI version of the sovereignty question. A data platform widens the same questions to **all** of the customer’s data, asked formally by a regulator. You already know how to answer this kind of question: not with reassurance, but item by item on storage location, processing location, access paths and contract terms.',
+      },
+      flow: {
+        title: { zh: '主權嘅光譜：控制越多，功能越少、成本越高', en: 'The sovereignty spectrum: more control, fewer features, higher cost' },
+        cols: [
+          { label: { zh: '1 · 揀地區', en: '1 · Pick a region' }, nodes: [{ id: 's1', label: { zh: '境內 region', en: 'In-country region' }, sub: { zh: '只解決 residency', en: 'residency only' }, kind: 'store', note: { zh: '數據同備份留喺指定地區。供應商管理密鑰，供應商員工喺有理由時可以存取。大部分商業客人停喺呢度。', en: 'Data and backups stay in the chosen region. The provider manages keys and its staff may access with justification. Most commercial customers stop here.' } }] },
+          { label: { zh: '2 · 自己管 key', en: '2 · Own the keys' }, nodes: [{ id: 's2', label: 'CMEK', sub: { zh: '你控制輪換同銷毀', en: 'you rotate and destroy' }, kind: 'gov', note: { zh: 'Key 喺供應商嘅密鑰服務，但生命週期由你話事。銷毀 key = 數據永久讀唔到（crypto-shredding）。', en: 'The key lives in the provider’s key service but you control its lifecycle. Destroying the key makes the data permanently unreadable (crypto-shredding).' } }] },
+          { label: { zh: '3 · 邊界同外部 key', en: '3 · Boundary and external keys' }, nodes: [{ id: 's3', label: { zh: '數據邊界', en: 'Data boundary' }, sub: { zh: '外部 key、存取要批准', en: 'external keys, access approval' }, kind: 'gov', note: { zh: '用軟件強制數據、處理同支援人員都留喺指定邊界；key 放喺雲以外，每次使用附帶理由，可以拒絕；供應商員工存取要你批准並留紀錄。仍然係公有雲。你會喺 Module 2 見到呢層叫 Assured Workloads／Data Boundary，加 Cloud EKM 同 Key Access Justifications。', en: 'Software enforces that data, processing and support staff stay inside a defined boundary; keys sit outside the cloud, each use carries a reason and can be refused; provider staff access needs your approval and is logged. Still public cloud. In Module 2 you will meet this as Assured Workloads / Data Boundary with Cloud EKM and Key Access Justifications.' } }] },
+          { label: { zh: '4 · 本地營運者', en: '4 · Local operator' }, nodes: [{ id: 's4', label: { zh: '夥伴營運主權雲', en: 'Partner-run cloud' }, sub: { zh: '本地公司、本地法律', en: 'local firm, local law' }, kind: 'app', note: { zh: '獨立嘅基建，由受本地法律管轄嘅夥伴公司營運，雲供應商冇日常存取。解決「外國法院命令」呢個問題。功能少啲、遲啲。', en: 'Separate infrastructure operated by a partner company under local law; the cloud provider has no day-to-day access. This addresses the foreign court order problem. Fewer features, arriving later.' } }] },
+          { label: { zh: '5 · 完全離線', en: '5 · Disconnected' }, nodes: [{ id: 's5', label: { zh: '自己機房、air-gapped', en: 'On-prem, air-gapped' }, sub: { zh: '國防、最高機密', en: 'defence, top secret' }, kind: 'neutral', note: { zh: '雲供應商嘅軟件行喺你自己嘅機房，可以完全唔連互聯網。控制最大；彈性、規模同新功能最少。', en: 'The provider’s software runs in your own data centre, possibly with no internet link. Maximum control; least elasticity, scale and new features.' } }] },
+        ],
+        edges: [{ from: 's1', to: 's2' }, { from: 's2', to: 's3' }, { from: 's3', to: 's4' }, { from: 's4', to: 's5' }],
+        caption: { zh: '撳每一級睇佢解決咩、解決唔到咩。銷售上最常見嘅錯誤係一開口就推第 4、5 級：大部分監管要求喺第 1 至 3 級已經滿足。', en: 'Click each level to see what it solves and what it does not. The commonest sales mistake is leading with levels 4 and 5: most regulatory requirements are met at levels 1 to 3.' },
+      },
+      example: {
+        zh: '[!illus] 一間香港虛擬銀行想用美國雲供應商嘅 AI 服務分析客戶投訴。合規部問四條：(1) 錄音同文字稿存喺邊？香港 region。(2) 模型推理喺邊度行？如果嗰個模型只喺美國或者新加坡提供，數據就離開咗香港，就算儲存冇郁過。(3) 供應商嘅支援工程師睇唔睇到？要睇有冇存取批准同紀錄。(4) 條 key 邊個揸？最後方案：儲存同推理都限制喺有提供嗰個模型嘅區內地區，用客戶管理密鑰，開存取透明紀錄，並向監管機構提交外判風險評估。第 (2) 條係成個項目差啲漏咗嘅一條。',
+        en: '[!illus] A Hong Kong virtual bank wants to analyse customer complaints with a US cloud provider’s AI service. Compliance asks four things: (1) where are the recordings and transcripts stored? The Hong Kong region. (2) Where does model inference run? If that model is only served from the US or Singapore, the data leaves Hong Kong even though storage never moved. (3) Can the provider’s support engineers see it? That depends on access approval and logging. (4) Who holds the key? Final design: storage and inference both restricted to in-region locations where the model is offered, customer-managed keys, access transparency logs on, and an outsourcing risk assessment filed with the regulator. Question (2) is the one the project nearly missed.',
+      },
+      why: {
+        zh: '喺亞太區，呢個往往係受監管行業同政府客人「可唔可以上雲」嘅前提，唔係加分項。佢亦係雲供應商之間真正嘅差異化戰場：邊度有境內 region、邊個有本地夥伴營運嘅方案、AI 模型喺邊啲地區可以做境內推理。',
+        en: 'In Asia-Pacific this is often the precondition for whether a regulated or public-sector customer can use cloud at all, not a bonus. It is also a real field of competition between providers: who has an in-country region, who has a locally operated option, and in which regions AI models can run inference in-country.',
+      },
+      relates: [
+        { label: { zh: '複製（上一章）', en: 'Replication (previous chapter)' }, note: { zh: '多區複製會將副本放喺其他國家。高可用同數據駐留可以直接衝突，要揀留喺一國之內嘅配置。', en: 'Multi-region replication places copies in other countries. High availability and residency can conflict directly; choose a configuration that stays inside one country.' }, href: '/gcp/foundations/distributed/' },
+        { label: { zh: '存取控制', en: 'Access control' }, note: { zh: '管治管公司入面嘅人；主權管公司以外嘅人（供應商、外國機關）。', en: 'Governance covers people inside the company; sovereignty covers those outside it (the provider, foreign authorities).' } },
+        { label: { zh: 'Module 5：AI 管治', en: 'Module 5: AI governance' }, note: { zh: '模型推理地點同訓練數據使用條款，係 AI 時代嘅主權問題。', en: 'Where inference runs and how training data may be used are the sovereignty questions of the AI era.' }, href: '/gcp/ai/governance/' },
+      ],
+      misconceptions: [
+        { wrong: { zh: '數據放喺香港 region，就符合晒數據主權要求。', en: 'Data in the Hong Kong region means sovereignty requirements are met.' }, right: { zh: '嗰個只係 residency。仲要問處理喺邊發生、邊個營運、佢受邊國法律管、key 喺邊個手。[!conv] 業界最常引用嘅顧慮係：美國法律（例如 CLOUD Act）可以要求美國公司交出佢控制嘅數據，唔理數據實際放喺邊。', en: 'That is only residency. You must still ask where processing happens, who operates the platform, whose law binds them and who holds the keys. [!conv] The concern most often cited is that US law (the CLOUD Act, for example) can require a US company to produce data it controls regardless of where the data physically sits.' } },
+        { wrong: { zh: '監管機構唔准銀行用公有雲。', en: 'Regulators forbid banks from using public cloud.' }, right: { zh: '[!conv] 亞太主要監管機構嘅共同做法唔係禁止，而係要求：風險評估、通知或者審批、審計同存取權、退出計劃，以及某啲市場對某啲數據要求境內處理。講「監管唔准」通常係冇睇過條文。', en: '[!conv] The common approach among major APAC regulators is not a ban but requirements: risk assessment, notification or approval, audit and access rights, exit plans and, in some markets, in-country processing for some data. “The regulator does not allow it” usually means nobody read the text.' } },
+        { wrong: { zh: '加密咗就解決晒。', en: 'Encryption solves it.' }, right: { zh: '加密只喺「你控制條 key」嘅時候先有主權意義。供應商管理嘅 key，供應商解得開。而且數據喺處理嗰刻係解密咗嘅，除非用機密運算（confidential computing）。', en: 'Encryption carries sovereignty value only when you control the key. With provider-managed keys the provider can decrypt. And data is decrypted while being processed, unless confidential computing is used.' } },
+      ],
+      levels: {
+        l100: { zh: '問題唔只係「數據喺邊個國家」，仲有「邊個攞得到，根據邊個國家嘅法律」。答案通常係一個組合：境內地區、自己管密鑰、同埋清楚嘅合約。', en: 'The question is not only “which country is the data in” but “who can get it, under which country’s law”. The answer is usually a combination: an in-country region, keys you control, and a clear contract.' },
+        l200: { zh: '用四條問題做框架：儲存位置、處理位置、營運者同適用法律、密鑰控制。然後將客人嘅要求對應去上面光譜嘅五級，揀滿足要求嘅**最低**一級，因為每升一級都要付出功能、成本同上市時間。特別留意三個容易漏嘅位：備份同災難恢復地點、支援人員存取、同埋 AI 推理地點。', en: 'Frame it with four questions: storage location, processing location, operator and governing law, key control. Then map the customer’s requirement to the five-level spectrum above and choose the **lowest** level that satisfies it, because each step up costs features, money and time to market. Watch three easily missed points: backup and disaster recovery location, support staff access, and AI inference location.' },
+        l300: { zh: '(1) **Metadata 都係數據**：資源名、日誌、帳單紀錄、遙測可能唔跟住數據留喺境內。(2) **外部 key 嘅代價**：key 系統停機，你成個平台就讀唔到數據；可用性變咗由你自己負責。(3) **高可用對駐留**：五個 9 通常要跨區，而跨區可能即係跨國；要揀同一國家入面嘅雙區配置，或者接受較低嘅 SLA。(4) **法律衝突冇技術解法**：兩個司法管轄區提出互相矛盾嘅要求時，只有「供應商技術上攞唔到」（外部 key、夥伴營運）先係有效防線。(5) **主權方案嘅功能差距**要逐項核對，尤其係最新嘅 AI 模型。[!fact] Google 嘅主權組合分三層：Data Boundary（公有雲上嘅軟件控制，連 EKM 同 Key Access Justifications）、Google Cloud Dedicated（夥伴營運，例如法國由 Thales 嘅 S3NS 營運）、Google Distributed Cloud（客戶機房，可以 air-gapped）。[!fact] Assured Workloads 嘅地區數據邊界包括香港、新加坡、印尼、日本、南韓、台灣、印度同澳洲等。', en: '(1) **Metadata is data too**: resource names, logs, billing records and telemetry may not stay in-country with the data. (2) **The cost of external keys**: if your key system is down, your whole platform cannot read its data; availability becomes your responsibility. (3) **High availability against residency**: five nines usually needs multiple regions, which may mean multiple countries; choose a dual-region configuration inside one country or accept a lower SLA. (4) **Conflicts of law have no technical fix**: when two jurisdictions make contradictory demands, only “the provider is technically unable to comply” (external keys, partner operation) is an effective defence. (5) **Feature gaps in sovereign offerings** must be checked item by item, especially for the newest AI models. [!fact] Google’s sovereign portfolio has three tiers: Data Boundary (software controls on public cloud, with EKM and Key Access Justifications), Google Cloud Dedicated (partner-operated; in France run by Thales’s S3NS) and Google Distributed Cloud (customer premises, optionally air-gapped). [!fact] Assured Workloads regional data boundaries include Hong Kong, Singapore, Indonesia, Japan, South Korea, Taiwan, India and Australia among others.' },
+      },
+      money: {
+        google: { zh: '[!assume] 主權功能通常綁定較高嘅產品版本同額外服務（密鑰管理、受管控環境），而且有境內 region 係入場券：冇嘅話，嗰個市場嘅受監管客人根本傾唔到。', en: '[!assume] Sovereignty features are usually tied to higher product editions and extra services (key management, controlled environments), and an in-country region is the entry ticket: without one, regulated customers in that market are out of reach.' },
+        partner: { zh: '[!conv] 監管對應（將條文逐條對應去技術控制）、外判風險評估文件、退出計劃同演練，係本地 SI 相對全球 GSI 有優勢嘅工作，因為要熟本地監管機構。[!fact] 夥伴營運嘅主權雲模式本身亦係一個夥伴業務。', en: '[!conv] Regulatory mapping (clause by clause onto technical controls), outsourcing risk assessments, exit plans and drills are where a local SI has an edge over a global GSI, because they depend on knowing the local regulator. [!fact] The partner-operated sovereign cloud model is itself a partner business.' },
+      },
+      say: 'I separate three things customers tend to merge. Residency is where the data sits. Sovereignty is whose law can reach it. Localisation is a legal obligation to keep it in-country. Then I ask four questions: where is it stored, where is it processed, including AI inference, who operates the platform, and who holds the keys.',
+      check: {
+        q: { zh: '一間印尼銀行話：「我哋已經揀咗雅加達 region，所以數據主權搞掂。」你應該追問邊一條，先最有可能搵到漏洞？', en: 'An Indonesian bank says: “We chose the Jakarta region, so data sovereignty is done.” Which follow-up question is most likely to expose a gap?' },
+        options: [
+          { zh: '「你哋嘅數據量有幾大？」', en: '“How large is your data volume?”' },
+          { zh: '「你哋計劃用嘅 AI 模型同災難恢復副本，處理同儲存喺邊度發生？條加密 key 邊個控制？」', en: '“Where do the AI models you plan to use and your disaster recovery copy process and store data, and who controls the encryption keys?”' },
+          { zh: '「你哋用緊邊個牌子嘅 BI 工具？」', en: '“Which BI tool brand do you use?”' },
+          { zh: '「雅加達 region 有幾多個 zone？」', en: '“How many zones does the Jakarta region have?”' },
+        ],
+        answer: 1,
+        explain: { zh: '揀 region 只答咗靜態儲存。最常見嘅漏洞係：DR 副本放咗喺另一個國家、AI 推理喺境外行、同埋 key 由供應商管理。呢三樣都可以令「數據喺境內」呢句說話喺監管面前企唔住。', en: 'Choosing a region answers only storage at rest. The commonest gaps are a DR copy in another country, AI inference running abroad, and provider-managed keys. Any of the three can make “the data is in-country” fail in front of a regulator.' },
+      },
+    } },
+
+    { t: 'matrix', m: {
+      title: { zh: '亞太金融監管：每個市場一行', en: 'APAC financial regulators: one line per market' },
+      cols: [{ zh: '市場', en: 'Market' }, { zh: '主要規則', en: 'Main rules' }, { zh: '對雲同數據嘅意思', en: 'What it means for cloud and data' }, { zh: '可信度', en: 'Confidence' }],
+      rows: [
+        { head: { zh: '新加坡（MAS）', en: 'Singapore (MAS)' }, cells: [{ zh: 'Notice 658 同 Guidelines on Outsourcing (Banks)，2023 年 12 月 11 日發表，2024 年 12 月 11 日生效', en: 'Notice 658 and the Guidelines on Outsourcing (Banks), published 11 December 2023, effective 11 December 2024' }, { zh: '外判（包括雲）要做盡職審查、保留審計同存取權、管理集中風險', en: 'Outsourcing (cloud included) needs due diligence, retained audit and access rights, and management of concentration risk' }, { zh: '[!fact] 研究當日已核實 MAS 網頁', en: '[!fact] Verified on the MAS site on the research date' }] },
+        { head: { zh: '香港（HKMA）', en: 'Hong Kong (HKMA)' }, cells: [{ zh: '據報 2026 年 1 月 8 日發出新嘅 Practice Guide on Cloud Adoption，取代 2022 年指引；配合 SPM 嘅 SA-2（外判）、OR-2（營運韌性）同 TM-G-1', en: 'Reportedly a new Practice Guide on Cloud Adoption issued 8 January 2026, superseding the 2022 guidance; read with SPM modules SA-2 (Outsourcing), OR-2 (Operational Resilience) and TM-G-1' }, { zh: '雲上紀錄管理、韌性設計、退出測試', en: 'Cloud record management, resilience by design, exit testing' }, { zh: '[!assume] 只有二手來源，引用前要核對原文', en: '[!assume] Secondary source only; check the original before quoting' }] },
+        { head: { zh: '印尼（OJK／PDP）', en: 'Indonesia (OJK / PDP)' }, cells: [{ zh: 'POJK 11/2022；個人資料保護法 UU 27/2022 及其實施規例', en: 'POJK 11/2022; the Personal Data Protection Law (UU 27/2022) and its implementing regulation' }, { zh: '據報商業銀行將數據中心或者處理放喺境外，要先得 OJK 批准', en: 'Reportedly a commercial bank needs OJK approval before placing a data centre or processing offshore' }, { zh: '[!assume] 只有二手來源', en: '[!assume] Secondary source only' }] },
+        { head: { zh: '越南', en: 'Vietnam' }, cells: [{ zh: '數據法（據報 2025 年 7 月 1 日生效）、個人資料保護法（據報 2026 年 1 月 1 日生效）、網絡安全法下嘅 Decree 53/2022 本地化規則', en: 'The Data Law (reportedly effective 1 July 2025), the Personal Data Protection Law (reportedly effective 1 January 2026), and the localisation rules of Decree 53/2022 under the Cybersecurity Law' }, { zh: '跨境傳輸要做影響評估並向公安部提交；有本地化要求', en: 'Cross-border transfers need an impact assessment filed with the Ministry of Public Security; localisation requirements apply' }, { zh: '[!assume] 只有二手來源；細節（期限、罰則）唔好直接引用', en: '[!assume] Secondary source only; do not quote details (deadlines, penalties)' }] },
+        { head: { zh: '泰國（BOT）', en: 'Thailand (BOT)' }, cells: [{ zh: 'BOT 嘅 IT 風險同第三方管理規則；據報 2025 年 9 月發出 AI 風險管理指引', en: 'BOT rules on IT risk and third-party management; AI risk management guidelines reportedly issued in September 2025' }, { zh: '有銀行公開以 BOT 合規同數據駐留作為採用曼谷 region 嘅理由', en: 'At least one bank has publicly cited BOT compliance and data residency as reasons for adopting the Bangkok region' }, { zh: '[!assume] 規則細節只有二手來源', en: '[!assume] Rule details from a secondary source only' }] },
+        { head: { zh: '馬來西亞（BNM）', en: 'Malaysia (BNM)' }, cells: [{ zh: 'RMiT（Risk Management in Technology）政策文件，包含雲端要求', en: 'The RMiT (Risk Management in Technology) policy document, which includes cloud requirements' }, { zh: '科技同雲風險管理；最近嘅修訂日期研究未能對清', en: 'Technology and cloud risk management; the research could not reconcile the latest revision dates' }, { zh: '[!assume] 只有二手來源；另外 Google Cloud 喺馬來西亞嘅 region 未確認已經啟用', en: '[!assume] Secondary source only; also, a Google Cloud region in Malaysia is not confirmed live' }] },
+      ],
+      caption: { zh: '用法：呢張表係幫你喺對話入面知道要問咩，唔係法律意見。同客人傾之前，要對返原文同最新版本。共通點 [!conv]：監管唔係禁止公有雲，而係要求風險評估、通知或者審批、審計權、退出計劃，以及部分市場嘅境內處理。中國內地嘅跨境數據規則係另一個大題目，研究檔案冇涵蓋，呢度唔作陳述。', en: 'How to use this: the table tells you what to ask in a conversation; it is not legal advice. Check the original text and current version before a customer meeting. The common thread [!conv]: regulators do not ban public cloud; they require risk assessment, notification or approval, audit rights, exit plans and, in some markets, in-country processing. Mainland China’s cross-border data rules are a major separate topic that the research files do not cover, so nothing is asserted here.' },
+    } },
+
+    { t: 'h', id: 'quality', text: { zh: '五、數據質量', en: '5. Data quality' } },
+    { t: 'concept', c: {
+      id: 'data-quality',
+      title: { zh: '數據質量', en: 'Data quality' },
+      en: 'Data quality',
+      oneLine: { zh: '數據適唔適合佢要做嘅用途，而且可以拆成幾個量度得到嘅維度，唔係一種感覺。', en: 'Whether data is fit for the purpose it serves, broken into dimensions you can measure rather than a feeling.' },
+      plain: {
+        zh: '六個常用維度（[!conv] 唔同框架嘅清單略有出入）：\n\n- **完整性（completeness）**：應該有嘅值有冇？`email` 有幾多係 NULL？\n- **準確性（accuracy）**：值同現實世界啱唔啱？系統話結餘 $215,900，實際係 $251,900。\n- **及時性（timeliness）**：數據夠唔夠新？應該每日更新嘅表已經三日冇郁。\n- **一致性（consistency）**：唔同地方嘅同一個事實有冇矛盾？戶口狀態係「已結束」但結餘唔係零。\n- **唯一性（uniqueness）**：同一個實體有冇重複？同一個客有兩行。\n- **有效性（validity）**：值符唔符合格式同範圍？`kayan(at)example` 唔係電郵。\n\n點樣管理：\n\n- **規則／expectations**：將上面每一條寫成可以自動行嘅檢查（「`customer_id` 唯一」「NULL 比例 < 1%」），喺管道入面每次都行。\n- **異常偵測**：有啲問題寫唔出規則。今日嘅行數係平時嘅 40%，冇規則會擋，但統計上好異常。系統學習歷史模式，偏離就報警。\n- **[[data-profiling|Profiling]]**：掃一次數據，攞每個欄位嘅分佈、NULL 比例、最大最細值。係寫規則之前嘅第一步。\n- **[[data-contract|Data contract]]**：數據生產者同使用者之間嘅正式協議：schema、每個欄位嘅意思、質量門檻、更新頻率、負責人。上游改嘢前要守約或者先通知。\n\n**「Garbage in, hallucination out」**：傳統 BI 入面，壞數據出一個奇怪嘅圖，人會起疑。LLM 唔會起疑：佢會將錯嘅數包裝成流暢、有信心、有解釋嘅段落。而且 agent 唔只係讀，佢會根據個數**採取行動**。所以質量檢查嘅結果要寫返入目錄，等 agent 可以喺答之前睇到「呢張表今日未通過檢查」，然後講出嚟或者拒絕回答。',
+        en: 'Six common dimensions ([!conv] lists differ slightly between frameworks):\n\n- **Completeness**: are the values that should be there present? How many `email` values are NULL?\n- **Accuracy**: do values match the real world? The system says a balance of $215,900; it is really $251,900.\n- **Timeliness**: is the data fresh enough? A table that should refresh daily has not moved for three days.\n- **Consistency**: does the same fact agree across places? An account is “closed” but its balance is not zero.\n- **Uniqueness**: is each entity present once? One customer has two rows.\n- **Validity**: do values fit the format and range? `kayan(at)example` is not an email address.\n\nHow it is managed:\n\n- **Rules / expectations**: write each of the above as an automated check (“`customer_id` is unique”, “NULL rate < 1%”) that runs every time in the pipeline.\n- **Anomaly detection**: some problems cannot be written as rules. Today’s row count is 40% of normal; no rule blocks that, but it is statistically odd. The system learns historical patterns and alerts on deviation.\n- **[[data-profiling|Profiling]]**: scan the data once for each column’s distribution, NULL rate, minimum and maximum. The first step before writing rules.\n- **[[data-contract|Data contracts]]**: a formal agreement between a data producer and its consumers: schema, meaning of each field, quality thresholds, refresh frequency, owner. Upstream must honour it or give notice before changing anything.\n\n**“Garbage in, hallucination out”**: in traditional BI, bad data produces an odd chart and a human becomes suspicious. An LLM does not become suspicious: it wraps the wrong number in a fluent, confident, well-explained paragraph. And an agent does not just read; it **acts** on the number. So quality results must be written back to the catalog, letting the agent see “this table failed today’s checks” before answering, and say so or decline.',
+      },
+      analogy: {
+        zh: '食品工廠嘅品質控制。原料入廠要驗（來源檢查），每條生產線有檢測點（管道入面嘅規則），出廠前抽樣（發佈前檢查），而且每批有編號可以回收（血緣）。唔會等客人食完肚痛先知。\n\n比喻唔準嘅地方：食物有客觀嘅安全標準；數據質量係相對用途而言。同一張有 2% 缺失嘅表，做市場趨勢分析綽綽有餘，做監管報告就唔合格。所以要先問「俾邊個用、用嚟做咩」。',
+        en: 'Quality control in a food factory. Ingredients are tested on arrival (source checks), each line has inspection points (rules inside pipelines), samples are taken before shipping (pre-publication checks), and every batch has a number for recalls (lineage). Nobody waits for customers to fall ill.\n\nWhere the analogy breaks: food has objective safety standards; data quality is relative to use. The same table with 2% missing values is ample for marketing trend analysis and unfit for a regulatory return. So the first question is “for whom, to do what”.',
+      },
+      bridge: {
+        zh: '你寫過 unit test 同設過 SLO。數據質量規則就係**數據嘅 unit test**，分別係：code 嘅 test 喺部署前行一次；數據嘅 test 要喺每次有新數據入嚟時都行，因為 code 冇變，數據都可以變壞。Data contract 就係數據版嘅 OpenAPI spec 加 SLO：schema 係介面，新鮮度同質量門檻係服務水平。你亦見過 eval：RAG 嘅答案質量上限係 retrieval 嘅質量，而 retrieval 嘅上限係源數據嘅質量。',
+        en: 'You have written unit tests and set SLOs. Data quality rules are **unit tests for data**, with one difference: code tests run once before deployment; data tests must run on every new arrival, because data can go bad while the code stays the same. A data contract is the data version of an OpenAPI spec plus an SLO: the schema is the interface, the freshness and quality thresholds are the service level. You also know evals: a RAG answer is capped by retrieval quality, and retrieval is capped by the quality of the source data.',
+      },
+      widget: 'foundations/quality',
+      example: {
+        zh: '[!illus] 一間保險公司嘅理賠 agent 用客戶主檔決定賠款過數去邊個戶口。主檔有 3% 重複客戶（同一個人兩個 ID，地址寫法唔同）。Agent 喺回答「呢個客有冇未完成嘅理賠」時只睇到其中一個 ID，答「冇」，於是批咗一宗重複理賠。模型冇錯，SQL 冇錯，錯喺唯一性。修正：主檔加去重規則同唯一性檢查，未通過時 agent 嘅工具回傳「數據未通過質量檢查」而唔係數據。',
+        en: '[!illus] An insurer’s claims agent uses the customer master to decide which account receives a payout. The master holds 3% duplicate customers (one person, two IDs, addresses written differently). Asked “does this customer have an open claim”, the agent sees only one ID, answers “no”, and a duplicate claim is approved. The model was right and the SQL was right; uniqueness was wrong. The fix: deduplication and a uniqueness check on the master, and when the check fails the agent’s tool returns “data failed quality checks” instead of data.',
+      },
+      why: {
+        zh: '因為質量問題嘅成本係沿住下游放大嘅：喺來源修正一行最平，喺報表發現要追查同重算，去到監管報告或者客人面前先發現就係罰款同聲譽。而家再加上 AI：一個冇人睇嘅錯數，會被 agent 自動放大成幾千個錯嘅決定。',
+        en: 'Because the cost of a quality problem grows as it moves downstream: fixing a row at source is cheapest, finding it in a report means investigation and recalculation, and finding it in a regulatory return or in front of a customer means fines and reputation. Now add AI: a wrong number nobody looks at is amplified by an agent into thousands of wrong decisions.',
+      },
+      relates: [
+        { label: { zh: '血緣', en: 'Lineage' }, note: { zh: '檢查失敗時，血緣話你知下游邊啲報表同 agent 受影響，要暫停邊個。', en: 'When a check fails, lineage tells you which downstream reports and agents are affected and which to pause.' } },
+        { label: { zh: '目錄', en: 'Catalog' }, note: { zh: '質量分數同最後檢查時間係 metadata，應該同表嘅描述放埋一齊，俾人同 agent 睇到。', en: 'Quality scores and last-check times are metadata and belong next to the table’s description, visible to people and agents.' } },
+        { label: { zh: '管道', en: 'Pipelines' }, note: { zh: '規則喺管道入面行：唔合格可以攔截（唔寫入）、隔離（放去隔離區）或者只係警告。', en: 'Rules run inside pipelines: a failure can block the write, quarantine the rows, or only warn.' }, href: '/gcp/foundations/pipelines/' },
+      ],
+      misconceptions: [
+        { wrong: { zh: '數據質量即係清洗數據。', en: 'Data quality means cleaning data.' }, right: { zh: '下游清洗係治標，而且每個團隊各自清洗一次，會出現幾個版本。治本係喺來源防止（輸入驗證、data contract）同持續監測。', en: 'Cleaning downstream treats symptoms, and every team cleaning separately produces several versions. The cure is prevention at source (input validation, data contracts) and continuous monitoring.' } },
+        { wrong: { zh: '管道冇報錯，即係數據冇問題。', en: 'No pipeline errors means the data is fine.' }, right: { zh: '管道成功只代表 code 行完。上游靜靜雞改咗一個狀態碼，job 照樣綠燈，個數已經錯咗。「Job 成功」同「數據正確」要分開監測。', en: 'A successful pipeline only means the code finished. Upstream silently changes a status code, the job stays green and the numbers are already wrong. “The job succeeded” and “the data is correct” must be monitored separately.' } },
+        { wrong: { zh: '更強嘅模型可以自己補救壞數據。', en: 'A stronger model can compensate for bad data.' }, right: { zh: '模型見唔到缺咗嘅 row，亦冇辦法知道結餘同核心系統對唔上。佢只會將見到嘅嘢講得更有說服力。', en: 'A model cannot see rows that are missing and has no way to know a balance disagrees with the core system. It only makes what it does see more persuasive.' } },
+      ],
+      levels: {
+        l100: { zh: '數據質量即係：用嚟做決定嘅數，齊唔齊、啱唔啱、新唔新，而且係有人持續量度緊，唔係靠估。', en: 'Data quality means the numbers used for decisions are complete, correct and current, and someone is measuring that continuously rather than assuming it.' },
+        l200: { zh: '做法：先 profiling 了解現狀 → 對關鍵資產寫規則（先做對外報告同 AI 用到嘅，唔係全部）→ 規則喺管道每次執行 → 結果寫入目錄並顯示趨勢 → 同上游簽 data contract。每條規則要決定失敗嘅後果：攔截、隔離定係警告。取捨：規則太鬆冇用，太嚴會令管道成日停同令人麻木（alert fatigue）；掃描本身亦要運算成本，可以抽樣或者只掃新增分區。', en: 'Practice: profile first to learn the current state → write rules for critical assets (those feeding external reports and AI first, not everything) → run rules on every pipeline execution → write results to the catalog and show trends → agree data contracts with upstream. Every rule needs a decided consequence: block, quarantine or warn. Trade-off: rules that are too loose are useless, too strict and pipelines stop constantly and people go numb (alert fatigue); scanning also costs compute, so sample or scan only new partitions.' },
+        l300: { zh: '(1) **準確性最難**：其他五個維度可以由數據本身驗到；準確性要同第二個可信來源對數（reconciliation），所以最貴亦最少做。上面模擬器最後一條規則就係咁。(2) **異常偵測嘅誤報**：季節性、假期、市場活動都會令「正常」改變；要有回饋機制。(3) **Schema drift**：上游加欄、改類型、改枚舉值；contract 加 schema 檢查可以喺入口攔截。(4) **遲到嘅數據**：及時性要分「事件發生時間」同「到達時間」；一張表可以好新但仍然缺咗尋日遲到嘅 5%。(5) **非結構化數據**：俾 RAG 用嘅文件都有質量維度：過期版本、重複文件、OCR 錯誤、互相矛盾嘅政策文件；規則式檢查幫唔到幾多，通常要靠 metadata（生效日期、版本、負責人）同 eval。[!fact] Knowledge Catalog 提供數據質量掃描（規則庫同 ML 異常偵測）同 profiling，屬於按 DCU-hour 收費嘅 premium 處理。', en: '(1) **Accuracy is the hardest**: the other five dimensions can be checked from the data itself; accuracy needs reconciliation against a second trusted source, so it is the most expensive and least done. The last rule in the widget above shows this. (2) **False alarms in anomaly detection**: seasonality, holidays and campaigns shift what “normal” means; a feedback loop is needed. (3) **Schema drift**: upstream adds a column, changes a type or an enum value; a contract with schema checks blocks it at the door. (4) **Late data**: timeliness must separate event time from arrival time; a table can be fresh and still lack the 5% of yesterday that arrived late. (5) **Unstructured data**: documents feeding RAG have quality dimensions too: outdated versions, duplicates, OCR errors, policy documents that contradict each other; rule-based checks help little, and the work falls on metadata (effective date, version, owner) and evals. [!fact] Knowledge Catalog provides data quality scans (rule libraries and ML anomaly detection) and profiling, as premium processing billed per DCU-hour.' },
+      },
+      money: {
+        partner: { zh: '[!conv] 「AI 數據就緒度評估」係一個常見嘅 SI 入門項目：profiling 客人打算俾 agent 用嘅數據，量化質量缺口，再引伸去修正同管治工作。佢將一個 AI pilot 嘅失敗風險提早攤開，亦自然帶出後續項目。', en: '[!conv] An “AI data readiness assessment” is a common SI entry engagement: profile the data the customer intends to give an agent, quantify the quality gaps, then extend into remediation and governance work. It surfaces the failure risk of an AI pilot early and leads naturally to follow-on projects.' },
+      },
+      say: 'With BI, bad data gave you a strange chart and someone noticed. With an agent, bad data gives you a fluent, confident, wrong answer, and nobody notices. So before any agent goes to production I want quality checks on the tables it reads, and I want the results visible to the agent itself.',
+      check: {
+        q: { zh: '客人個管道每晚都成功，但 CFO 話收入 dashboard 連續三日同一個數。邊個質量維度出咗事，應該加咩檢查？', en: 'A customer’s pipeline succeeds every night, yet the CFO says the revenue dashboard has shown the same figure for three days. Which quality dimension failed and what check should be added?' },
+        options: [
+          { zh: '唯一性；加主鍵唯一檢查', en: 'Uniqueness; add a primary key uniqueness check' },
+          { zh: '及時性；對來源嘅最新事件時間同每日行數加新鮮度同數量檢查', en: 'Timeliness; add freshness and volume checks on the source’s latest event time and daily row count' },
+          { zh: '有效性；加電郵格式檢查', en: 'Validity; add an email format check' },
+          { zh: '冇事，管道成功就代表數據正確', en: 'Nothing failed: a successful pipeline means correct data' },
+        ],
+        answer: 1,
+        explain: { zh: '管道成功咁處理咗零行新數據：上游停咗送數據，job 冇嘢做都算成功。新鮮度檢查（最新事件時間距離而家幾耐）同數量檢查（今日行數對比平時）先捉到呢種「靜默失敗」。', en: 'The pipeline successfully processed zero new rows: upstream stopped sending, and a job with nothing to do still succeeds. A freshness check (age of the latest event) and a volume check (today’s row count against normal) are what catch this kind of silent failure.' },
+      },
+    } },
+
+    { t: 'say', audience: { zh: '對 CDO', en: 'To a CDO' }, en: 'Your catalog, lineage, access policies and quality checks were built for auditors. They are about to become the context and the guardrails for your agents. The practical question is which twenty tables the first agent will read, and whether each has an owner, a definition, a policy and a passing quality check.', zh: '你嘅目錄、血緣、存取政策同質量檢查，本來係為審計而建。佢哋即將變成 agent 嘅 context 同護欄。實際問題係：第一個 agent 會讀邊二十張表，每張有冇負責人、定義、政策同通過咗嘅質量檢查。' },
+
+    { t: 'quiz', id: 'quiz:foundations/governance', title: { zh: '章節測驗：管治', en: 'Chapter quiz: governance' }, questions: [
+      {
+        q: { zh: '一間銀行嘅風險報告入面有個數被監管機構質疑。銀行用咗三個星期先重組到個數點計出嚟，其中兩步係有人匯出去 Excel 人手調整。邊樣能力嘅缺失最直接造成呢個情況？', en: 'A supervisor questions a figure in a bank’s risk report. The bank takes three weeks to reconstruct how it was calculated, and two steps turn out to be manual adjustments in exported Excel files. Which missing capability most directly caused this?' },
+        options: [
+          { zh: 'Row-level security', en: 'Row-level security' },
+          { zh: '端到端嘅血緣（包括平台以外嘅人手步驟）', en: 'End-to-end lineage, including manual steps outside the platform' },
+          { zh: '更大嘅數據倉', en: 'A larger warehouse' },
+          { zh: '外部密鑰管理', en: 'External key management' },
+        ],
+        answer: 1,
+        explain: { zh: '呢個正正係 BCBS 239 想消除嘅情況：風險數字要可以追溯。自動血緣覆蓋到平台入面嘅轉換，但 Excel 步驟係盲點；項目嘅真正工作往往係將呢啲人手步驟搬返入受控嘅管道。', en: 'This is exactly what BCBS 239 aims to remove: risk figures must be traceable. Automated lineage covers transformations inside the platform, but Excel steps are a blind spot; the real work of such a programme is often moving those manual steps back into governed pipelines.' },
+      },
+      {
+        q: { zh: '客人有一張 `transactions` 表，香港同新加坡團隊都要用。合規要求：各自只可以睇自己市場嘅交易；兩邊都唔可以睇完整卡號，但要可以按卡做 join。最合適嘅組合係？', en: 'A customer has one `transactions` table used by the Hong Kong and Singapore teams. Compliance requires that each sees only its own market’s transactions, and that neither sees full card numbers but both can still join on card. The best combination?' },
+        options: [
+          { zh: '拆成兩張表，每張 `DROP` 咗卡號欄', en: 'Split into two tables and drop the card number column from each' },
+          { zh: 'Row-level 按市場過濾，加卡號欄用確定性 hash 或者 token 做 masking', en: 'A row-level filter by market, plus masking the card column with a deterministic hash or token' },
+          { zh: '俾兩個團隊全表讀權限，再簽保密協議', en: 'Give both teams full read access and have them sign a confidentiality agreement' },
+          { zh: '喺 BI 工具入面隱藏卡號欄', en: 'Hide the card number column in the BI tool' },
+        ],
+        answer: 1,
+        explain: { zh: 'Row-level 解決「邊啲 row」，masking 解決「睇唔到真值但仲用得」。確定性 hash 或者 token 令同一張卡永遠變成同一個值，所以 join 同計數仍然得。拆表同 drop 欄會破壞集團報告同 join；BI 工具隱藏可以被繞過。', en: 'Row-level security settles which rows; masking settles “cannot see the real value but can still use it”. A deterministic hash or token maps one card to one value every time, so joins and counts still work. Splitting tables and dropping the column breaks group reporting and joins; hiding in the BI tool can be bypassed.' },
+      },
+      {
+        q: { zh: '一間越南零售商想將客戶數據放喺新加坡 region 嘅數據倉。銷售同事話：「新加坡好近，冇問題。」你應該點處理？', en: 'A Vietnamese retailer wants its customer data in a warehouse in the Singapore region. A sales colleague says: “Singapore is close, no problem.” What should you do?' },
+        options: [
+          { zh: '同意，地理距離近就符合駐留要求', en: 'Agree: geographic proximity satisfies residency' },
+          { zh: '指出越南有數據本地化同跨境傳輸規則，建議客人嘅法律團隊先確認邊類數據可以出境、要做咩評估，先至定架構', en: 'Point out that Vietnam has localisation and cross-border transfer rules, and advise that the customer’s legal team confirm which data may leave and what assessment is needed before fixing the architecture' },
+          { zh: '話佢知越南完全禁止用雲', en: 'Tell them Vietnam bans cloud entirely' },
+          { zh: '建議改用美國 region，因為功能最齊', en: 'Suggest a US region because it has the most features' },
+        ],
+        answer: 1,
+        explain: { zh: '駐留同本地化係以國界計，唔係以距離計。呢度嘅正確行為係提出問題同引入法律確認，唔係自己落法律判斷：我哋手上對越南規則嘅資料只係二手來源。', en: 'Residency and localisation are defined by borders, not distance. The right behaviour is to raise the question and bring in legal confirmation, not to make the legal call yourself: what we hold on Vietnam’s rules comes from secondary sources only.' },
+      },
+      {
+        q: { zh: '一個客人話：「我哋嘅數據喺雲上面已經加密咗，所以雲供應商睇唔到。」邊個回應最準確？', en: 'A customer says: “Our data is encrypted in the cloud, so the provider cannot see it.” Which response is most accurate?' },
+        options: [
+          { zh: '啱，加密咗就冇人睇到', en: 'Correct: encrypted means nobody can see it' },
+          { zh: '視乎條 key 邊個控制：供應商管理嘅 key，供應商技術上解得開；客戶管理或者外部持有嘅 key 先至俾到你控制權', en: 'It depends on who controls the key: with provider-managed keys the provider is technically able to decrypt; customer-managed or externally held keys are what give you control' },
+          { zh: '錯，雲上面嘅數據從來唔加密', en: 'Wrong: cloud data is never encrypted' },
+          { zh: '加密同主權無關', en: 'Encryption has nothing to do with sovereignty' },
+        ],
+        answer: 1,
+        explain: { zh: '預設加密保護嘅係「有人偷走硬碟」，唔係「供應商被要求交出數據」。後者要睇密鑰控制權，以及有冇存取批准同紀錄。', en: 'Default encryption protects against a stolen disk, not against the provider being compelled to hand data over. The latter depends on key control and on access approval and logging.' },
+      },
+      {
+        q: { zh: '客人個 AI agent pilot 做得好好，準備推去全公司。目錄入面七成表冇描述、冇負責人。最大嘅風險係？', en: 'A customer’s AI agent pilot went well and is about to be rolled out company-wide. Seventy percent of tables in the catalog have no description and no owner. The biggest risk?' },
+        options: [
+          { zh: 'Agent 會行得慢啲', en: 'The agent will run more slowly' },
+          { zh: 'Pilot 只用咗少數整理好嘅表；一擴大，agent 就會喺冇 context 嘅表之間估，答案有信心但錯，而且冇人負責修正', en: 'The pilot used a few well-curated tables; at scale the agent guesses among tables with no context, giving confident wrong answers with nobody accountable for fixing them' },
+          { zh: '模型嘅 token 成本會跌', en: 'Model token costs will fall' },
+          { zh: '冇風險，模型可以由欄位名推斷所有嘢', en: 'None: the model can infer everything from column names' },
+        ],
+        answer: 1,
+        explain: { zh: 'Pilot 成功通常係因為範圍細、數據係揀過嘅。規模化嘅樽頸係 metadata 覆蓋率同負責人制度，唔係模型。務實做法係按使用量排優先次序，先補最常用嗰批表。', en: 'Pilots usually succeed because the scope is small and the data hand-picked. The bottleneck at scale is metadata coverage and ownership, not the model. The practical approach is to prioritise by usage and fill in the most-used tables first.' },
+      },
+      {
+        q: { zh: '數據團隊想刪走一批舊表慳儲存費，但驚有人仲用緊。邊個組合最幫到手？', en: 'The data team wants to delete a batch of old tables to save storage but fears someone still uses them. Which combination helps most?' },
+        options: [
+          { zh: '下游血緣（有冇嘢依賴佢）加目錄嘅使用統計（最近有冇人查過）', en: 'Downstream lineage (does anything depend on it) plus catalog usage statistics (has anyone queried it recently)' },
+          { zh: 'Row-level security 加 masking', en: 'Row-level security plus masking' },
+          { zh: '將表搬去另一個 region', en: 'Moving the tables to another region' },
+          { zh: '提高 isolation level', en: 'Raising the isolation level' },
+        ],
+        answer: 0,
+        explain: { zh: '血緣答「有冇管道、報表或者 agent 由佢衍生」，使用統計答「有冇人直接查佢」。兩樣都冇，先至可以安全咁下架（最好先封存一段時間）。呢個亦係管治工具少有可以直接計到慳錢嘅用途。', en: 'Lineage answers whether any pipeline, report or agent derives from the table; usage statistics answer whether anyone queries it directly. With neither, it is safe to retire (ideally archive first for a while). This is also one of the few uses of governance tooling with directly countable savings.' },
+      },
+      {
+        q: { zh: '一間保險公司考慮推行 data mesh。佢哋有 40 人嘅數據團隊，服務 6 個業務部門，最大投訴係「中央團隊太慢」。你嘅建議最接近邊個？', en: 'An insurer is considering data mesh. It has a 40-person data team serving six business units, and the main complaint is “the central team is too slow”. Which advice is closest to yours?' },
+        options: [
+          { zh: '買一個 data mesh 產品就解決到', en: 'Buy a data mesh product and it is solved' },
+          { zh: 'Data mesh 係組織改動：先揀一兩個有能力嘅業務領域試行擁有自己嘅 data product，中央提供平台同統一政策；業務部門冇數據工程能力嘅話唔好全面推', en: 'Data mesh is an organisational change: pilot one or two capable domains owning their own data products, with the centre providing the platform and common policy; do not roll it out everywhere if business units lack data engineering capability' },
+          { zh: '解散中央團隊，等各部門自己搞', en: 'Disband the central team and let each unit manage on its own' },
+          { zh: 'Data mesh 只適用於科技公司，保險公司唔可以用', en: 'Data mesh only suits technology companies; insurers cannot use it' },
+        ],
+        answer: 1,
+        explain: { zh: 'Data mesh 解決嘅係中央樽頸，但代價係每個領域都要有人識得起同維護數據產品，同埋一個夠強嘅自助平台同統一管治。冇呢兩樣，結果會係六個各自為政嘅數據孤島。', en: 'Data mesh addresses the central bottleneck at the cost of every domain needing people who can build and maintain data products, plus a strong self-service platform and common governance. Without both you end up with six disconnected silos.' },
+      },
+    ] },
+
+    { t: 'sources', items: [
+      { label: 'Basel Committee on Banking Supervision: Principles for effective risk data aggregation and risk reporting (BCBS 239)', url: 'https://www.bis.org/publ/bcbs239.htm', date: '2026-12-12' },
+      { label: 'NIST SP 800-162: Guide to Attribute Based Access Control (ABAC)', url: 'https://csrc.nist.gov/pubs/sp/800/162/upd2/final', date: '2026-12-12' },
+      { label: 'PostgreSQL documentation: Row Security Policies', url: 'https://www.postgresql.org/docs/current/ddl-rowsecurity.html', date: '2026-12-12' },
+      { label: 'Zhamak Dehghani, “Data Mesh Principles and Logical Architecture”', url: 'https://martinfowler.com/articles/data-mesh-principles.html', date: '2026-12-12' },
+      { label: 'Knowledge Catalog (formerly Dataplex Universal Catalog): introduction', url: 'https://docs.cloud.google.com/dataplex/docs/introduction', date: '2026-12-12' },
+      { label: 'Knowledge Catalog: transition from Dataplex Universal Catalog', url: 'https://docs.cloud.google.com/knowledge-catalog/docs/transition-dataplex-universal-catalog', date: '2026-12-12' },
+      { label: 'Knowledge Catalog pricing', url: 'https://cloud.google.com/dataplex/pricing', date: '2026-12-12' },
+      { label: 'BigQuery: data governance overview', url: 'https://docs.cloud.google.com/bigquery/docs/data-governance', date: '2026-12-12' },
+      { label: 'BigQuery: introduction to editions', url: 'https://docs.cloud.google.com/bigquery/docs/editions-intro', date: '2026-12-12' },
+      { label: 'Google Cloud sovereign cloud', url: 'https://cloud.google.com/sovereign-cloud', date: '2026-12-12' },
+      { label: 'Assured Workloads overview', url: 'https://docs.cloud.google.com/assured-workloads/docs/overview', date: '2026-12-12' },
+      { label: 'Cloud KMS: customer-managed encryption keys (CMEK)', url: 'https://docs.cloud.google.com/kms/docs/cmek', date: '2026-12-12' },
+      { label: 'MAS: Guidelines on Outsourcing (Banks)', url: 'https://www.mas.gov.sg/regulation/guidelines/guidelines-on-outsourcing-banks', date: '2026-12-12' },
+      { label: 'HKMA: Practice Guide on Cloud Adoption (cited via research notes; not independently verified)', url: 'https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20260108-3-EN/20260108-3-EN.pdf', date: '2026-12-12' },
+      { label: 'Future of Privacy Forum: issue brief on Vietnam’s personal data and data laws (secondary source)', url: 'https://fpf.org/blog/fpf-releases-updated-issue-brief-on-vietnams-law-on-protection-of-personal-data-and-the-law-on-data/', date: '2026-12-12' },
+      { label: 'Conventus Law: regulatory framework of data centres in Indonesia (secondary source)', url: 'https://conventuslaw.com/report/regulatory-framework-of-data-centre-in-indonesia-and-its-key-issues/', date: '2026-12-12' },
+      { label: 'Bank Negara Malaysia: RMiT policy document (secondary source; revision dates not reconciled)', url: 'https://www.bnm.gov.my/-/pd-rmit-nov25', date: '2026-12-12' },
+      { label: 'Google Cloud: BOT Thailand compliance (secondary source)', url: 'https://cloud.google.com/security/compliance/bot-thailand', date: '2026-12-12' },
+    ] },
+  ],
+};

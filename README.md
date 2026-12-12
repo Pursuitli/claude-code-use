@@ -223,3 +223,40 @@ Company marks are typographic rather than real logos. Reproducing corporate logo
 published site is a per-company trademark question (Apple's mark in particular is not
 freely licensed), and a set of mismatched raster logos would look worse here than one
 consistent treatment.
+
+## Google Cloud Data & AI Executive Learning Portal (`/gcp`)
+
+An interactive course (Traditional Chinese, Cantonese register, with an English
+switch) that prepares a commercial executive for a Google Cloud Data & AI
+ecosystem / partner role: 11 modules, 37 chapters, a glossary, flashcards,
+bookmarks, global search (⌘K), progress tracking and light / dark themes.
+Everything runs in the browser; progress lives in `localStorage`
+(`gcp-portal-v1`). No API keys.
+
+### Structure
+
+- `lib/gcp/curriculum.ts`: the module and chapter list, the six job
+  qualifications, and `RESEARCH_DATE`.
+- `lib/gcp/content/<module>/<chapter>.ts`: each chapter is plain data
+  (`Chapter` with a `Block[]`, see `lib/gcp/types.ts`).
+- `lib/gcp/glossary/`: bilingual glossary, merged from `parts/`.
+- `app/gcp/_components/`: the shell, block renderers, quizzes, charts.
+- `app/gcp/_widgets/<module>/`: interactive pieces, addressed from content as
+  `'<module>/<key>'` and lazy-loaded through `registry.tsx`.
+- `lib/gcp/sql/`: the SQL playground. DuckDB-WASM runs the queries locally on
+  generated sample data; `cost.ts` estimates what the same query would scan and
+  cost on BigQuery on-demand. It is a simulation and says so on the page.
+- `scripts/copy-duckdb.mjs`: copies the DuckDB wasm files into
+  `public/gcp/duckdb/` before `dev` and `build` (the folder is gitignored; the
+  engine falls back to jsDelivr if the files are missing).
+- `docs/gcp-research/`: the research notes (R1 to R5, each claim marked
+  verified or unverified with its source) and `AUTHORING.md`, the guide for
+  writing chapters.
+
+### Confidence labelling
+
+Every claim carries one of four chips: documented fact (with a source link),
+illustrative example, industry convention, or assumption. Frameworks for
+partner economics, deal execution and ROI are illustrative; none is an official
+Google methodology. Product names and prices were checked on the research date
+and change often: re-check before quoting them.
