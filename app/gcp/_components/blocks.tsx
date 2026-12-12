@@ -275,7 +275,7 @@ export function CodeBlock({ code, lang: l, caption }: { code: string; lang: stri
       <div className="flex items-center justify-between border-b border-rule2 bg-panel px-3.5 py-1.5">
         <span className="gc-mono text-[11px] font-semibold uppercase tracking-wider text-fg3">{l}</span>
         <button type="button" className="text-[11.5px] font-medium text-fg3 hover:text-brand"
-          onClick={() => { navigator.clipboard?.writeText(code).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1200); }); }}>
+          onClick={() => { navigator.clipboard?.writeText(code).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1200); }).catch(() => {}); }}>
           {copied ? (lang === 'zh' ? '已複製' : 'Copied') : (lang === 'zh' ? '複製' : 'Copy')}
         </button>
       </div>
