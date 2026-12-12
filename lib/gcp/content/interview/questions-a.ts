@@ -668,4 +668,171 @@ export const questions: InterviewQ[] = [
       { zh: '錢包結餘可唔可以用 Firestore？點解得或者唔得？', en: 'Could wallet balances live in Firestore? Why or why not?' },
     ],
   },
+  /* ------------------------------------------------------------------
+     COMPETITIVE (10)
+  ------------------------------------------------------------------- */
+  {
+    id: 'comp-databricks-already-lakehouse',
+    cat: 'competitive',
+    q: {
+      en: "The customer's head of data says: 'Databricks already is our lakehouse. Why would we talk to Google about data?' How do you respond?",
+      zh: '客戶嘅 head of data 話：「Databricks 已經係我哋嘅 lakehouse，點解仲要同 Google 傾數據？」你點回應？',
+    },
+    assessing: {
+      zh: '面試官想睇你面對一個強勢嘅現有平台，係會硬撼、縮沙，定係搵到一個唔使對方認錯都行得通嘅切入點。佢亦考你知唔知 Databricks 同時係 Google Cloud 上面嘅 ISV，所以答案可以係「一齊」。',
+      en: 'Faced with a strong incumbent, do you attack, retreat, or find an entry that does not require the customer to admit a mistake? Also whether you know Databricks is an ISV on Google Cloud too, so the answer can be "together".',
+    },
+    framework: {
+      zh: '1. 先認同對方嘅選擇啱喺邊度（講具體強項）。\n2. 問一條事實問題去定位：佢行喺邊朵雲？邊班用戶未被服務好？\n3. 揀「加」而唔係「換」嘅切入點：一個新 workload、一班新用戶、一類新數據。\n4. 講技術上點解唔使搬數據。\n5. 講清代價（多一個引擎嘅複雜度）同你唔會做嘅事。',
+      en: '1. First agree where their choice is right, with specific strengths.\n2. Ask one factual question to locate yourself: which cloud does it run on, and which users are under-served?\n3. Choose an entry that adds rather than replaces: a new workload, a new user group, a new kind of data.\n4. Explain technically why data need not move.\n5. State the cost (another engine\'s complexity) and what you will not do.',
+    },
+    strong: {
+      en: "I'd start by agreeing, because it's probably a good decision. Databricks is excellent for data engineering and machine learning on open formats, and the data sits in their own storage. I'm not there to argue them out of it.\n\nThen I'd ask two questions. Which cloud does it run on? If it's on Google Cloud, we're already partners in that account: Databricks drives storage and compute consumption, and the conversation is co-sell. If it's on AWS or Azure, I'd ask the second question: who in the business isn't well served by it today? It's usually not the engineers. It's the marketing team whose Google Ads and Analytics data lands natively in BigQuery, or business users who want governed answers without learning notebooks, or an agent programme that needs to reach that data.\n\nThat's where I'd offer something additive. Because their tables are in open formats and catalogued in Unity Catalog, Google's Lakehouse can federate to that catalog, which went GA in November 2026, and BigQuery or a Gemini agent can read the tables in place. Nothing gets migrated and Unity stays the system of record.\n\nI'd be honest about the cost of that: a second engine means a second cost model and a second set of skills, so it has to be justified by a specific workload, not by a platform argument. And Databricks is a seven-billion-dollar run-rate company growing over eighty percent. Planning to displace it isn't a strategy. Earning the next workload is.",
+      zh: '我會由認同開始，因為呢個好可能係一個好決定。Databricks 做開放格式上面嘅 data engineering 同 machine learning 好出色，數據亦放喺客戶自己嘅 storage。我唔係嚟勸佢放棄。\n\n跟住我會問兩條問題。佢行喺邊朵雲？如果喺 Google Cloud，我哋喺呢個客戶度本身已經係夥伴：Databricks 帶動 storage 同 compute 嘅 consumption，要傾嘅係 co-sell。如果喺 AWS 或者 Azure，我會問第二條：公司入面邊個而家未被佢服務得好？通常唔係工程師，而係 marketing 團隊（佢哋嘅 Google Ads 同 Analytics 數據原生就落 BigQuery），或者想要受管治嘅答案、但唔想學 notebook 嘅業務用戶，又或者一個需要接觸到嗰批數據嘅 agent 計劃。\n\n我就喺呢度提出一樣「加上去」嘅嘢。因為佢哋嘅 tables 係開放格式，並登記喺 Unity Catalog，Google 嘅 Lakehouse 可以 federate 去嗰個 catalog（2026 年 11 月 GA），BigQuery 或者一個 Gemini agent 可以原地讀啲 tables。乜都唔使 migrate，Unity 仍然係 system of record。\n\n我會老實講代價：多一個引擎即係多一套成本模式同多一套技能，所以要靠一個具體 workload 去支持，唔係靠一套平台論述。而且 Databricks 係一間 run-rate 七十億美元、增長超過八成嘅公司。計劃取代佢唔係策略，贏到下一個 workload 先係。',
+    },
+    weak: {
+      en: "I'd explain that BigQuery is a true serverless platform, while Databricks requires managing clusters and is known for unpredictable costs. With Google's Lakehouse they get open formats too, plus built-in Gemini AI, better price-performance and less operational overhead. Many customers are consolidating onto BigQuery to reduce complexity. I'd offer a TCO assessment and a migration programme with one of our partners to show how much they could save by moving.",
+      why: {
+        zh: '客戶講明滿意，你第一句就話佢個選擇有問題，仲提議 migration。Head of data 係親手揀 Databricks 嗰個人，佢唔會再見你。答案亦冇問佢行喺邊朵雲，唔知 Databricks 喺 Google Cloud 係夥伴，亦冇用到開放格式帶嚟嘅「唔使搬」切入點。面試官見到嘅係一個會燒橋嘅 seller。',
+        en: 'The customer said they are satisfied; the first move is to say their choice is flawed and propose a migration. The head of data chose Databricks personally and will not take another meeting. The answer never asks which cloud it runs on, misses that Databricks is a partner on Google Cloud, and ignores the no-move entry that open formats provide. The interviewer sees a seller who burns bridges.',
+      },
+    },
+    followups: [
+      { zh: '如果佢哋嘅 Databricks 行喺 Azure，而且係 Microsoft 第一方服務，你嘅切入點仲成唔成立？', en: 'If their Databricks runs on Azure as a first-party Microsoft service, does your entry still hold?' },
+      { zh: '客戶反問：「Databricks 入面都用得 Gemini，我仲需要你咩？」', en: 'The customer counters: Gemini is available inside Databricks, so what do I need you for?' },
+      { zh: '跨 catalog 讀數據嗰陣，權限同 lineage 係邊邊話事？', en: 'When reading across catalogs, which side governs permissions and lineage?' },
+      { zh: '你點樣同 Databricks 嘅 account team 相處？', en: 'How do you work with the Databricks account team?' },
+    ],
+  },
+  {
+    id: 'comp-fabric-included-in-agreement',
+    cat: 'competitive',
+    q: {
+      en: "A CIO tells you: 'Fabric is included in our Microsoft agreement, so BigQuery would be extra money for the same thing.' What do you say?",
+      zh: '一位 CIO 同你講：「Fabric 已經包喺我哋同 Microsoft 嘅協議入面，BigQuery 即係為同一樣嘢俾多份錢。」你點答？',
+    },
+    assessing: {
+      zh: '面試官想睇你識唔識禮貌咁檢驗「已包括」呢個前提，同時承認 Microsoft 喺分銷同 BI 上面嘅真優勢。佢亦會留意你會唔會亂報 Fabric 嘅價錢或者亂踩。',
+      en: 'Whether you can politely test the premise "included" while conceding Microsoft\'s real advantage in distribution and BI. They also watch for invented Fabric prices or cheap attacks.',
+    },
+    framework: {
+      zh: '1. 唔好反駁，先搞清楚「包括」實際係乜：免費、已承諾嘅開支，定係可以用嚟抵扣？\n2. 承認對手喺呢個客戶度嘅結構性優勢。\n3. 搵出兩個產品真正唔同嘅地方（計價單位、規模、數據來源）。\n4. 提出唔使推翻現有決定嘅範圍：一個 workload、保留佢嘅 BI。\n5. 用一條客戶自己答得到嘅問題收尾，令佢用自己嘅數據判斷。',
+      en: '1. Do not rebut. First establish what "included" means: free, already-committed spend, or something that can be drawn down?\n2. Concede the competitor\'s structural advantage in this account.\n3. Find where the two products truly differ (billing unit, scale, data sources).\n4. Propose a scope that does not overturn the existing decision: one workload, keeping their BI.\n5. Close with a question the customer can answer from their own data.',
+    },
+    strong: {
+      en: "I wouldn't argue with it head on, because half of it is true. Microsoft's advantage in that account is real: one agreement, one identity system, Power BI already on every desk.\n\nBut I'd gently test the word 'included'. Fabric is bought as capacity, in F SKUs, and every workload draws from that pool. What's usually included is the ability to pay for it from money already committed to Microsoft. That's a genuine benefit to the CIO, because committed money feels free. It isn't the same as costing nothing, and when the capacity is full, the answer is a bigger SKU.\n\nSo my question back would be: what did Fabric capacity cost you last quarter, and what happened at month-end when everyone ran reports at once? If the answer is 'not much, and nothing', I'd say stay on Fabric for BI. It fits a Microsoft-standardised, dashboard-led shop.\n\nWhere I'd make the case for BigQuery is narrower. Very large or very spiky workloads, where paying per query or autoscaling slots beats sizing a fixed pool. Marketing data from Google Ads and Analytics, which arrives in BigQuery natively. And AI over data at scale, using Gemini functions inside SQL. They can keep Power BI on top, since it connects to BigQuery.\n\nI'd ask for one workload and a comparison on their own numbers. If we can't show a difference there, they shouldn't pay for a second platform, and I'd tell them so.",
+      zh: '我唔會正面拗，因為呢句說話有一半係真。Microsoft 喺呢個客戶度嘅優勢係實在嘅：一份協議、一套身分系統、Power BI 已經喺每張枱上面。\n\n不過我會溫和咁檢驗「包括」呢個字。Fabric 係按 capacity 買嘅，即 F SKU，每個 workload 都由同一個 pool 度攞。通常所謂「包括」，係指可以用已經承諾俾 Microsoft 嘅錢去俾。對 CIO 嚟講呢個係真嘅好處，因為承諾咗嘅錢感覺上係免費。但佢唔等於零成本，而且 capacity 滿咗嘅時候，答案就係買大一級嘅 SKU。\n\n所以我會反問：上一季 Fabric capacity 用咗你幾多錢？月尾人人同時行報表嗰陣發生咩事？如果答案係「唔多，冇事」，我會話 BI 就留喺 Fabric。一間以 Microsoft 為標準、以 dashboard 為主嘅公司，用佢係合適嘅。\n\n我會為 BigQuery 爭取嘅範圍窄啲。非常大或者非常尖峰嘅 workload，按 query 收費或者 autoscaling slots，好過去估一個固定 pool 要幾大。Google Ads 同 Analytics 嘅 marketing 數據，原生就入 BigQuery。仲有大規模數據上面嘅 AI，喺 SQL 入面直接用 Gemini functions。Power BI 佢哋可以照用，因為接得到 BigQuery。\n\n我會要求一個 workload，用佢哋自己嘅數字做比較。如果喺嗰度我哋顯示唔到分別，佢哋就唔應該為第二個平台俾錢，我亦會直接咁同佢講。',
+    },
+    weak: {
+      en: "I'd point out that Fabric is not really free, it's just bundled, and it's a very immature product compared to BigQuery, which has been serverless for over a decade. Fabric has a lot of throttling issues and customers get locked into the Microsoft ecosystem. BigQuery is more scalable, more open and has much better AI with Gemini. In the long run the total cost of ownership is lower with Google, so paying for BigQuery is actually an investment.",
+      why: {
+        zh: '由否定客戶開始（「唔係真係免費」），跟住踩對手「好唔成熟」、「好多 throttling」，全部冇來源。CIO 啱啱先簽咗 Microsoft 協議，你等於話佢決定錯。「長遠 TCO 低啲」冇數字支持。冇承認 Power BI 同 EA 嘅真優勢，亦冇提出一個細範圍嘅下一步。面試官嘅結論：呢個人會令 Google 喺 Microsoft 客戶度更難入。',
+        en: 'It opens by contradicting the customer ("not really free"), then attacks the competitor as "very immature" with "lots of throttling", none of it sourced. The CIO has just signed the Microsoft agreement; this tells them they chose wrongly. "Lower TCO in the long run" has no number. No concession on Power BI or the enterprise agreement, and no small next step. The interviewer concludes this person makes Microsoft accounts harder for Google to enter.',
+      },
+    },
+    followups: [
+      { zh: '客戶話：「我寧願忍吓 Fabric 嘅限制，都唔想多一個 vendor。」你點應？', en: 'The customer says they would rather live with Fabric\'s limits than add another vendor. Your response?' },
+      { zh: 'Google 有冇類似「用已承諾開支去抵扣」嘅機制？對你有咩幫助？', en: 'Does Google have an equivalent of drawing down committed spend, and how does it help you?' },
+      { zh: 'OneLake 可以讀其他雲嘅數據。呢點對你係威脅定機會？', en: 'OneLake can read data held in other clouds. Is that a threat or an opportunity for you?' },
+      { zh: '你會帶邊類 partner 入呢個 Microsoft 為主嘅客戶？', en: 'What kind of partner would you bring into this Microsoft-centred account?' },
+    ],
+  },
+  {
+    id: 'comp-chatgpt-enterprise',
+    cat: 'competitive',
+    q: {
+      en: "The customer's COO says: 'Our people already use ChatGPT and love it. We'll just roll out ChatGPT Enterprise.' How do you handle that?",
+      zh: '客戶嘅 COO 話：「我哋啲同事已經用緊 ChatGPT，好鍾意。我哋直接上 ChatGPT Enterprise 就得。」你點處理？',
+    },
+    assessing: {
+      zh: '你做過 OpenAI partner，面試官想睇你會唔會公道，定係一轉身就踩舊拍檔。真正要考嘅係：你識唔識將對話由「邊個 chatbot」轉去「AI 要喺公司數據同流程上面做到乜」，而嗰度先係 Google 有位嘅地方。',
+      en: 'You have run an OpenAI partner business, so the interviewer checks whether you stay fair or turn on a former partner. The real test: can you move the conversation from "which chatbot" to "what must AI do on company data and processes", which is where Google has a position?',
+    },
+    framework: {
+      zh: '1. 承認員工嘅偏好係真資產，唔好同佢對抗。\n2. 將「助理」同「會喺公司系統入面行動嘅 agent」分開，後者先係大決定。\n3. 問數據同身分喺邊：呢個決定邊個平台接得最順。\n4. 講 Google 贏同輸嘅條件，兩邊都要講。\n5. 提出可以共存嘅做法同一個細嘅下一步。',
+      en: '1. Accept that employee preference is a real asset; do not fight it.\n2. Separate "an assistant" from "agents that act inside company systems"; the second is the bigger decision.\n3. Ask where the data and identity live: that decides which platform connects most easily.\n4. State the conditions under which Google wins and loses, both of them.\n5. Offer a way to coexist and one small next step.',
+    },
+    strong: {
+      en: "I'd say that's a sensible starting point, and I mean it. I ran an OpenAI partner business. Employee pull is the hardest thing to create, and they already have it. If the goal is a good general assistant for drafting and research, ChatGPT Enterprise does that well.\n\nThe question I'd raise is what comes after the assistant. Within a year the COO will want AI that does work inside the company's systems: reads the policy store with each person's permissions, queries the data warehouse, opens a ticket, drafts a credit memo. At that point the decision is less about which model people like and more about where the company's data and identity are, and who governs the agents.\n\nThat's where it depends. If the company runs on Google Workspace and BigQuery, Gemini Enterprise is the shorter path. It connects to those natively, and also to Microsoft 365, ServiceNow and Salesforce with document-level permissions, and Workspace customers get the Gemini agent as part of their plan. There's also a pay-as-you-go option with no seat fee, which matters if only some staff are heavy users. If the company is Microsoft 365 with no data on Google, I'd admit we're the third option in the room.\n\nSo I wouldn't ask them to cancel anything. I'd propose one governed use case on their own data, say a data agent for the finance team, and let them compare. I can't quote ChatGPT Enterprise pricing, because OpenAI doesn't publish it, so I'd ask them to bring their own quote.",
+      zh: '我會話呢個係合理嘅起點，而且我係講真。我自己做過 OpenAI partner。員工自發想用係最難創造嘅嘢，而佢哋已經有。如果目標係一個好用嘅通用助理，用嚟起稿同做 research，ChatGPT Enterprise 做得好好。\n\n我會提出嘅問題係：助理之後係乜？一年之內，COO 會想 AI 喺公司系統入面做嘢：用每個人自己嘅權限讀政策庫、查 data warehouse、開 ticket、起草 credit memo。去到嗰陣，個決定就少啲關於大家鍾意邊個 model，多啲關於公司嘅數據同身分喺邊，同埋邊個去管啲 agents。\n\n呢度就要睇情況。如果公司用 Google Workspace 同 BigQuery，Gemini Enterprise 係短啲嘅路。佢原生接到呢啲，亦接到 Microsoft 365、ServiceNow 同 Salesforce，而且係文件級權限；Workspace 客戶嘅 plan 入面已經包咗 Gemini agent。另外有 pay-as-you-go、冇座位費嘅選擇，如果只有部分同事係重度用家就好有用。如果公司係 Microsoft 365，又冇數據喺 Google，我會承認我哋係房入面第三個選擇。\n\n所以我唔會叫佢哋取消任何嘢。我會建議喺佢哋自己嘅數據上面做一個受管治嘅 use case，例如俾財務團隊嘅 data agent，等佢哋自己比較。ChatGPT Enterprise 嘅價錢我報唔到，因為 OpenAI 冇公開，所以我會請佢哋帶自己份報價嚟。',
+    },
+    weak: {
+      en: "I'd warn them about the risks. ChatGPT is a consumer product at heart, and there are real concerns about data privacy and security with OpenAI. Gemini Enterprise is built for the enterprise, with Google-grade security, and Gemini 4 now beats GPT on most benchmarks. It's also cheaper per seat. Plus OpenAI is a startup burning cash, while Google is a stable long-term partner. So I'd recommend they standardize on Gemini instead.",
+      why: {
+        zh: '用恐嚇開場，而啲指控企業版根本唔成立，客戶嘅法務一查就知。「大部分 benchmark 贏」同「每座位平啲」冇來源（ChatGPT Enterprise 根本冇公開價）。對一個講明員工好鍾意 ChatGPT 嘅 COO，叫佢「改用 Gemini」等於叫佢同自己員工對著幹。出自一個前 OpenAI partner 把口，仲會令人懷疑你嘅操守。',
+        en: 'It opens with fear, and the accusations do not hold for the enterprise product, as the customer\'s legal team will find. "Beats GPT on most benchmarks" and "cheaper per seat" are unsourced (ChatGPT Enterprise has no public price). Telling a COO whose staff love ChatGPT to standardise on Gemini asks them to fight their own employees. From a former OpenAI partner, it also raises doubts about integrity.',
+      },
+    },
+    followups: [
+      { zh: '你做過 OpenAI partner。點解而家想賣 Google？', en: 'You ran an OpenAI partner business. Why do you want to sell Google now?' },
+      { zh: '客戶最後兩樣都買。點樣避免員工混亂同重複開支？', en: 'The customer ends up buying both. How do you prevent confusion and duplicate spend?' },
+      { zh: 'OpenAI 而家有自己嘅企業 agent 平台同駐場工程師。呢點對 Google 嘅 partner 意味住乜？', en: 'OpenAI now has its own enterprise agent platform and forward-deployed engineers. What does that mean for Google\'s partners?' },
+      { zh: '座位制同用量制，你會點幫 COO 揀？', en: 'Per seat or by consumption: how do you help the COO choose?' },
+    ],
+  },
+  {
+    id: 'comp-renaming-and-deprecating',
+    cat: 'competitive',
+    q: {
+      en: "A partner's CTO says: 'Google is always renaming and killing products. Why should we build a practice on your platform?' What is your answer?",
+      zh: '一位 partner 嘅 CTO 話：「Google 成日改名同殺產品。點解我哋要喺你哋平台上面起一個 practice？」你點答？',
+    },
+    assessing: {
+      zh: '呢題考你面對一個真嘅弱點嗰陣會唔會否認。面試官想聽到三樣：承認、將問題拆細（改名 vs 停產、消費者產品 vs 雲產品），同埋一個 partner 實際可以點樣自保嘅做法。',
+      en: 'A test of whether you deny a real weakness. The interviewer wants three things: a concession, a split of the problem (rename versus shutdown, consumer versus cloud), and a practical way for a partner to protect itself.',
+    },
+    framework: {
+      zh: '1. 先承認，用具體例子（等對方知你唔係敷衍）。\n2. 將指控拆開：邊部分係真而且有成本，邊部分係印象多過事實。\n3. 講對方實際承受嘅成本係乜（唔係技術風險，而係重新認證、物料、客戶混亂）。\n4. 俾一個減低風險嘅做法：起喺穩定嘅層面上。\n5. 唔好代公司承諾將來。',
+      en: '1. Concede first, with specific examples, so they know you are not brushing it off.\n2. Split the charge: which part is true and costly, which is more impression than fact.\n3. Name the cost they actually bear (not technical risk but re-certification, collateral, customer confusion).\n4. Offer a way to reduce the risk: build on the stable layers.\n5. Do not promise the future on the company\'s behalf.',
+    },
+    strong: {
+      en: "On renaming, you're right, and I won't defend it. In about a year Vertex AI became Gemini Enterprise Agent Platform and then the Gemini platform. Agentspace became Gemini Enterprise. Dataplex is Knowledge Catalog, BigLake is Lakehouse, and Looker Studio went back to being Data Studio. That costs a partner real money in certifications, decks and confused customers.\n\nBut I'd separate two things. A rename is a brand change. Underneath, the API endpoints, IAM roles and billing SKUs still carry the old names. Code written against the Dataplex API keeps running. Killing a product is different, and the long list people quote is mostly consumer products. For enterprise cloud services I'd point you to the published deprecation terms rather than ask you to take my word.\n\nWhere there is real churn is model versions. Gemini generations are retired on a schedule measured in months, and that needs engineering discipline whichever vendor you use.\n\nSo my advice on how to build the practice is to anchor it on the layers that don't move. BigQuery SQL, PostgreSQL in AlloyDB, Iceberg tables, and open protocols and frameworks like MCP, A2A and the open-source ADK. Pin model versions and run evaluations before every upgrade. Keep a one-page old-name-to-new-name map for your customers. Honestly, that page is a small service in itself.\n\nWhat I won't do is promise the naming is finished. I don't know that, and you wouldn't believe me.",
+      zh: '改名呢點你講得啱，我唔會辯護。大約一年之內，Vertex AI 變咗 Gemini Enterprise Agent Platform，再變 Gemini platform。Agentspace 變咗 Gemini Enterprise。Dataplex 而家係 Knowledge Catalog，BigLake 係 Lakehouse，Looker Studio 又改返做 Data Studio。呢啲對 partner 係真金白銀嘅成本：認證、簡報，同埋一頭霧水嘅客戶。\n\n不過我會分開兩樣嘢。改名係品牌改動。底下嘅 API endpoint、IAM role 同 billing SKU 仲用緊舊名，對住 Dataplex API 寫嘅 code 照行。殺產品係另一回事，而大家成日引嗰張長名單，大部分係消費者產品。至於企業級嘅雲服務，我會請你睇公開嘅 deprecation 條款，而唔係叫你信我把口。\n\n真正變得快嘅係 model 版本。Gemini 每一代嘅退役時間表係以月計，而呢樣無論你用邊個 vendor，都需要工程紀律。\n\n所以點樣起個 practice，我嘅建議係將佢錨定喺唔郁嘅層面：BigQuery SQL、AlloyDB 入面嘅 PostgreSQL、Iceberg tables，同埋開放嘅 protocol 同 framework，例如 MCP、A2A 同開源嘅 ADK。Model 版本要 pin 實，每次升級之前行 evaluation。為你嘅客戶準備一頁「舊名對新名」嘅對照表。老實講，嗰一頁本身已經係一項細服務。\n\n我唔會做嘅係承諾以後唔再改名。我唔知，而且你都唔會信。',
+    },
+    weak: {
+      en: "I understand the concern, but I think that's mostly a perception from Google's consumer products. Google Cloud is very different: it's an enterprise business with strong commitments to customers. The recent name changes actually simplify the portfolio and show how fast Google is innovating in AI. Partners who invest early benefit the most. Google is fully committed to its partner ecosystem, so there's really no risk in building on the platform.",
+      why: {
+        zh: '將一個有根據嘅投訴講成「觀感問題」，CTO 會覺得你唔尊重佢嘅經歷。「改名係簡化」同「完全冇風險」兩句都冇人會信，而且你代 Google 作出咗你冇資格作嘅承諾。冇具體例子、冇分改名同停產、冇任何實際建議。面試官想搵嘅係一個 partner 信得過嘅人，呢個答案啱啱相反。',
+        en: 'It recasts a well-founded complaint as a perception problem, which tells the CTO their experience is not respected. "The renames simplify" and "there is really no risk" are not credible, and they make commitments on Google\'s behalf that the candidate cannot make. No specific examples, no split between rename and shutdown, no practical advice. The interviewer wants someone partners trust; this is the opposite.',
+      },
+    },
+    followups: [
+      { zh: '客戶份合約寫住「Vertex AI」，而家個名冇咗。你點同佢解釋？', en: 'A customer\'s contract says "Vertex AI" and the name is gone. How do you explain it?' },
+      { zh: '改名令 partner 要重新考認證，你會點樣喺內部為 partner 爭取？', en: 'Renames force partners to re-certify. How would you advocate for partners internally?' },
+      { zh: '你會點樣向一個非技術嘅董事解釋 model 退役嘅風險？', en: 'How do you explain model retirement risk to a non-technical board member?' },
+    ],
+  },
+  {
+    id: 'comp-why-gemini-when-claude-is-here',
+    cat: 'competitive',
+    q: {
+      en: "A customer's AI lead asks: 'Why would I use Gemini when Claude is available on your own platform?' What do you tell them?",
+      zh: '客戶嘅 AI 負責人問：「你哋自己個平台都用得 Claude，點解我要用 Gemini？」你點同佢講？',
+    },
+    assessing: {
+      zh: '面試官想睇你明唔明 Google 嘅生意係平台而唔止係 model，同埋你肯唔肯承認第三方 model 喺某啲工作上更好。夾硬推 Gemini 係一個警號；講唔出 Gemini 幾時值得用，亦係。',
+      en: 'Whether you understand that Google\'s business is the platform, not only the model, and whether you will concede that a third-party model is better at some tasks. Forcing Gemini is one warning sign; being unable to say when Gemini earns its place is another.',
+    },
+    framework: {
+      zh: '1. 先拆走個假前提：唔一定要二揀一。\n2. 講賣方立場：平台賺錢唔靠你揀邊個 model，咁你個建議先可信。\n3. 俾揀 model 嘅準則：工作類型、價錢級別、modality、數據所在地、整合位。\n4. 老實講對手 model 嘅強項同市場數據（連來源嘅局限）。\n5. 講方法：用客戶自己嘅工作做 evaluation，按工作分流。',
+      en: '1. Remove the false premise: it need not be either/or.\n2. State the seller\'s position: the platform earns whichever model you choose, which is what makes the advice credible.\n3. Give criteria for choosing a model: task type, price tier, modality, data location, integration points.\n4. Be honest about the rival model\'s strengths and the market data, including the limits of the source.\n5. Give the method: evaluate on the customer\'s own tasks and route by task.',
+    },
+    strong: {
+      en: "You might not, for some of your workloads, and I'm comfortable saying that. Google put Claude in the model garden on purpose. What we're really selling is the platform around the model: identity for agents, evaluation, governance, and being next to your data. Whichever model you pick, that's where your usage runs.\n\nSo I'd treat it as a routing question. A lot of engineering teams prefer Claude for coding and long agentic tasks, and one widely quoted survey, from a firm that's an Anthropic investor, so treat it as directional, has Anthropic well ahead in enterprise API spend. I wouldn't argue you out of that.\n\nWhere Gemini tends to earn its place is specific. High-volume work where price matters: on Google Cloud's December 2026 list, Gemini 4 Hydrogen is a dollar fifty in and seven fifty out per million tokens, below Claude Sonnet at two and ten. At the top end, Carbon and Opus list at the same price, so that's decided on quality for your task. Then multimodal work, especially video and live voice. Grounding on Google Search. And AI functions inside BigQuery SQL, where the managed ones run on Gemini. For an APAC customer I'd also check which models are served from the region you need, because residency can decide it before quality does.\n\nMy recommendation is to run both on fifty of your real tasks through the evaluation service and route by result. And keep the choice reversible. This will look different in six months.",
+      zh: '你有啲 workload 可能真係唔使用，我講呢句係冇問題嘅。Google 係特登將 Claude 放入 model garden。我哋真正賣嘅係 model 周圍嗰個平台：agent 嘅身分、evaluation、governance，同埋貼住你啲數據。你揀邊個 model 都好，你嘅用量都係喺呢度行。\n\n所以我會當佢係一個分流問題。好多工程團隊做 coding 同長時間嘅 agentic 工作會偏好 Claude，而有一份成日被引用嘅調查（出自一間 Anthropic 嘅投資者，所以只可以當方向參考）顯示 Anthropic 喺企業 API 開支上面領先好多。呢點我唔會同你拗。\n\nGemini 值得用嘅地方係具體嘅。高用量、價錢重要嘅工作：按 Google Cloud 2026 年 12 月嘅 list price，Gemini 4 Hydrogen 每百萬 token 輸入 1.5 美元、輸出 7.5 美元，低過 Claude Sonnet 嘅 2 同 10。頂級嗰層，Carbon 同 Opus 嘅 list price 一樣，所以要睇邊個喺你嘅工作上質素好啲。跟住係 multimodal 工作，尤其係 video 同即時語音。用 Google Search 做 grounding。仲有 BigQuery SQL 入面嘅 AI functions，受管理嗰批係用 Gemini 行嘅。對 APAC 客戶，我仲會查清楚你需要嘅 region 有邊啲 model 提供，因為 residency 可能喺質素之前已經決定咗答案。\n\n我嘅建議係：攞你五十個真實工作，經 evaluation service 兩個都行一次，按結果分流。而且個選擇要保持可以反悔，六個月後個形勢又會唔同。',
+    },
+    weak: {
+      en: "Gemini is Google's own model, so it's the most deeply integrated and optimized for our platform, running on our own TPU chips. Gemini 4 is the most intelligent model available, with a one-million-token context window and native multimodality, and it leads the benchmarks. Claude is available for customer choice, but for the best performance, price and support, we always recommend Gemini as the primary model. Third-party models are really there for edge cases.",
+      why: {
+        zh: '「最聰明」、「領先 benchmark」冇來源，而且 1M context 唔係獨有。將 Claude 講成「邊緣情況先用」，同市場數據相反，AI 負責人自己嘅工程師好可能日日用緊。「永遠推薦 Gemini」暴露咗你係賣 model 而唔係賣平台。面試官會覺得你唔明 Google 點解要做多 model 平台，亦唔會俾技術買家信任。',
+        en: '"Most intelligent" and "leads the benchmarks" are unsourced, and a 1M context window is not unique. Calling Claude an edge-case option contradicts market data, and the AI lead\'s own engineers probably use it daily. "We always recommend Gemini" reveals a model seller rather than a platform seller. The interviewer concludes you do not understand why Google runs a multi-model platform and will not be trusted by technical buyers.',
+      },
+    },
+    followups: [
+      { zh: '客戶用 Claude 行喺 Google Cloud，Google 賺到乜？', en: 'When a customer runs Claude on Google Cloud, what does Google earn?' },
+      { zh: 'Anthropic 同時係 Google 嘅客戶、夥伴同對手。你點樣向一個 partner 解釋呢個關係？', en: 'Anthropic is Google\'s customer, partner and competitor at once. How do you explain that to a partner?' },
+      { zh: '你會點設計一個公平嘅 model evaluation，等客戶信個結果？', en: 'How would you design a fair model evaluation that the customer trusts?' },
+      { zh: 'Google 喺企業 model 開支嘅份額據報跌緊。你點睇？', en: 'Google\'s share of enterprise model spend is reported to be falling. What is your view?' },
+    ],
+  },
 ];
