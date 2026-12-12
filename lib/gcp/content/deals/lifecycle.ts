@@ -132,6 +132,7 @@ The JD stresses it for a practical reason: when an enterprise buys a platform, t
         oneLine: { zh: `一張圖寫低邊個有錢、邊個評技術、邊個幫你、邊個可以擋你，同埋你同 partner 各自識邊個。`, en: `One picture of who holds the money, who judges the technology, who helps you, who can stop you, and which of them you and the partner each know.` },
         plain: {
           zh: `四個角色要分清：
+
 - **Economic buyer**：擁有業務結果同預算，可以話「買」。一個 deal 只有一個。
 - **Technical buyer／evaluator**：評方案啱唔啱、安唔安全。可以話「唔得」，但話唔到「買」。
 - **Champion**：有影響力、有個人得益、你唔喺度都會幫你講說話。三樣缺一樣都只係「友好聯絡人」。
@@ -139,6 +140,7 @@ The JD stresses it for a practical reason: when an enterprise buys a platform, t
 
 聯合 pursuit 多咗一層：**每個人同 Google 嘅關係幾深、同 partner 嘅關係幾深**。Partner 喺客度做咗幾年 implementation，佢識嘅通常係業務同營運線；平台廠商識嘅通常係 IT 同數據線。兩張網疊埋先係完整覆蓋。`,
           en: `Four roles must be kept apart:
+
 - **Economic buyer**: owns the business outcome and the budget and can say "buy". One per deal.
 - **Technical buyer / evaluator**: judges whether the design is sound and safe. Can say "no" but cannot say "buy".
 - **Champion**: has influence, has a personal win, and sells for you when you are absent. Missing any one of the three makes them only a friendly contact.
@@ -179,12 +181,14 @@ A joint pursuit adds a layer: **how deep each person's relationship is with Goog
         oneLine: { zh: `一個表：橫係產品範疇，直係 account，每格寫明係對手、係自己、定係冇人；再用 propensity 訊號排優先次序。`, en: `A grid of accounts against product areas, each cell marked competitor, own footprint or open, then ranked by propensity signals.` },
         plain: {
           zh: `三個輸入相乘：
+
 1. **Installed base（現有佈局）**：每個產品範疇而家邊個做緊，合約幾時到期。
 2. **Propensity（傾向）**：有冇時間壓力或者觸發事件：續約日期、雲 commit 有冇餘額要用、有冇高層 sponsor、有冇監管限期。
 3. **Partner coverage（partner 覆蓋）**：有冇 partner 已經喺入面，最好已經有 [[msa|MSA]]。
 
 輸出唔係「所有空格」，而係一張排咗序嘅短名單：邊個 account、邊個 workload、帶邊類 partner。空白唔等於機會：冇觸發事件嘅空白，只係一個冇人急嘅格。`,
           en: `Three inputs multiplied:
+
 1. **Installed base**: who runs each product area today and when the contract ends.
 2. **Propensity**: whether there is time pressure or a trigger: a renewal date, cloud-commit headroom to consume, an executive sponsor, a regulatory deadline.
 3. **Partner coverage**: whether a partner is already inside, ideally with an [[msa|MSA]] in place.

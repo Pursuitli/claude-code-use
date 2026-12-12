@@ -188,10 +188,12 @@ export const chapter: Chapter = {
 - 每單人手處理時間中位數由 18 分鐘減到 ≤ 6 分鐘
 - 權限測試 100% 通過（agent 讀唔到用戶冇權睇嘅文件）
 - 跨雲讀取 Snowflake 嘅延遲同成本喺雙方同意嘅上限之內
+
 全部係示意數字 [!illus]`, en: `- Classification and field-extraction accuracy ≥ 92%, measured on 2,000 labelled historical cases
 - Median manual handling time per claim from 18 minutes to ≤ 6
 - Permission tests pass 100% (the agent cannot read a document the user may not see)
 - Latency and cost of cross-cloud reads from Snowflake inside a ceiling both sides agreed
+
 All illustrative numbers [!illus]` }] },
           { head: { zh: '負責人同日期', en: 'Owner and dates' }, cells: [{ zh: '理賠轉型主管簽驗收。八個星期。第十個星期 COO 主持 go / no-go。', en: 'The Head of Claims Transformation signs acceptance. Eight weeks. The COO chairs go / no-go in week ten.' }] },
           { head: { zh: 'Production 路線', en: 'Production path' }, cells: [{ zh: '達標 → 第一期：汽車保險全香港團隊。範圍、SOW 估算、目標架構附喺 charter。COO 確認預算範圍。', en: 'If met → phase one: all Hong Kong motor claims teams. Scope, SOW estimate and target architecture are attached. The COO confirms the budget range.' }] },

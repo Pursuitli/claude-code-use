@@ -78,10 +78,10 @@ Now fix it: tighten workshop → pilot to 50% (no charter, no approval) and rais
 Result: the ROI multiple is unchanged (it uses the run-rate), but payback goes from 12 months to 15 and consumption in the first 12 months after go-live falls from $8.55M to $5.85M. Slow adoption does not change the eventual size; it delays the cash and adds time for something to go wrong.`,
         } },
         { title: { zh: '實驗 5：比較「周圍派錢」同「少量大注」', en: 'Experiment 5: compare "spray and pray" with "few big bets"' }, body: {
-          zh: `「周圍派錢」：600 個登記，$10.7M 投資，ROI 0.20×。「少量大注」：40 個登記，$3.7M 投資，ROI 2.27×。
+          zh: `「周圍派錢」：600 個登記，$10.7M 投資，ROI 0.20×。「少量大注」：40 個登記，$3.7M 投資，ROI 2.26×。
 
 但唔好就咁話大注好：「少量大注」得 4.7 個期望 go-live，輸一個就少咗兩成幾回報。期望值高，波幅都高。真實嘅組合通常係兩者混合：少數大注加一批有紀律嘅中型 pilot。`,
-          en: `"Spray and pray": 600 registrations, $10.7M invested, ROI 0.20×. "Few big bets": 40 registrations, $3.7M invested, ROI 2.27×.
+          en: `"Spray and pray": 600 registrations, $10.7M invested, ROI 0.20×. "Few big bets": 40 registrations, $3.7M invested, ROI 2.26×.
 
 But do not simply conclude that big bets are better: "few big bets" has only 4.7 expected go-lives, so losing one removes over a fifth of the return. High expected value, high variance. A real portfolio is usually a mix: a few big bets plus a set of disciplined mid-sized pilots.`,
         } },

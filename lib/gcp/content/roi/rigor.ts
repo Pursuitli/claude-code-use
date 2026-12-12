@@ -162,6 +162,7 @@ So every stage-gate, tranche and SLA number in this chapter is **industry conven
         oneLine: { zh: `開始之前，客同你一齊簽低：量乜、由幾多去到幾多、邊個話算、幾時完、達標之後點、唔達標點。`, en: `Before it starts, the customer and you sign what is measured, from what to what, who judges, when it ends, what follows success and what follows failure.` },
         plain: {
           zh: `一份可以資助嘅 POC charter 有八樣嘢：
+
 1. **可量度**：一個數字，唔係一個形容詞。
 2. **基線**：而家係幾多。冇基線，任何結果都可以話係進步或者冇進步。
 3. **客方負責人**：一個具名嘅人簽驗收。
@@ -173,6 +174,7 @@ So every stage-gate, tranche and SLA number in this chapter is **industry conven
 
 第 5 同第 8 項係硬性關卡：冇 production 路線同預算持有人嘅 POC，做得幾好都冇人接手。再加一樣：**退出條件**，即係中期見到乜就停。`,
           en: `A fundable POC charter has eight things:
+
 1. **Measurable**: a number, not an adjective.
 2. **Baseline**: where things stand today. Without one any result can be called progress or no progress.
 3. **Customer owner**: a named person who signs acceptance.
@@ -356,6 +358,7 @@ Two main contract forms: **T&M** (time and materials: billed on actual days, the
         oneLine: { zh: `Partner 將機會登記畀廠商，換取保護同歸屬；廠商承諾幾耐之內回覆，就係 SLA。`, en: `A partner registers an opportunity with the vendor in exchange for protection and attribution; the vendor's committed response time is the SLA.` },
         plain: {
           zh: `[[deal-registration|Deal registration]] 解決兩個問題 [!conv]：
+
 - **保護**：partner 花時間開發一個機會，唔想廠商嘅銷售將佢交畀另一個 partner，或者自己直接做。登記畀佢一個時間戳同（通常）一段保護期。
 - **歸屬**：成交之後，呢個 deal 算唔算呢個 partner 嘅功勞，係 **sourced**（partner 搵返嚟）定 **influenced**（partner 有實質幫手）。歸屬影響 tier、獎勵同資金資格。
 
@@ -363,6 +366,7 @@ Two main contract forms: **T&M** (time and materials: billed on actual days, the
 
 Google 有機會登記機制，GCPN 嘅 tier 門檻用「partner co-sell ACV」同「co-sell-influenced opportunities」表達（傳媒報道）[!fact]。但審批規則、保護期、回應時間、sourced 同 influenced 點計，全部**冇公開** [!assume]。JD 提到「deal registration SLAs」，即係呢個職位要管呢樣，但具體數字要入職先知。`,
           en: `[[deal-registration|Deal registration]] solves two problems [!conv]:
+
 - **Protection**: a partner that develops an opportunity does not want the vendor's seller handing it to another partner or taking it direct. Registration gives a timestamp and (usually) a protection window.
 - **Attribution**: once closed, whether the deal counts as this partner's, as **sourced** (the partner found it) or **influenced** (the partner materially helped). Attribution affects tier, incentives and funding eligibility.
 
@@ -434,13 +438,15 @@ Google has an opportunity-registration mechanism, and GCPN tier thresholds are e
         en: 'Consumption milestones',
         oneLine: { zh: `上線之後，喺固定日子對比實際 consumption 同計劃，並將最後幾期資金同呢啲檢查點掛鈎。`, en: `After go-live, compare actual consumption with plan on fixed dates, and tie the last funding tranches to those checkpoints.` },
         plain: {
-          zh: `雲係按用量收費。合約簽咗唔等於有收入：workload 上咗線、有人用，先有 [[consumption|consumption]]。所以售後要有一條計劃曲線同幾個檢查點 [!conv]：
+          zh: `雲係按用量收費。合約簽咗唔等於有收入：workload 上咗線、有人用，先有 consumption。所以售後要有一條計劃曲線同幾個檢查點 [!conv]：
+
 - **Go-live**：production 驗收簽署，第一個月有真實用量。
 - **30／60／90 日**：月度 consumption 對比計劃。爬升期通常係幾個月，因為用戶同數據係逐步加入。
 - **穩定期**：達到計劃嘅月度水平。
 
 **將資金分期同 milestone 掛鈎** [!assume]：唔好喺 SOW 簽署時一次過放晒資金；留一部分到 go-live，再留一部分到 consumption 達到計劃嘅某個比例。咁樣 partner 嘅激勵由「做完交付」變成「令客真係用」。Google 公開講過佢嘅 Agentic Earnings Hub 會由 consumption milestone 產生 claim 申請 [!fact]，即係呢個方向係公開嘅；具體規則唔係。`,
-          en: `Cloud is billed on usage. A signed contract is not revenue: there is [[consumption|consumption]] only once the workload is live and being used. So post-sale there is a planned curve and a few checkpoints [!conv]:
+          en: `Cloud is billed on usage. A signed contract is not revenue: there is consumption only once the workload is live and being used. So post-sale there is a planned curve and a few checkpoints [!conv]:
+
 - **Go-live**: production acceptance signed, first month of real usage.
 - **30 / 60 / 90 days**: monthly consumption against plan. The ramp usually takes months because users and data are added gradually.
 - **Steady state**: the planned monthly level is reached.
